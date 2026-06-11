@@ -5,6 +5,19 @@ import { RiskBadge } from "./ui";
 
 const C = 2 * Math.PI * 54; // donut circumference (r=54)
 
+function riskRank(risk: string | undefined) {
+  switch (risk) {
+    case "High":
+      return 0;
+    case "Medium":
+      return 1;
+    case "Low":
+      return 2;
+    default:
+      return 3;
+  }
+}
+
 function Donut({ full, partial, none }: { full: number; partial: number; none: number }) {
   const total = Math.max(1, full + partial + none);
   const lFull = (full / total) * C;
@@ -59,7 +72,7 @@ export default function Dashboard({ obligations, run }: { obligations: Obligatio
   }
   const topGaps = obligations
     .filter((o) => o.gap && o.gap.coverage_status !== "Fully Covered")
-    .sort((a, b) => ({ High: 0, Medium: 1, Low: 2 }[a.gap!.risk] ?? 3) - ({ High: 0, Medium: 1, Low: 2 }[b.gap!.risk] ?? 3))
+    .sort((a, b) => riskRank(a.gap?.risk) - riskRank(b.gap?.risk))
     .slice(0, 5);
 
   const live = run.mode === "live";

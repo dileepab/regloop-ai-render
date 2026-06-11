@@ -62,6 +62,21 @@ final build before submission.
   `amended-policies/`) and verifies: no API-key material, no build artifacts,
   reproducibility files present. Final ZIP: 95 files, ~0.5 MB.
 
+## Dependency upgrade branch (2026-06-11)
+
+The repo is now git-managed: `main` = verified submission state (old pins);
+`deps/major-updates` = all packages bumped to latest majors (next 16.2.9,
+react 19.2.7, typescript 6.0.3, anthropic 0.109.1, fastapi 0.136.3/starlette
+1.2, pypdf 6.13.2, pytest 9.0.3). The branch passed the full gate: 7/7 pytest,
+`pip check`, tsc clean, `next build` clean, `npm audit` 0 vulnerabilities
+(postcss override 8.5.10), a live anthropic `messages.create` smoke call, and
+a Docker+Postgres E2E rerun (upload→analyze→review→export). `next lint`
+(removed in Next 16) was replaced by a `typecheck` script on the branch.
+Known cosmetic item on the branch: starlette 1.2 TestClient deprecation
+warning suggesting `httpx2` (test-only; not installed pending legitimacy
+check). Merge before freeze is optional — see
+`shared-instructions/challenge-process-template/10-dependency-update-playbook.md`.
+
 ## Tooling notes (build environment)
 
 - Backend venv: Python 3.12.4 (pyenv). Frontend: Node 20 LTS (the active nvm Node

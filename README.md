@@ -79,11 +79,12 @@ Confirm the active mode at http://localhost:8000/api/health
 (`"analysis_mode": "live"` vs `"demo"`).
 
 > **Reviewer note:** per the challenge forum ("please at least include an API
-> key"), the submission package bundles a review API key in the project-root
-> `.env` (read by Docker Compose) and `backend/.env` (read by the local run
-> path) — both bring-up options run in **live** Claude mode out of the box.
-> If the key is absent or exhausted, the app falls back to the labelled demo
-> mode; you can always substitute your own key.
+> key"), the review build of this package ships a review API key in the
+> project-root `.env` (read by Docker Compose) and `backend/.env` (read by the
+> local run path) — if those files are present in your copy, both bring-up
+> options run in **live** Claude mode out of the box. If they are absent or
+> the key is exhausted, the app falls back to the clearly-labelled demo mode;
+> you can always substitute your own `ANTHROPIC_API_KEY`.
 
 ### Option B — Run locally (SQLite, no Docker)
 

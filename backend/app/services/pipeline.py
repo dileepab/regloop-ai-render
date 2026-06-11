@@ -84,6 +84,29 @@ def build_mapping(obligation_id: str, analysis: AnalysisDraft, min_confidence: f
     )
 
 
+def effective_gap(analysis: AnalysisDraft, mapping: Mapping) -> tuple[str, str, str | None, bool]:
+    """Coverage/risk/reasoning/needs-amendment after the low-confidence exclusion.
+
+    A "Fully Covered" verdict resting on a policy match that ``build_mapping``
+    excluded would show reviewers "No match" next to a full-coverage claim.
+    Downgrade it to Partially Covered and force an amendment review instead.
+    """
+    coverage, risk = analysis.coverage_status, analysis.risk
+    reasoning, needs = analysis.gap_reasoning, analysis.needs_amendment
+    if analysis.mapped_policy and mapping.policy_name is None and coverage == "Fully Covered":
+        coverage = "Partially Covered"
+        if risk == "Low":
+            risk = "Medium"
+        note = (
+            "Coverage downgraded to Partially Covered: the supporting policy match was "
+            "excluded by the configured confidence threshold (MIN_MAPPING_CONFIDENCE), "
+            "so full coverage cannot be evidenced; flagged for amendment review."
+        )
+        reasoning = f"{reasoning} {note}" if reasoning else note
+        needs = True
+    return coverage, risk, reasoning, needs
+
+
 def _clear_previous_analysis(db: Session, run: Run) -> None:
     for ob in list(run.obligations):
         db.delete(ob)  # cascades to mapping/gap/policy_pr
@@ -176,18 +199,19 @@ def run_analysis(
                 continue
 
             mapping = build_mapping(ob.id, analysis, settings.min_mapping_confidence)
+            coverage, risk, reasoning, needs_amendment = effective_gap(analysis, mapping)
             gap = Gap(
                 obligation_id=ob.id,
-                coverage_status=analysis.coverage_status,
-                risk=analysis.risk,
-                reasoning=analysis.gap_reasoning,
+                coverage_status=coverage,
+                risk=risk,
+                reasoning=reasoning,
                 citation=analysis.regulatory_citation or ob.citation,
             )
             db.add_all([mapping, gap])
             db.flush()
 
             pr = None
-            if analysis.coverage_status != "Fully Covered" or analysis.needs_amendment:
+            if coverage != "Fully Covered" or needs_amendment:
                 gaps_found += 1
                 pr_number += 1
                 owner, department = _resolve_owner(
@@ -206,14 +230,14 @@ def run_analysis(
                     obligation_id=ob.id,
                     number=pr_number,
                     title=f"PR #{pr_number:03d}: address {ob.code} in {affected}",
-                    gap_description=analysis.gap_reasoning,
+                    gap_description=reasoning,
                     regulatory_citation=analysis.regulatory_citation or ob.citation,
                     affected_policy=affected,
                     current_text=current,
                     proposed_text=proposed,
                     suggested_owner=owner,
                     suggested_owner_department=department,
-                    risk_level=analysis.risk,
+                    risk_level=risk,
                     confidence=analysis.pr_confidence or analysis.mapping_confidence,
                     status="pending",
                 )

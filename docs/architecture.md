@@ -127,7 +127,7 @@ survives process restarts and is observable by any client.
 
 | Layer | Choice | Notes |
 | --- | --- | --- |
-| Front end | Next.js 14 (App Router) + React 18, TypeScript | Single workspace page, step-driven; proxies API to avoid CORS. |
+| Front end | Next.js 16 (App Router) + React 19, TypeScript | Single workspace page, step-driven; proxies API to avoid CORS. |
 | Back end | FastAPI + Uvicorn (Python 3.12) | Async-ready REST API; auto OpenAPI docs at `/docs`. |
 | ORM / DB | SQLAlchemy 2.0; SQLite (local) / PostgreSQL (prod) | One `DATABASE_URL` abstraction; schema verified portable to both. |
 | Documents | pypdf (PDF text), stdlib csv (matrix) | Pure-Python — no system binaries (e.g. poppler) required. |

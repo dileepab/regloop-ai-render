@@ -152,6 +152,22 @@ and verified:
 Gate after changes: **16/16 pytest**, `tsc --noEmit` clean, `next build` clean,
 no browser console errors on the changed views.
 
+## Pre-freeze review fixes (2026-06-11, second pass)
+
+- **Coverage consistency:** `pipeline.effective_gap` — if the primary policy
+  match is excluded by `MIN_MAPPING_CONFIDENCE`, a model "Fully Covered"
+  verdict is downgraded to Partially Covered (risk ≥ Medium), the downgrade is
+  explained in the gap reasoning, and an amendment PR is forced. Eliminates the
+  "No match but Fully Covered, no PR" edge case. 3 new unit tests.
+- **Stale evidence refreshed:** `submission-evidence/raw/backend-smoke-test.log`
+  regenerated from the current suite (**19 passed**, pytest 9.0.3; was a stale
+  1-test/pytest-8.3.4 log).
+- **Docs:** `docs/architecture.md` tech table now says Next.js 16 / React 19
+  (was 14/18). README reviewer-key note reworded to be truthful for both
+  packaging modes ("the review build ships a key … if those files are present").
+- Audit "Proposed amendment" column clamps at 6 lines (was 3).
+- Final gate: **19/19 pytest**, `tsc --noEmit` clean, `next build` clean.
+
 ## Tooling notes (build environment)
 
 - Backend venv: Python 3.12.4 (pyenv). Frontend: Node 20 LTS (the active nvm Node

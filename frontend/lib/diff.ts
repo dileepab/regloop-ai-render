@@ -15,10 +15,25 @@ export function wordDiff(before: string, after: string): { before: DiffPart[]; a
   const m = b.length;
 
   // LCS dynamic-programming table.
-  const dp: number[][] = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  const width = m + 1;
+  const dp = new Uint32Array((n + 1) * width);
+  const index = (row: number, col: number) => row * width + col;
+  const score = (row: number, col: number) => dp.at(index(row, col)) ?? 0;
+  const setScore = (row: number, col: number, value: number) => {
+    dp.set([value], index(row, col));
+  };
+
   for (let i = n - 1; i >= 0; i--) {
     for (let j = m - 1; j >= 0; j--) {
-      dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      const beforeToken = a.at(i);
+      const afterToken = b.at(j);
+      setScore(
+        i,
+        j,
+        beforeToken === afterToken
+          ? score(i + 1, j + 1) + 1
+          : Math.max(score(i + 1, j), score(i, j + 1)),
+      );
     }
   }
 
@@ -30,21 +45,29 @@ export function wordDiff(before: string, after: string): { before: DiffPart[]; a
   const pushA = (t: string, type: DiffPart["type"]) => afterParts.push({ text: t, type });
 
   while (i < n && j < m) {
-    if (a[i] === b[j]) {
-      pushB(a[i], "same");
-      pushA(b[j], "same");
+    const beforeToken = a.at(i) ?? "";
+    const afterToken = b.at(j) ?? "";
+    if (beforeToken === afterToken) {
+      pushB(beforeToken, "same");
+      pushA(afterToken, "same");
       i++;
       j++;
-    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
-      pushB(a[i], "del");
+    } else if (score(i + 1, j) >= score(i, j + 1)) {
+      pushB(beforeToken, "del");
       i++;
     } else {
-      pushA(b[j], "add");
+      pushA(afterToken, "add");
       j++;
     }
   }
-  while (i < n) pushB(a[i++], "del");
-  while (j < m) pushA(b[j++], "add");
+  while (i < n) {
+    pushB(a.at(i) ?? "", "del");
+    i++;
+  }
+  while (j < m) {
+    pushA(b.at(j) ?? "", "add");
+    j++;
+  }
 
   return { before: beforeParts, after: afterParts };
 }

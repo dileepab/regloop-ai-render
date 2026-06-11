@@ -28,9 +28,11 @@ function PRCard({ pr, isOpen, onToggle, onReview }: PRCardProps) {
   const [modifiedText, setModifiedText] = useState(pr.proposed_text || "");
   const [escalateTo, setEscalateTo] = useState("");
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
   async function act(action: ReviewActionType) {
     setBusy(true);
+    setError("");
     try {
       await onReview(
         pr.id,
@@ -42,7 +44,7 @@ function PRCard({ pr, isOpen, onToggle, onReview }: PRCardProps) {
       setMode(null);
       setNote("");
     } catch (e) {
-      alert((e as Error).message);
+      setError((e as Error).message || "Review action failed");
     } finally {
       setBusy(false);
     }
@@ -76,6 +78,7 @@ function PRCard({ pr, isOpen, onToggle, onReview }: PRCardProps) {
 
       {isOpen && (
         <div className="pr-body">
+          {error && <div className="error">{error}</div>}
           <div className="kv">
             <div>
               <div className="k">Obligation</div>

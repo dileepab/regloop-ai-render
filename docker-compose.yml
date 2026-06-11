@@ -13,7 +13,7 @@ services:
       POSTGRES_PASSWORD: regloop
       POSTGRES_DB: regloop
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - regloop_pg:/var/lib/postgresql/data
     healthcheck:
@@ -34,21 +34,17 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
 
   frontend:
     build:
       context: ./frontend
-      args:
-        # Baked into the Next.js build (rewrites are build-time); must match the
-        # backend service name on the compose network.
-        BACKEND_URL: http://backend:8000
     environment:
       BACKEND_URL: http://backend:8000
     depends_on:
       - backend
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
 
 volumes:
   regloop_pg:

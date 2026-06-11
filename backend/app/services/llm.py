@@ -11,6 +11,7 @@ produced a result, so demo output is never presented as a live model run.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 
@@ -206,18 +207,26 @@ class AnthropicEngine(BaseEngine):
         self.output_tokens = 0
 
     def _call(self, system: str, user: str, max_tokens: int) -> dict:
-        resp = self.client.messages.create(
-            model=self.model,
-            max_tokens=max_tokens,
-            system=system,
-            messages=[{"role": "user", "content": user}],
-        )
+        user_id = hashlib.sha256(b"regloop-ai-single-user-review").hexdigest()
+        try:
+            resp = self.client.messages.create(
+                model=self.model,
+                max_tokens=max_tokens,
+                system=system,
+                messages=[{"role": "user", "content": user}],
+                metadata={"user_id": user_id},
+            )
+        except Exception as exc:
+            raise RuntimeError(f"Anthropic API request failed: {exc}") from exc
         # Record the model actually served + accumulate token usage.
         self.model = getattr(resp, "model", self.model)
         usage = getattr(resp, "usage", None)
         if usage is not None:
             self.input_tokens += getattr(usage, "input_tokens", 0) or 0
             self.output_tokens += getattr(usage, "output_tokens", 0) or 0
+        stop_reason = getattr(resp, "stop_reason", None)
+        if stop_reason not in ("end_turn", "stop_sequence"):
+            raise RuntimeError(f"Anthropic response stopped unexpectedly: {stop_reason}")
         text = "".join(
             getattr(b, "text", "") for b in resp.content if getattr(b, "type", "") == "text"
         )

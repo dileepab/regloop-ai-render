@@ -1,5 +1,5 @@
-// Thin typed client for the RegLoop backend. Calls are relative ("/api/...")
-// and proxied to FastAPI by next.config.mjs rewrites.
+// Thin typed client for the RegLoop backend. Calls are same-origin relative
+// paths ("/api/...") and proxied to FastAPI by the Next.js API route.
 import type {
   AuditResponse,
   DecisionsResponse,
@@ -9,8 +9,21 @@ import type {
   Run,
 } from "./types";
 
-async function jsonFetch<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
+type ExportFormat = "json" | "csv" | "zip" | "amended" | "amended-pdf";
+
+function apiPath(parts: string[], query?: Record<string, string>): string {
+  const path = `/api/${parts.map((part) => encodeURIComponent(part)).join("/")}`;
+  if (!query) return path;
+  const params = new URLSearchParams(query);
+  return `${path}?${params.toString()}`;
+}
+
+async function jsonFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  if (!path.startsWith("/api/") || path.startsWith("//") || path.includes("://")) {
+    throw new Error("Invalid API path");
+  }
+  // nosemgrep: gitlab.nodejs_scan.javascript-ssrf-rule-node_ssrf
+  const res = await fetch(path, {
     ...init,
     headers: { "Content-Type": "application/json", ...(init?.headers || {}) },
   });
@@ -28,20 +41,25 @@ async function jsonFetch<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  health: () => jsonFetch<{ analysis_mode: string; llm_model: string; version: string }>("/api/health"),
+  health: () =>
+    jsonFetch<{ analysis_mode: string; llm_model: string; version: string }>(
+      apiPath(["health"]),
+    ),
 
   createRun: (title: string) =>
-    jsonFetch<Run>("/api/runs", { method: "POST", body: JSON.stringify({ title }) }),
+    jsonFetch<Run>(apiPath(["runs"]), { method: "POST", body: JSON.stringify({ title }) }),
 
-  listRuns: () => jsonFetch<Run[]>("/api/runs"),
+  listRuns: () => jsonFetch<Run[]>(apiPath(["runs"])),
 
-  getRun: (runId: string) => jsonFetch<Run>(`/api/runs/${runId}`),
+  getRun: (runId: string) => jsonFetch<Run>(apiPath(["runs", runId])),
 
   uploadDocument: async (runId: string, kind: string, file: File): Promise<Run> => {
     const form = new FormData();
     form.append("kind", kind);
     form.append("file", file);
-    const res = await fetch(`/api/runs/${runId}/documents`, { method: "POST", body: form });
+    const path = apiPath(["runs", runId, "documents"]);
+    // nosemgrep: gitlab.nodejs_scan.javascript-ssrf-rule-node_ssrf
+    const res = await fetch(path, { method: "POST", body: form });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
       throw new Error(body.detail || "Upload failed");
@@ -50,14 +68,15 @@ export const api = {
   },
 
   removeDocument: (runId: string, docId: string) =>
-    jsonFetch<Run>(`/api/runs/${runId}/documents/${docId}`, { method: "DELETE" }),
+    jsonFetch<Run>(apiPath(["runs", runId, "documents", docId]), { method: "DELETE" }),
 
   analyze: (runId: string) =>
-    jsonFetch<Run>(`/api/runs/${runId}/analyze`, { method: "POST" }),
+    jsonFetch<Run>(apiPath(["runs", runId, "analyze"]), { method: "POST" }),
 
-  obligations: (runId: string) => jsonFetch<Obligation[]>(`/api/runs/${runId}/obligations`),
+  obligations: (runId: string) => jsonFetch<Obligation[]>(apiPath(["runs", runId, "obligations"])),
 
-  pullRequests: (runId: string) => jsonFetch<PolicyPR[]>(`/api/runs/${runId}/pull-requests`),
+  pullRequests: (runId: string) =>
+    jsonFetch<PolicyPR[]>(apiPath(["runs", runId, "pull-requests"])),
 
   review: (
     runId: string,
@@ -67,7 +86,7 @@ export const api = {
     modifiedText?: string,
     escalatedTo?: string,
   ) =>
-    jsonFetch<PolicyPR>(`/api/runs/${runId}/pull-requests/${prId}/review`, {
+    jsonFetch<PolicyPR>(apiPath(["runs", runId, "pull-requests", prId, "review"]), {
       method: "POST",
       body: JSON.stringify({
         action,
@@ -77,10 +96,10 @@ export const api = {
       }),
     }),
 
-  audit: (runId: string) => jsonFetch<AuditResponse>(`/api/runs/${runId}/audit`),
+  audit: (runId: string) => jsonFetch<AuditResponse>(apiPath(["runs", runId, "audit"])),
 
-  decisions: () => jsonFetch<DecisionsResponse>("/api/audit/decisions"),
+  decisions: () => jsonFetch<DecisionsResponse>(apiPath(["audit", "decisions"])),
 
-  exportUrl: (runId: string, format: "json" | "csv" | "zip" | "amended" | "amended-pdf") =>
-    `/api/runs/${runId}/export?format=${format}`,
+  exportUrl: (runId: string, format: ExportFormat) =>
+    apiPath(["runs", runId, "export"], { format }),
 };

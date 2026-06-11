@@ -61,9 +61,10 @@ def init_db() -> None:
 
 
 def _add_missing_columns() -> None:
-    from sqlalchemy import inspect, text
+    from sqlalchemy import inspect
 
     insp = inspect(engine)
+    preparer = engine.dialect.identifier_preparer
     with engine.begin() as conn:
         for table in Base.metadata.sorted_tables:
             if not insp.has_table(table.name):
@@ -73,9 +74,11 @@ def _add_missing_columns() -> None:
                 if col.name in existing:
                     continue
                 col_type = col.type.compile(dialect=engine.dialect)
+                table_name = preparer.quote(table.name)
+                column_name = preparer.quote(col.name)
                 try:
-                    conn.execute(
-                        text(f'ALTER TABLE {table.name} ADD COLUMN {col.name} {col_type}')
+                    conn.exec_driver_sql(
+                        f"ALTER TABLE {table_name} ADD COLUMN {column_name} {col_type}"
                     )
                 except Exception:  # pragma: no cover - best-effort additive migration
                     pass

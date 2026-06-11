@@ -206,12 +206,15 @@ def amended_policies_markdown(run: Run) -> str:
     """
     accepted = [pr for pr in run.policy_prs if pr.status in ("approved", "modified")]
     used: set[str] = set()
+    generation_note = (
+        f"_Generated {datetime.now(timezone.utc).isoformat(timespec='seconds')} · "
+        f"mode: {run.mode or 'n/a'} · only APPROVED and MODIFIED policy pull requests "
+        f"are applied ({len(accepted)} of {len(run.policy_prs)})._"
+    )
     out: list[str] = [
         "# Amended Policy Suite — RegLoop AI",
         "",
-        f"_Generated {datetime.now(timezone.utc).isoformat(timespec='seconds')} · "
-        f"mode: {run.mode or 'n/a'} · only APPROVED and MODIFIED policy pull requests are applied "
-        f"({len(accepted)} of {len(run.policy_prs)})._",
+        generation_note,
         "",
     ]
 

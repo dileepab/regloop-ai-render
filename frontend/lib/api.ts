@@ -12,6 +12,8 @@ import type {
 
 type ExportFormat = "json" | "csv" | "zip" | "amended" | "amended-pdf";
 
+let runtimeApiBaseUrl = "";
+
 function apiPath(parts: string[], query?: Record<string, string>): string {
   const path = `/api/${parts.map((part) => encodeURIComponent(part)).join("/")}`;
   if (!query) return path;
@@ -19,16 +21,28 @@ function apiPath(parts: string[], query?: Record<string, string>): string {
   return `${path}?${params.toString()}`;
 }
 
+function validateApiBaseUrl(base: string): string {
+  const normalized = base.replace(/\/$/, "");
+  if (
+    !/^https:\/\/[a-z0-9-]+\.onrender\.com$/i.test(normalized) &&
+    normalized !== "http://localhost:8000"
+  ) {
+    throw new Error("Invalid API base URL");
+  }
+  return normalized;
+}
+
+function setRuntimeApiBaseUrl(base: string | null | undefined) {
+  runtimeApiBaseUrl = base ? validateApiBaseUrl(base) : "";
+}
+
 function apiUrl(path: string): string {
   if (!path.startsWith("/api/") || path.startsWith("//") || path.includes("://")) {
     throw new Error("Invalid API path");
   }
-  const base = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "");
+  const base = runtimeApiBaseUrl || process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "");
   if (!base) return path;
-  if (!/^https:\/\/[a-z0-9-]+\.onrender\.com$/i.test(base) && base !== "http://localhost:8000") {
-    throw new Error("Invalid API base URL");
-  }
-  return `${base}${path}`;
+  return `${validateApiBaseUrl(base)}${path}`;
 }
 
 async function jsonFetch<T>(path: string, init?: RequestInit): Promise<T> {
@@ -51,6 +65,13 @@ async function jsonFetch<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  configure: async () => {
+    const res = await fetch("/api/config", { cache: "no-store" });
+    if (!res.ok) return;
+    const body = (await res.json()) as { apiBaseUrl?: string | null };
+    setRuntimeApiBaseUrl(body.apiBaseUrl);
+  },
+
   health: () =>
     jsonFetch<{ analysis_mode: string; llm_model: string; version: string }>(
       apiPath(["health"]),
@@ -112,4 +133,6 @@ export const api = {
 
   exportUrl: (runId: string, format: ExportFormat) =>
     apiUrl(apiPath(["runs", runId, "export"], { format })),
+
+  eventUrl: (runId: string) => apiUrl(apiPath(["runs", runId, "events"])),
 };

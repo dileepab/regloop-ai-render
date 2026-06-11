@@ -56,6 +56,7 @@ export default function Home() {
     booted.current = true;
     (async () => {
       try {
+        await api.configure();
         setHealth(await api.health());
         const stored = typeof window !== "undefined" ? localStorage.getItem(STORAGE_KEY) : null;
         if (stored) {
@@ -162,7 +163,7 @@ export default function Home() {
         fallback();
         return;
       }
-      const es = new EventSource(`/api/runs/${runId}/events`);
+      const es = new EventSource(api.eventUrl(runId));
       // The first snapshot is sent immediately; if nothing arrives quickly the
       // stream is being buffered somewhere — switch to polling.
       const guard = setTimeout(() => {
@@ -257,8 +258,9 @@ export default function Home() {
     }
   }
 
-  const mode = run?.mode || health?.analysis_mode || "demo";
-  const modelLabel = mode === "live" ? run?.llm_model || health?.llm_model : "Deterministic demo engine";
+  const mode = run?.mode || health?.analysis_mode;
+  const isLive = mode === "live";
+  const modelLabel = isLive ? run?.llm_model || health?.llm_model : "Deterministic demo engine";
 
   return (
     <>
@@ -269,9 +271,9 @@ export default function Home() {
             <div className="tagline">Closed-loop regulatory execution — regulation → obligations → gaps → policy PRs → review → audit</div>
           </div>
           <div className="btn-row" style={{ alignItems: "center" }}>
-            <span className={`mode-pill ${mode}`}>
+            <span className={`mode-pill ${mode || "demo"}`}>
               <span className="dot" />
-              {mode === "live" ? "Live analysis" : "Demo mode"} · {modelLabel}
+              {mode ? (isLive ? "Live analysis" : "Demo mode") : "Checking mode"} · {mode ? modelLabel : "Connecting"}
             </span>
             <RunHistory currentId={run?.id} onSelect={switchRun} />
             <button className="btn sm" onClick={newReview}>+ New review</button>

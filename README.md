@@ -30,6 +30,16 @@ Single-user prototype — **no authentication, no external integrations** requir
 🎥 **3–5 minute walkthrough using the sample inputs:**
 https://drive.google.com/file/d/1BG07WFnF3xVsGnuCO67mAqStbhwZD1Y4/view?usp=sharing
 
+## Hosted review app
+
+Reviewer-ready hosted build:
+
+- Frontend: https://regloop-ai-web.onrender.com
+- API health check: https://regloop-ai-api.onrender.com/api/health
+
+The hosted build is configured for **live** Claude analysis. If a free Render
+instance is asleep, the first request can take a short cold-start delay.
+
 ---
 
 ## Demo mode vs. live mode
@@ -78,13 +88,11 @@ Without a key the stack runs in the clearly-labelled offline demo mode.
 Confirm the active mode at http://localhost:8000/api/health
 (`"analysis_mode": "live"` vs `"demo"`).
 
-> **Reviewer note:** per the challenge forum ("please at least include an API
-> key"), the review build of this package ships a review API key in the
-> project-root `.env` (read by Docker Compose) and `backend/.env` (read by the
-> local run path) — if those files are present in your copy, both bring-up
-> options run in **live** Claude mode out of the box. If they are absent or
-> the key is exhausted, the app falls back to the clearly-labelled demo mode;
-> you can always substitute your own `ANTHROPIC_API_KEY`.
+> **Reviewer note:** this submission includes a hosted Render build, so no live
+> API key is included in the ZIP. The local app still runs end-to-end in the
+> clearly-labelled offline demo mode without credentials. To run local live
+> analysis instead, add your own `ANTHROPIC_API_KEY` to the project-root `.env`
+> for Docker Compose or to `backend/.env` for the local backend path.
 
 ### Option B — Run locally (SQLite, no Docker)
 

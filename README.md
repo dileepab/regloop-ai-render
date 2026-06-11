@@ -25,10 +25,17 @@ Single-user prototype — **no authentication, no external integrations** requir
 
 ---
 
-## Demo video
+## Demo videos
 
-🎥 **3–5 minute walkthrough using the sample inputs:**
+🎥 **Main 3–5 minute walkthrough using the sample inputs:**
 https://drive.google.com/file/d/1BG07WFnF3xVsGnuCO67mAqStbhwZD1Y4/view?usp=sharing
+
+🎥 **Closed-loop proof video (silent supporting screen recording):**
+https://drive.google.com/file/d/1M9GiDR7K072337HBoKnK9QJtVNNNPQFD/view?usp=sharing
+
+The supporting proof video shows amended policy PDFs exported after review, then
+re-uploaded into a new review to confirm previously detected gaps are
+closed/reduced.
 
 ## Hosted review app
 

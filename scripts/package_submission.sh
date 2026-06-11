@@ -33,6 +33,8 @@ zip -r "$OUT" . \
   -x "frontend/.env.local" \
   -x "sample-inputs.zip" \
   -x "regloop-ai-submission.zip" \
+  -x "regloop_*" \
+  -x "*.mp4" \
   > /dev/null
 
 echo "Created $OUT"

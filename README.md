@@ -25,6 +25,13 @@ Single-user prototype — **no authentication, no external integrations** requir
 
 ---
 
+## Demo video
+
+🎥 **3–5 minute walkthrough using the sample inputs:**
+https://drive.google.com/file/d/1BG07WFnF3xVsGnuCO67mAqStbhwZD1Y4/view?usp=sharing
+
+---
+
 ## Demo mode vs. live mode
 
 The analysis layer is provider-abstracted and runs in one of two clearly-labelled modes:

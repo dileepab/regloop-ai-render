@@ -41,7 +41,7 @@ Legend: [x] done · [~] partial / submitter to finalize · [ ] pending
 - [~] Screenshots: UI states verified in live preview during build; recapture from final build for the package.
 - [x] Raw logs saved (`submission-evidence/raw/`).
 - [x] Evidence index updated (`04-verification-evidence.md`).
-- [ ] Demo video (3–5 min) — to record from final build (use forum sample if posted).
+- [x] Demo video (3–5 min) recorded (`RegLoopAI.mp4`), hosted on Google Drive, link in README; anonymous link access verified 2026-06-11. Submitter to confirm the video shows the full required path (upload → analysis → review → audit → export) using the sample inputs.
 - [x] Generated/sample data explained in README; `sample-inputs/` + `expected_output.json` included.
 - [x] Architecture diagram included (`docs/architecture.md`).
 - [x] Evidence proves reviewer-visible behavior, not just implementation intent.

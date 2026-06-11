@@ -37,7 +37,7 @@
 | D-1 | Provide source code. | Expected Deliverables | Major | TBD | N/A | final ZIP/file manifest | Done | Preserve lockfiles and reproducibility files. |
 | D-2 | Provide setup instructions. | Expected Deliverables | Major | README.md | smoke test commands | README | Done | Commands must be copy-paste safe. |
 | D-3 | Provide sample data. Forum sample input will be provided; generated sample data is allowed for testing too. | Expected Deliverables | Major | sample-data/ | sample run | sample-data files and demo | Done | Replace or supplement generated samples when forum sample arrives. |
-| D-4 | Provide a 3-5 minute demo video using sample input. | Expected Deliverables | Major | N/A | N/A | video link | Pending (user) | Record full workflow from final build; use forum sample if posted. |
+| D-4 | Provide a 3-5 minute demo video using sample input. | Expected Deliverables | Major | N/A | N/A | Google Drive link in README (`RegLoopAI.mp4`) | Done | Recorded by submitter from final build. Link verified anonymously accessible (no sign-in wall) on 2026-06-11. Spec names no required host, so Google Drive is acceptable here. |
 | D-5 | Provide architecture diagram. | Expected Deliverables | Major | docs/architecture.md or image | N/A | diagram file | Done | Show frontend, FastAPI, DB, document parsing, LLM, audit/export path. |
 | D-6 | Provide README. | Expected Deliverables | Major | README.md | N/A | README | Done | Include env vars, local/prod DB, LLM provider, sample workflow, export steps. |
 
@@ -46,8 +46,8 @@
 Full stack implemented and verified end-to-end against the sample inputs (demo
 mode). Backend: FastAPI + SQLAlchemy in `backend/`; frontend: Next.js in
 `frontend/`. See the FR-coverage table in `README.md` for the exact files behind
-each requirement, and `04-verification-evidence.md` for proof. Only the demo
-video (D-4) remains, to be recorded by the submitter from the final build.
+each requirement, and `04-verification-evidence.md` for proof. The demo video
+(D-4) is recorded and linked in the README; all deliverables are now Done.
 
 Status legend: `Done` = implemented + verified; `Done (config)` = implemented and
 verified at configuration level (live Postgres bring-up deferred — Docker daemon

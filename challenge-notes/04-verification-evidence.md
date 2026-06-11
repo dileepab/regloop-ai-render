@@ -21,7 +21,7 @@ final build before submission.
 | FR-7 | Audit: source→obligation→mapping→gap→amendment→decision→owner→time. | Live audit table (decisions reflected) + 34-event timeline. | `raw/export.json` (`audit_trail`) | Verified |
 | FR-8 | JSON + CSV (+ ZIP) exports with all artifacts, via the proxy. | Downloaded all three through :3000 proxy; correct headers/content. | `raw/export.json`, `raw/export.csv`, `raw/export-package.zip` | Verified |
 | D-3 | Sample data usable end-to-end. | Full demo-mode run on `sample-inputs/`. | `sample-inputs/`, `sample-inputs/expected_output.json` | Verified |
-| D-4 | 3–5 min demo video. | — | (to record from final build) | Pending (user) |
+| D-4 | 3–5 min demo video. | Recorded by submitter (`RegLoopAI.mp4`, Google Drive); link added to README. Anonymous access verified 2026-06-11 (view page 200 without sign-in; download probe reaches the public virus-scan page). Content (exact workflow shown, 3–5 min length) verified by submitter, not re-checked here. | README demo-video link | Done |
 | D-5 | Architecture diagram. | Mermaid + data-flow diagram. | `docs/architecture.md` | Done |
 | D-6 | README reproducible. | Setup commands for Docker + local; verified locally. | `README.md` | Done |
 

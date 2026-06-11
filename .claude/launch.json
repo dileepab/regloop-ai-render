@@ -4,8 +4,8 @@
     {
       "name": "frontend",
       "runtimeExecutable": "/opt/homebrew/opt/node@20/bin/npm",
-      "runtimeArgs": ["--prefix", "frontend", "run", "start"],
-      "port": 3000
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "-p", "3001"],
+      "port": 3001
     }
   ]
 }

@@ -92,22 +92,36 @@ The pipeline depends only on a small engine interface
 
 | Mode | When | Behaviour |
 | --- | --- | --- |
-| **live** | `LLM_PROVIDER=anthropic` **and** `ANTHROPIC_API_KEY` set | Calls Claude (default `claude-opus-4-8`) with strict-JSON prompts, validated with Pydantic. Semantic mapping uses pure LLM context (full policy text in the prompt). |
+| **live** | `LLM_PROVIDER=anthropic` **and** `ANTHROPIC_API_KEY` set | Calls Claude (default `claude-opus-4-8`) with strict-JSON prompts, validated with Pydantic. Semantic mapping uses pure LLM context (full policy text in the prompt). Oversized documents are windowed at paragraph boundaries and analyzed in full — extraction results are deduplicated/renumbered, and per-obligation mappings keep the strongest coverage found in any policy window (typical documents = one window = one call). |
 | **demo** | no key configured | Deterministic offline engine: heuristic obligation extraction, token-overlap semantic-style mapping, specificity-based gap detection, and templated amendments. |
 
 The chosen mode is recorded on every `Run` (`run.mode`) and surfaced in the UI
 header and in every export, so demo output is never misrepresented as a live
 model run.
 
-## Asynchronous analysis
+## Asynchronous analysis — durable job state + SSE
 
 `POST /analyze` returns immediately and runs the pipeline on a background worker
-(its own DB session); the client polls `GET /runs/{id}` for the `status`/`stage`
-fields and renders staged progress. This keeps the UI responsive during the
-~30–90 s live-LLM run and means a closed tab doesn't lose the job. The seam is
-deliberately small — `services/jobs.start_analysis` is the only thing that
-changes to move from an in-process thread to a real task queue (Celery / RQ /
-Arq) in production. A synchronous `?wait=true` path is kept for tests/CI.
+(its own DB session). The **`Run` row is the persisted job record**: `status`,
+`stage` and `error` are committed at every stage transition, so progress
+survives process restarts and is observable by any client.
+
+- **Live progress (SSE):** the UI subscribes to `GET /runs/{id}/events`, a
+  Server-Sent Events stream that emits a full run snapshot immediately, on
+  every status/stage change, and once at the terminal state (keepalive comments
+  every 15 s; hard cap 15 min). Because events are derived from persisted job
+  state, EventSource auto-reconnects lose nothing. If the stream is unavailable
+  or buffered by an intermediary, the client falls back to polling
+  `GET /runs/{id}` automatically.
+- **Restart recovery:** on startup, `jobs.recover_interrupted_runs` marks any
+  run left in `analyzing` by a dead process as a retryable error (with an
+  `analysis_interrupted` audit record) — a crash mid-analysis can never leave a
+  zombie "analyzing" state. The UI surfaces this with a Retry button.
+- **Production seam:** execution is an in-process thread, sufficient for this
+  single-user prototype; moving to a real task queue (Celery / RQ / Arq) only
+  changes `services/jobs.start_analysis` — the job-state model, SSE stream and
+  recovery logic are unchanged. A synchronous `?wait=true` path is kept for
+  tests/CI.
 
 ## Technology choices
 

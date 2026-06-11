@@ -164,3 +164,59 @@ def test_async_analysis(client, samples):
     assert status == "analyzed", f"ended in {status} (stage={stage})"
     assert r["stage"] == "done"
     assert len(client.get(f"/api/runs/{rid}/obligations").json()) >= 3
+
+    # SSE stream (the UI's primary progress channel): on an already-terminal
+    # run it must emit one final snapshot event and close.
+    events = []
+    with client.stream("GET", f"/api/runs/{rid}/events") as stream:
+        assert stream.headers["content-type"].startswith("text/event-stream")
+        current: list[str] = []
+        for line in stream.iter_lines():
+            if line == "" and current:
+                events.append("\n".join(current))
+                current = []
+            elif line:
+                current.append(line)
+    assert len(events) == 1
+    assert events[0].startswith("event: run")
+    payload = json.loads(events[0].split("data: ", 1)[1])
+    assert payload["status"] == "analyzed" and payload["counts"]["obligations"] >= 3
+
+    # SSE on a missing run 404s before the stream starts.
+    assert client.get("/api/runs/nope/events").status_code == 404
+
+
+def test_restart_recovery_marks_interrupted_runs(client, samples):
+    """Durable-job recovery: a run left 'analyzing' by a dead process becomes a
+    retryable error (with an audit record) instead of a zombie state."""
+    from app.database import SessionLocal
+    from app.models import Run
+    from app.services.jobs import INTERRUPTED_MESSAGE, recover_interrupted_runs
+
+    run = client.post("/api/runs", json={"title": "Interrupted"}).json()
+    rid = run["id"]
+    _upload(client, rid, "regulation", samples["regulation"], "application/pdf")
+    for p in samples["policies"]:
+        _upload(client, rid, "policy", p, "application/pdf")
+    _upload(client, rid, "matrix", samples["matrix"], "text/csv")
+
+    # Simulate a process crash mid-analysis: persisted job state says
+    # "analyzing" but no worker thread exists.
+    db = SessionLocal()
+    db.get(Run, rid).status = "analyzing"
+    db.commit()
+    db.close()
+
+    assert recover_interrupted_runs() >= 1
+
+    r = client.get(f"/api/runs/{rid}").json()
+    assert r["status"] == "error"
+    assert r["error"] == INTERRUPTED_MESSAGE
+    audit = client.get(f"/api/runs/{rid}/audit").json()
+    assert any(e["event_type"] == "analysis_interrupted" for e in audit["events"])
+
+    # The retry path works and preserves the interruption history (FR-7).
+    retried = client.post(f"/api/runs/{rid}/analyze?wait=true").json()
+    assert retried["status"] == "analyzed"
+    audit = client.get(f"/api/runs/{rid}/audit").json()
+    assert any(e["event_type"] == "analysis_interrupted" for e in audit["events"])

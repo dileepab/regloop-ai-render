@@ -15,6 +15,7 @@ from . import __version__
 from .config import get_settings
 from .database import init_db
 from .routers import analysis, audit, export, reviews, uploads
+from .services.jobs import recover_interrupted_runs
 
 settings = get_settings()
 
@@ -22,6 +23,9 @@ settings = get_settings()
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()
+    # Durable-job recovery: runs left mid-analysis by a previous process are
+    # surfaced as retryable errors instead of zombie "analyzing" states.
+    recover_interrupted_runs()
     yield
 
 

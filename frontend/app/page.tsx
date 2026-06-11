@@ -64,7 +64,7 @@ export default function Home() {
             setRun(r);
             if (r.status === "analyzing") {
               // Resume following an analysis that was already running.
-              pollUntilDone(r.id);
+              followRun(r.id);
             } else if ((r.counts?.obligations ?? 0) > 0) {
               await loadAnalysisData(r.id);
               setStep("obligations");
@@ -120,6 +120,55 @@ export default function Home() {
     }
   }
 
+  /** Follow run progress via the SSE event stream, falling back to polling
+   *  if SSE is unavailable or a proxy buffers/drops the stream. */
+  function followRun(runId: string): Promise<void> {
+    return new Promise<void>((resolve) => {
+      let settled = false;
+      const finish = async (r: Run) => {
+        if (settled) return;
+        settled = true;
+        if (r.status === "analyzed") {
+          await loadAnalysisData(runId);
+          setStep("obligations");
+        } else if (r.status === "error") {
+          setError(r.error || "Analysis failed");
+        }
+        resolve();
+      };
+      const fallback = () => {
+        if (settled) return;
+        settled = true;
+        pollUntilDone(runId).then(resolve);
+      };
+      if (typeof EventSource === "undefined") {
+        fallback();
+        return;
+      }
+      const es = new EventSource(`/api/runs/${runId}/events`);
+      // The first snapshot is sent immediately; if nothing arrives quickly the
+      // stream is being buffered somewhere — switch to polling.
+      const guard = setTimeout(() => {
+        es.close();
+        fallback();
+      }, 4000);
+      es.addEventListener("run", (ev) => {
+        clearTimeout(guard);
+        const r = JSON.parse((ev as MessageEvent).data) as Run;
+        setRun(r);
+        if (r.status !== "analyzing") {
+          es.close();
+          finish(r);
+        }
+      });
+      es.onerror = () => {
+        clearTimeout(guard);
+        es.close();
+        fallback();
+      };
+    });
+  }
+
   async function handleAnalyze() {
     if (!run) return;
     setAnalyzing(true);
@@ -133,7 +182,7 @@ export default function Home() {
       } else if (started.status === "error") {
         setError(started.error || "Analysis failed");
       } else {
-        await pollUntilDone(run.id);
+        await followRun(run.id);
       }
     } catch (e) {
       setError((e as Error).message);
@@ -182,7 +231,7 @@ export default function Home() {
     setRun(r);
     if (r.status === "analyzing") {
       setStep("upload");
-      pollUntilDone(r.id);
+      followRun(r.id);
     } else if ((r.counts?.obligations ?? 0) > 0) {
       await loadAnalysisData(r.id);
       setStep("obligations");

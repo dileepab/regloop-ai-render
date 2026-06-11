@@ -98,6 +98,33 @@ unaffected; `?wait=true` remains for in-process tests/CI only. If a long
 synchronous call is ever needed through the proxy, call the backend on :8000
 directly.
 
+## Robustness fixes (2026-06-11, branch feat/robustness → main)
+
+Closed the three residual risks called out by the review-history cross-check:
+
+1. **Document chunking (RR-13):** large regulations/policies are windowed at
+   paragraph boundaries and analyzed in full (`_chunk_text`, `_dedupe_renumber`,
+   `_merge_analyses` in `services/llm.py`; obligations batched 25/call;
+   "(section x of y)" labels stripped from mapped policy names). Single-window
+   path = exactly the previously verified single call. 4 new unit tests.
+2. **Durable job recovery (RR-14):** `jobs.recover_interrupted_runs()` runs at
+   startup; orphaned `analyzing` runs become retryable errors with an
+   `analysis_interrupted` audit event that survives re-analysis. Smoke test
+   simulates a crash and asserts recovery + successful retry + audit history.
+3. **SSE progress stream (RR-15):** `GET /runs/{id}/events` emits run snapshots
+   on every status/stage change (keepalive every 15 s, 15-min cap, 404 before
+   stream). UI `followRun()` uses EventSource first with a 4 s first-event
+   guard and automatic fallback to the proven polling loop. Smoke test asserts
+   the terminal-event contract.
+
+Verification: 12/12 pytest; tsc + `next build` clean; Docker rebuild (live
+mode) → SSE timed through the :3000 proxy (first event t+0.0 s, keepalives
+every 15 s, terminal `analyzed/done` at t+82.4 s — no buffering, connection
+survived past the 60 s proxy hang-up window); real-browser check on the dev
+preview: `/api/runs/{id}/events` 200 via EventSource, no polling requests, no
+console errors, UI auto-advanced to Obligations on the terminal event
+(live run: 14 obligations, 102.7 s, 7,938 tokens).
+
 ## Tooling notes (build environment)
 
 - Backend venv: Python 3.12.4 (pyenv). Frontend: Node 20 LTS (the active nvm Node

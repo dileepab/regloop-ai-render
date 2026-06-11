@@ -20,6 +20,9 @@ from . import demo_engine
 
 MAX_POLICY_CHARS = 7000
 MAX_REG_CHARS = 16000
+# Obligations are analyzed in batches so the output stays within token limits
+# even for very large regulations.
+OBLIGATION_BATCH = 25
 
 _COVERAGE = {
     "fully covered": "Fully Covered",
@@ -27,6 +30,73 @@ _COVERAGE = {
     "not covered": "Not Covered",
 }
 _RISK = {"high": "High", "medium": "Medium", "low": "Low"}
+_COVERAGE_RANK = {"Fully Covered": 3, "Partially Covered": 2, "Not Covered": 1}
+
+
+def _chunk_text(text: str, limit: int) -> list[str]:
+    """Split text into windows of at most ``limit`` chars at paragraph/line
+    boundaries, so large documents are analyzed in full rather than truncated."""
+    text = text.strip()
+    if len(text) <= limit:
+        return [text] if text else []
+    chunks: list[str] = []
+    rest = text
+    while len(rest) > limit:
+        window = rest[:limit]
+        # Prefer a paragraph break, then a line break, then a sentence end.
+        cut = max(window.rfind("\n\n"), window.rfind("\n"), window.rfind(". "))
+        if cut < limit // 2:  # no sensible boundary — hard cut
+            cut = limit
+        chunks.append(rest[:cut].strip())
+        rest = rest[cut:].strip()
+    if rest:
+        chunks.append(rest)
+    return chunks
+
+
+def _strip_section(name: str) -> str:
+    """Remove a trailing '(section x of y)' window label from a policy name."""
+    return re.sub(r"\s*\(section \d+ of \d+\)\s*$", "", name.strip())
+
+
+def _dedupe_renumber(drafts: list[ObligationDraft]) -> list[ObligationDraft]:
+    """Merge per-chunk extraction results: drop near-duplicate statements and
+    renumber codes sequentially (O1, O2, ...)."""
+    seen: set[str] = set()
+    out: list[ObligationDraft] = []
+    for d in drafts:
+        key = " ".join(d.statement.lower().split())
+        if key in seen:
+            continue
+        seen.add(key)
+        d.code = f"O{len(out) + 1}"
+        out.append(d)
+    return out
+
+
+def _merge_analyses(batches: list[list[AnalysisDraft]]) -> list[AnalysisDraft]:
+    """Merge analysis passes (obligation batches x policy windows).
+
+    Distinct obligations union; for the same obligation analyzed against
+    different policy windows, keep the strongest result — best coverage first
+    (if any window shows the provision exists, the policy covers it), then
+    highest mapping confidence.
+    """
+    best: dict[str, AnalysisDraft] = {}
+    order: list[str] = []
+    for batch in batches:
+        for draft in batch:
+            code = draft.obligation_code
+            cur = best.get(code)
+            if cur is None:
+                best[code] = draft
+                order.append(code)
+                continue
+            new_key = (_COVERAGE_RANK.get(draft.coverage_status, 0), draft.mapping_confidence)
+            cur_key = (_COVERAGE_RANK.get(cur.coverage_status, 0), cur.mapping_confidence)
+            if new_key > cur_key:
+                best[code] = draft
+    return [best[c] for c in order]
 
 
 def _norm_coverage(value: str | None) -> str:
@@ -154,41 +224,75 @@ class AnthropicEngine(BaseEngine):
         return _extract_json(text)
 
     def extract_obligations(self, reg_text: str) -> list[ObligationDraft]:
-        user = (
-            "Extract every regulatory obligation from the REGULATION text below.\n\n"
-            "Return JSON of the form:\n"
-            '{"obligations": [{"code": "O1", "statement": "<concise imperative '
-            'obligation>", "citation": "<section heading and/or short quoted phrase '
-            'it derives from>", "confidence": 0.0-1.0, "domain": "<compliance domain '
-            'e.g. ICT Risk / Vendor Risk / Incident Response, or null>"}]}\n\n'
-            "Rules: codes are sequential O1, O2, ...; statements are atomic (one "
-            "requirement each); confidence reflects how clearly the text states a "
-            "binding obligation.\n\n"
-            f"REGULATION:\n\"\"\"\n{reg_text[:MAX_REG_CHARS]}\n\"\"\""
-        )
-        data = self._call(EXTRACT_SYSTEM, user, min(self.max_tokens, 6000))
-        out: list[ObligationDraft] = []
-        for i, item in enumerate(data.get("obligations", []), start=1):
-            if not isinstance(item, dict) or not item.get("statement"):
-                continue
-            out.append(
-                ObligationDraft(
-                    code=str(item.get("code") or f"O{i}"),
-                    statement=str(item["statement"]).strip(),
-                    citation=(str(item["citation"]).strip() if item.get("citation") else None),
-                    confidence=float(item.get("confidence", 0.7) or 0.7),
-                    domain=(str(item["domain"]).strip() if item.get("domain") else None),
-                )
+        # Large regulations are processed in full via paragraph-aligned windows;
+        # typical documents fit in a single window (one call, unchanged behavior).
+        drafts: list[ObligationDraft] = []
+        chunks = _chunk_text(reg_text, MAX_REG_CHARS)
+        for part, chunk in enumerate(chunks, start=1):
+            part_note = (
+                f" This is part {part} of {len(chunks)} of the regulation; extract "
+                "obligations from this part only." if len(chunks) > 1 else ""
             )
-        return out
+            user = (
+                "Extract every regulatory obligation from the REGULATION text below."
+                + part_note + "\n\n"
+                "Return JSON of the form:\n"
+                '{"obligations": [{"code": "O1", "statement": "<concise imperative '
+                'obligation>", "citation": "<section heading and/or short quoted phrase '
+                'it derives from>", "confidence": 0.0-1.0, "domain": "<compliance domain '
+                'e.g. ICT Risk / Vendor Risk / Incident Response, or null>"}]}\n\n'
+                "Rules: codes are sequential O1, O2, ...; statements are atomic (one "
+                "requirement each); confidence reflects how clearly the text states a "
+                "binding obligation.\n\n"
+                f"REGULATION:\n\"\"\"\n{chunk}\n\"\"\""
+            )
+            data = self._call(EXTRACT_SYSTEM, user, min(self.max_tokens, 6000))
+            for i, item in enumerate(data.get("obligations", []), start=1):
+                if not isinstance(item, dict) or not item.get("statement"):
+                    continue
+                drafts.append(
+                    ObligationDraft(
+                        code=str(item.get("code") or f"O{i}"),
+                        statement=str(item["statement"]).strip(),
+                        citation=(str(item["citation"]).strip() if item.get("citation") else None),
+                        confidence=float(item.get("confidence", 0.7) or 0.7),
+                        domain=(str(item["domain"]).strip() if item.get("domain") else None),
+                    )
+                )
+        return _dedupe_renumber(drafts)
 
     def analyze(self, obligations, policies, matrix):
+        # Chunk every policy into windows so full policy text is analyzed even
+        # when a policy exceeds the per-call budget. Pass w pairs window w of
+        # each policy (policies that fit produce a single window and appear in
+        # pass 0 only). Obligations are batched to bound output size. For the
+        # typical case (everything fits) this is exactly one call.
+        policy_windows = [
+            (p["name"], _chunk_text(p["text"] or "", MAX_POLICY_CHARS) or [""])
+            for p in policies
+        ]
+        n_passes = max(len(w) for _, w in policy_windows)
+        ob_batches = [
+            obligations[i : i + OBLIGATION_BATCH]
+            for i in range(0, len(obligations), OBLIGATION_BATCH)
+        ]
+        results: list[list[AnalysisDraft]] = []
+        for w in range(n_passes):
+            pol_blocks = "\n\n".join(
+                f"### POLICY: {name}"
+                + (f" (section {w + 1} of {len(wins)})" if len(wins) > 1 else "")
+                + f"\n{wins[w]}"
+                for name, wins in policy_windows
+                if w < len(wins)
+            )
+            for batch in ob_batches:
+                results.append(self._analyze_call(batch, pol_blocks, matrix))
+        return _merge_analyses(results)
+
+    def _analyze_call(self, obligations, pol_blocks: str, matrix) -> list[AnalysisDraft]:
         ob_lines = "\n".join(
             f"- {o.code}: {o.statement}" + (f" [domain: {o.domain}]" if o.domain else "")
             for o in obligations
-        )
-        pol_blocks = "\n\n".join(
-            f"### POLICY: {p['name']}\n{p['text'][:MAX_POLICY_CHARS]}" for p in policies
         )
         owners = ""
         if matrix and matrix.get("rows"):
@@ -217,7 +321,8 @@ class AnthropicEngine(BaseEngine):
             "Rules: assign risk High when Not Covered, Medium when Partially Covered, "
             "Low when Fully Covered (adjust up for clearly high-impact gaps). "
             "needs_amendment is true unless Fully Covered. Pick suggested_owner from the "
-            "responsibility matrix by domain."
+            "responsibility matrix by domain. Use the exact policy name in "
+            "mapped_policy, WITHOUT any '(section x of y)' suffix."
         )
         data = self._call(ANALYZE_SYSTEM, user, self.max_tokens)
         out: list[AnalysisDraft] = []
@@ -228,7 +333,7 @@ class AnthropicEngine(BaseEngine):
             out.append(
                 AnalysisDraft(
                     obligation_code=str(item["obligation_code"]).strip(),
-                    mapped_policy=(str(item["mapped_policy"]).strip() if item.get("mapped_policy") else None),
+                    mapped_policy=(_strip_section(str(item["mapped_policy"])) if item.get("mapped_policy") else None),
                     excerpt=(str(item["excerpt"]).strip() if item.get("excerpt") else None),
                     mapping_confidence=float(item.get("mapping_confidence", 0.0) or 0.0),
                     mapping_rationale=item.get("mapping_rationale"),

@@ -17,7 +17,7 @@ Single-user prototype — **no authentication, no external integrations** requir
 
 - **Full closed loop** — regulation → obligations → semantic policy mapping → gap analysis → reviewable policy pull requests → human approval → auto-generated audit trail → export.
 - **Runs with or without an API key** — real Claude analysis in *live* mode; a deterministic offline engine in *demo* mode, always truthfully labelled.
-- **Non-blocking analysis** — runs as a background job with live staged progress; the same seam maps onto a production task queue.
+- **Non-blocking analysis with live progress** — runs as a durable background job: progress streams to the UI over **Server-Sent Events** (with automatic polling fallback), job state is persisted at every stage, and runs interrupted by a server restart are recovered as retryable errors — never zombie states. The same seam maps onto a production task queue.
 - **Executive dashboard** — coverage donut, risk distribution, top-priority gaps, and per-run cost/latency (tokens + seconds).
 - **GitHub-style review** — word-level before/after diffs; approve / reject / modify / escalate, all persisted and audited.
 - **Closes the loop — verifiably** — exports **amended policy PDFs** that merge your *approved* changes back into each policy. Re-upload them in a new review and the gaps come back *Fully Covered* (in our live test: 14 gaps → 1). Plus JSON / CSV / ZIP / Markdown packages.
@@ -163,7 +163,8 @@ All endpoints are under `/api` (interactive docs at `/api`… → `/docs`).
 | `GET` | `/api/runs/{id}` | Get a run (documents, counts, readiness) |
 | `POST` | `/api/runs/{id}/documents` | Upload a document (`kind` = regulation/policy/matrix) |
 | `DELETE` | `/api/runs/{id}/documents/{docId}` | Remove a document |
-| `POST` | `/api/runs/{id}/analyze` | Run the analysis pipeline |
+| `POST` | `/api/runs/{id}/analyze` | Run the analysis pipeline (background; `?wait=true` for sync) |
+| `GET` | `/api/runs/{id}/events` | SSE stream of analysis progress (status/stage transitions) |
 | `GET` | `/api/runs/{id}/obligations` | Obligations with mapping + gap |
 | `GET` | `/api/runs/{id}/pull-requests` | Policy pull requests |
 | `POST` | `/api/runs/{id}/pull-requests/{prId}/review` | Approve / reject / modify / escalate |
@@ -259,8 +260,11 @@ audit trail, and JSON/CSV/ZIP export.
 - **Truthful degradation:** if a live LLM call fails it surfaces as an error
   state rather than silently producing placeholder data.
 - PDFs are parsed for embedded text (no OCR); the sample documents are text-based.
-- **Document size limits:** to keep prompts bounded, live analysis uses the first
-  ~16,000 characters of the regulation and ~7,000 characters per policy
-  (`MAX_REG_CHARS` / `MAX_POLICY_CHARS` in `backend/app/services/llm.py`). The
-  provided sample documents fit well within these limits; raise the constants
-  (or add chunking) for substantially larger documents.
+- **Large documents are chunked, not truncated:** live analysis windows the
+  regulation (~16,000 chars/window) and each policy (~7,000 chars/window) at
+  paragraph boundaries, analyzes every window, and merges the results
+  (obligations are deduplicated and renumbered; per-obligation mappings keep
+  the strongest coverage found in any window). Typical documents — including
+  the samples — fit in a single window, which is exactly one model call. See
+  `MAX_REG_CHARS` / `MAX_POLICY_CHARS` / `OBLIGATION_BATCH` in
+  `backend/app/services/llm.py`.

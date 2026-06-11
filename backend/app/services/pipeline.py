@@ -21,8 +21,15 @@ from ..models import AuditRecord, Document, Gap, Mapping, Obligation, PolicyPR, 
 from .csv_matrix import find_owner
 from .llm import create_engine
 
-# Audit events created during upload that must survive a re-analysis.
-_UPLOAD_EVENTS = {"run_created", "documents_uploaded", "document_replaced", "document_removed"}
+# Audit events that must survive a re-analysis: the upload history plus any
+# record of an interrupted earlier attempt (truthful workflow history).
+_UPLOAD_EVENTS = {
+    "run_created",
+    "documents_uploaded",
+    "document_replaced",
+    "document_removed",
+    "analysis_interrupted",
+}
 
 
 def _policy_label(doc: Document) -> str:

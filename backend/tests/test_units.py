@@ -1,9 +1,18 @@
 """Fast unit tests for the pure analysis/parsing helpers (no DB or API)."""
 from __future__ import annotations
 
+from app.schemas import AnalysisDraft, ObligationDraft
 from app.services import demo_engine
 from app.services.csv_matrix import find_owner, parse_matrix
-from app.services.llm import _extract_json, _norm_coverage, _norm_risk
+from app.services.llm import (
+    _chunk_text,
+    _dedupe_renumber,
+    _extract_json,
+    _merge_analyses,
+    _norm_coverage,
+    _norm_risk,
+    _strip_section,
+)
 
 REG = """
 ICT Risk Governance Requirements
@@ -69,3 +78,49 @@ def test_normalizers():
     assert _norm_coverage(None) == "Not Covered"
     assert _norm_risk("HIGH") == "High"
     assert _norm_risk("nonsense") == "Medium"
+
+
+def test_chunk_text_windows_large_documents():
+    # Small text: single chunk, untouched.
+    assert _chunk_text("short text", 100) == ["short text"]
+    assert _chunk_text("", 100) == []
+    # Large text: every window respects the limit and no content is lost.
+    paragraphs = [f"Paragraph {i}: " + "entities shall comply. " * 8 for i in range(40)]
+    text = "\n\n".join(paragraphs)
+    chunks = _chunk_text(text, 1000)
+    assert len(chunks) > 1
+    assert all(len(c) <= 1000 for c in chunks)
+    rejoined = " ".join(" ".join(c.split()) for c in chunks)
+    assert rejoined == " ".join(text.split())  # nothing dropped, only re-windowed
+
+
+def test_dedupe_renumber_merges_chunk_overlap():
+    drafts = [
+        ObligationDraft(code="O1", statement="Review vendors annually."),
+        ObligationDraft(code="O2", statement="Maintain an incident log."),
+        # Duplicate from a second chunk, differing only in whitespace/case.
+        ObligationDraft(code="O1", statement="review  vendors annually."),
+    ]
+    out = _dedupe_renumber(drafts)
+    assert [o.code for o in out] == ["O1", "O2"]
+    assert len(out) == 2
+
+
+def test_merge_analyses_keeps_strongest_result():
+    weak = AnalysisDraft(obligation_code="O1", coverage_status="Not Covered", mapping_confidence=0.2)
+    strong = AnalysisDraft(
+        obligation_code="O1", coverage_status="Fully Covered",
+        mapped_policy="ICT Risk Policy", mapping_confidence=0.9,
+    )
+    other = AnalysisDraft(obligation_code="O2", coverage_status="Partially Covered", mapping_confidence=0.5)
+    merged = _merge_analyses([[weak, other], [strong]])
+    by_code = {m.obligation_code: m for m in merged}
+    # The window where the provision was found wins for O1; O2 is unioned in.
+    assert by_code["O1"].coverage_status == "Fully Covered"
+    assert by_code["O1"].mapped_policy == "ICT Risk Policy"
+    assert set(by_code) == {"O1", "O2"}
+
+
+def test_strip_section_suffix():
+    assert _strip_section("Vendor Risk Policy (section 2 of 3)") == "Vendor Risk Policy"
+    assert _strip_section("Vendor Risk Policy") == "Vendor Risk Policy"

@@ -26,19 +26,20 @@ responsibility matrix. It validates types and counts — one regulation, up to
 three policies, one CSV — and parses the owners right here. Analysis stays
 locked until everything's present." Click **Run analysis**.
 
-### 1:00 – 1:30 · Async progress
+### 1:00 – 1:30 · Async progress (SSE)
 **On screen:** the staged progress card (Extracting → Mapping → Drafting → Finalizing).
-**Say:** "Analysis runs as a background job, so the UI never freezes. It streams
-its progress — extracting obligations, mapping to policies, drafting pull
-requests. I could even close this tab; the job keeps running and the result is
-saved."
+**Say:** "Analysis runs as a durable background job, and progress streams to the
+UI in real time over Server-Sent Events — extracting obligations, mapping to
+policies, drafting pull requests. I could close this tab, or even restart the
+server — the job state is persisted, so nothing is ever lost in a zombie state."
 
 ### 1:30 – 2:05 · Dashboard + obligations (FR-2)
 **On screen:** the Compliance overview (donut, risk bars, top gaps, run metrics), then scroll to the obligations table.
 **Say:** "First, an executive overview — coverage at a glance, risk distribution,
-the top-priority gaps, and exactly what the analysis cost: 99 seconds and ~7,500
-tokens. Below, every obligation it extracted — not a summary, but discrete
-requirements, each with a source citation and a confidence score."
+the top-priority gaps, and exactly what the analysis cost in seconds and tokens
+[read the real numbers off the screen]. Below, every obligation it extracted —
+not a summary, but discrete requirements, each with a source citation and a
+confidence score."
 
 ### 2:05 – 2:35 · Mapping + gaps (FR-3, FR-4)
 **On screen:** Policy mapping tab, then Gap analysis tab.

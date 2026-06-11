@@ -1,0 +1,1628 @@
+{
+  "generated_at": "2026-06-08T20:46:35.577661+00:00",
+  "run": {
+    "id": "e6a0e67bbb584af282e9528f3a2d8a68",
+    "title": "DORA ICT Risk Review",
+    "status": "analyzed",
+    "mode": "demo",
+    "llm_provider": "demo",
+    "llm_model": "deterministic-heuristics",
+    "created_at": "2026-06-08T20:38:22.377210"
+  },
+  "documents": [
+    {
+      "id": "a51d3f44e3f242dd8a8ea34a8416fa95",
+      "kind": "regulation",
+      "filename": "DORA_ICT_Risk_Update_2026.pdf",
+      "size_bytes": 29851,
+      "parsed": null
+    },
+    {
+      "id": "87892364b6c847ae8151ab6e186d992c",
+      "kind": "policy",
+      "filename": "ICT_Risk_Policy.pdf",
+      "size_bytes": 24029,
+      "parsed": null
+    },
+    {
+      "id": "4eecfdd3ebaf4c56bbd1d51ac5c010be",
+      "kind": "policy",
+      "filename": "Vendor_Risk_Policy.pdf",
+      "size_bytes": 23485,
+      "parsed": null
+    },
+    {
+      "id": "129ad83c255a4d5682fb6684ae4a7029",
+      "kind": "policy",
+      "filename": "Incident_Response_Policy.pdf",
+      "size_bytes": 21743,
+      "parsed": null
+    },
+    {
+      "id": "feca8c43979f4539b545d69358bcc262",
+      "kind": "matrix",
+      "filename": "responsibility_matrix.csv",
+      "size_bytes": 206,
+      "parsed": {
+        "columns": [
+          "Domain",
+          "Owner",
+          "Department"
+        ],
+        "rows": [
+          {
+            "domain": "ICT Risk",
+            "owner": "Jane Smith",
+            "department": "Risk Management"
+          },
+          {
+            "domain": "Vendor Risk",
+            "owner": "Michael Johnson",
+            "department": "Procurement"
+          },
+          {
+            "domain": "Incident Response",
+            "owner": "Sarah Lee",
+            "department": "Security Operations"
+          },
+          {
+            "domain": "Compliance",
+            "owner": "David Brown",
+            "department": "Compliance"
+          },
+          {
+            "domain": "Legal",
+            "owner": "Emily Wilson",
+            "department": "Legal"
+          }
+        ],
+        "lookup": {
+          "ict risk": {
+            "domain": "ICT Risk",
+            "owner": "Jane Smith",
+            "department": "Risk Management"
+          },
+          "vendor risk": {
+            "domain": "Vendor Risk",
+            "owner": "Michael Johnson",
+            "department": "Procurement"
+          },
+          "incident response": {
+            "domain": "Incident Response",
+            "owner": "Sarah Lee",
+            "department": "Security Operations"
+          },
+          "compliance": {
+            "domain": "Compliance",
+            "owner": "David Brown",
+            "department": "Compliance"
+          },
+          "legal": {
+            "domain": "Legal",
+            "owner": "Emily Wilson",
+            "department": "Legal"
+          }
+        }
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "code": "O1",
+      "statement": "Maintain documented ICT risk management procedures",
+      "citation": "ICT Risk Governance Requirements \u2014 \u201cFinancial entities shall maintain documented ICT risk management procedures\u201d",
+      "confidence": 0.9,
+      "domain": "ICT Risk",
+      "mapping": {
+        "policy_name": "ICT Risk Policy",
+        "excerpt": "The organization maintains a risk management framework for technology systems.",
+        "confidence": 0.85,
+        "rationale": "Best semantic overlap with a section of the ICT Risk Policy.",
+        "alternates": [
+          {
+            "policy_name": "Vendor Risk Policy",
+            "excerpt": "Third Party Vendor Risk Policy",
+            "confidence": 0.4
+          },
+          {
+            "policy_name": "Incident Response Policy",
+            "excerpt": "The organization shall maintain an incident response process.",
+            "confidence": 0.4
+          }
+        ]
+      },
+      "gap": {
+        "coverage_status": "Fully Covered",
+        "risk": "Low",
+        "reasoning": "The ICT Risk Policy addresses this obligation and includes the required specifics (frequency/evidence/ownership as applicable).",
+        "citation": "ICT Risk Governance Requirements \u2014 \u201cFinancial entities shall maintain documented ICT risk management procedures\u201d"
+      },
+      "policy_pr_number": null
+    },
+    {
+      "code": "O2",
+      "statement": "Identify critical ICT systems",
+      "citation": "ICT Risk Governance Requirements \u2014 \u201cThe procedures shall: - identify critical ICT systems\u201d",
+      "confidence": 0.82,
+      "domain": "ICT Risk",
+      "mapping": {
+        "policy_name": "ICT Risk Policy",
+        "excerpt": "The organization maintains a risk management framework for technology systems.",
+        "confidence": 0.7,
+        "rationale": "Best semantic overlap with a section of the ICT Risk Policy.",
+        "alternates": [
+          {
+            "policy_name": "Vendor Risk Policy",
+            "excerpt": "Critical vendors shall be periodically reviewed.",
+            "confidence": 0.45
+          }
+        ]
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The ICT Risk Policy references this topic (\u201cThe organization maintains a risk management framework for technology systems.\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+        "citation": "ICT Risk Governance Requirements \u2014 \u201cThe procedures shall: - identify critical ICT systems\u201d"
+      },
+      "policy_pr_number": 1
+    },
+    {
+      "code": "O3",
+      "statement": "Define ownership responsibilities",
+      "citation": "ICT Risk Governance Requirements \u2014 \u201c- define ownership responsibilities\u201d",
+      "confidence": 0.7,
+      "domain": "ICT Risk",
+      "mapping": {
+        "policy_name": null,
+        "excerpt": null,
+        "confidence": 0.2,
+        "rationale": "No internal policy section semantically matches this obligation.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Not Covered",
+        "risk": "High",
+        "reasoning": "No uploaded internal policy addresses this regulatory obligation; a new policy provision is required.",
+        "citation": "ICT Risk Governance Requirements \u2014 \u201c- define ownership responsibilities\u201d"
+      },
+      "policy_pr_number": 2
+    },
+    {
+      "code": "O4",
+      "statement": "Establish annual risk reviews",
+      "citation": "ICT Risk Governance Requirements \u2014 \u201c- establish annual risk reviews\u201d",
+      "confidence": 0.7,
+      "domain": "ICT Risk",
+      "mapping": {
+        "policy_name": "ICT Risk Policy",
+        "excerpt": "The organization maintains a risk management framework for technology systems.",
+        "confidence": 0.7,
+        "rationale": "Best semantic overlap with a section of the ICT Risk Policy.",
+        "alternates": [
+          {
+            "policy_name": "Vendor Risk Policy",
+            "excerpt": "Third Party Vendor Risk Policy",
+            "confidence": 0.45
+          }
+        ]
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The ICT Risk Policy references this topic (\u201cThe organization maintains a risk management framework for technology systems.\u2026\u201d) but does not specify: review frequency.",
+        "citation": "ICT Risk Governance Requirements \u2014 \u201c- establish annual risk reviews\u201d"
+      },
+      "policy_pr_number": 3
+    },
+    {
+      "code": "O5",
+      "statement": "Maintain evidence of risk assessments",
+      "citation": "ICT Risk Governance Requirements \u2014 \u201c- maintain evidence of risk assessments\u201d",
+      "confidence": 0.78,
+      "domain": "ICT Risk",
+      "mapping": {
+        "policy_name": "ICT Risk Policy",
+        "excerpt": "Risk assessments should be conducted periodically.",
+        "confidence": 0.95,
+        "rationale": "Best semantic overlap with a section of the ICT Risk Policy.",
+        "alternates": [
+          {
+            "policy_name": "Vendor Risk Policy",
+            "excerpt": "Third Party Vendor Risk Policy",
+            "confidence": 0.45
+          },
+          {
+            "policy_name": "Incident Response Policy",
+            "excerpt": "The organization shall maintain an incident response process.",
+            "confidence": 0.45
+          }
+        ]
+      },
+      "gap": {
+        "coverage_status": "Fully Covered",
+        "risk": "Low",
+        "reasoning": "The ICT Risk Policy addresses this obligation and includes the required specifics (frequency/evidence/ownership as applicable).",
+        "citation": "ICT Risk Governance Requirements \u2014 \u201c- maintain evidence of risk assessments\u201d"
+      },
+      "policy_pr_number": null
+    },
+    {
+      "code": "O6",
+      "statement": "Document incident escalation procedures",
+      "citation": "ICT Risk Governance Requirements \u2014 \u201c- document incident escalation procedures.\u201d",
+      "confidence": 0.7,
+      "domain": "Incident Response",
+      "mapping": {
+        "policy_name": "Incident Response Policy",
+        "excerpt": "The organization shall maintain an incident response process.",
+        "confidence": 0.78,
+        "rationale": "Best semantic overlap with a section of the Incident Response Policy.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The Incident Response Policy references this topic (\u201cThe organization shall maintain an incident response process.\u2026\u201d) but does not specify: escalation process.",
+        "citation": "ICT Risk Governance Requirements \u2014 \u201c- document incident escalation procedures.\u201d"
+      },
+      "policy_pr_number": 4
+    },
+    {
+      "code": "O7",
+      "statement": "Review critical ICT vendors at least annually",
+      "citation": "Third-Party ICT Providers \u2014 \u201cFinancial entities shall: - review critical ICT vendors at least annually\u201d",
+      "confidence": 0.9,
+      "domain": "Vendor Risk",
+      "mapping": {
+        "policy_name": "Vendor Risk Policy",
+        "excerpt": "Critical vendors shall be periodically reviewed.",
+        "confidence": 0.78,
+        "rationale": "Best semantic overlap with a section of the Vendor Risk Policy.",
+        "alternates": [
+          {
+            "policy_name": "ICT Risk Policy",
+            "excerpt": "The ICT Risk Team is responsible for maintaining the framework.",
+            "confidence": 0.367
+          }
+        ]
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The Vendor Risk Policy references this topic (\u201cCritical vendors shall be periodically reviewed.\u2026\u201d) but does not specify: review frequency.",
+        "citation": "Third-Party ICT Providers \u2014 \u201cFinancial entities shall: - review critical ICT vendors at least annually\u201d"
+      },
+      "policy_pr_number": 5
+    },
+    {
+      "code": "O8",
+      "statement": "Maintain evidence of vendor assessments",
+      "citation": "Third-Party ICT Providers \u2014 \u201c- maintain evidence of vendor assessments\u201d",
+      "confidence": 0.78,
+      "domain": "Vendor Risk",
+      "mapping": {
+        "policy_name": "ICT Risk Policy",
+        "excerpt": "Risk assessments should be conducted periodically.",
+        "confidence": 0.7,
+        "rationale": "Best semantic overlap with a section of the ICT Risk Policy.",
+        "alternates": [
+          {
+            "policy_name": "Vendor Risk Policy",
+            "excerpt": "Third Party Vendor Risk Policy",
+            "confidence": 0.45
+          },
+          {
+            "policy_name": "Incident Response Policy",
+            "excerpt": "The organization shall maintain an incident response process.",
+            "confidence": 0.45
+          }
+        ]
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The ICT Risk Policy references this topic (\u201cRisk assessments should be conducted periodically.\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+        "citation": "Third-Party ICT Providers \u2014 \u201c- maintain evidence of vendor assessments\u201d"
+      },
+      "policy_pr_number": 6
+    },
+    {
+      "code": "O9",
+      "statement": "Define responsible owners for vendor oversight",
+      "citation": "Third-Party ICT Providers \u2014 \u201c- define responsible owners for vendor oversight\u201d",
+      "confidence": 0.78,
+      "domain": "Vendor Risk",
+      "mapping": {
+        "policy_name": "ICT Risk Policy",
+        "excerpt": "The ICT Risk Team is responsible for maintaining the framework.",
+        "confidence": 0.65,
+        "rationale": "Best semantic overlap with a section of the ICT Risk Policy.",
+        "alternates": [
+          {
+            "policy_name": "Vendor Risk Policy",
+            "excerpt": "Third Party Vendor Risk Policy",
+            "confidence": 0.4
+          }
+        ]
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The ICT Risk Policy references this topic (\u201cThe ICT Risk Team is responsible for maintaining the framework.\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+        "citation": "Third-Party ICT Providers \u2014 \u201c- define responsible owners for vendor oversight\u201d"
+      },
+      "policy_pr_number": 7
+    },
+    {
+      "code": "O10",
+      "statement": "Establish escalation procedures for unresolved vendor risks",
+      "citation": "Third-Party ICT Providers \u2014 \u201c- establish escalation procedures for unresolved vendor risks.\u201d",
+      "confidence": 0.78,
+      "domain": "Vendor Risk",
+      "mapping": {
+        "policy_name": "Vendor Risk Policy",
+        "excerpt": "Third Party Vendor Risk Policy",
+        "confidence": 0.65,
+        "rationale": "Best semantic overlap with a section of the Vendor Risk Policy.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The Vendor Risk Policy references this topic (\u201cThird Party Vendor Risk Policy\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+        "citation": "Third-Party ICT Providers \u2014 \u201c- establish escalation procedures for unresolved vendor risks.\u201d"
+      },
+      "policy_pr_number": 8
+    },
+    {
+      "code": "O11",
+      "statement": "Maintain documented incident response procedures",
+      "citation": "Incident Management \u2014 \u201cFinancial entities shall: - maintain documented incident response procedures\u201d",
+      "confidence": 0.9,
+      "domain": "Incident Response",
+      "mapping": {
+        "policy_name": "Incident Response Policy",
+        "excerpt": "The organization shall maintain an incident response process.",
+        "confidence": 0.95,
+        "rationale": "Best semantic overlap with a section of the Incident Response Policy.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Fully Covered",
+        "risk": "Low",
+        "reasoning": "The Incident Response Policy addresses this obligation and includes the required specifics (frequency/evidence/ownership as applicable).",
+        "citation": "Incident Management \u2014 \u201cFinancial entities shall: - maintain documented incident response procedures\u201d"
+      },
+      "policy_pr_number": null
+    },
+    {
+      "code": "O12",
+      "statement": "Conduct annual incident-response testing",
+      "citation": "Incident Management \u2014 \u201c- conduct annual incident-response testing\u201d",
+      "confidence": 0.7,
+      "domain": "Incident Response",
+      "mapping": {
+        "policy_name": "Incident Response Policy",
+        "excerpt": "The organization shall maintain an incident response process.",
+        "confidence": 0.85,
+        "rationale": "Best semantic overlap with a section of the Incident Response Policy.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The Incident Response Policy references this topic (\u201cThe organization shall maintain an incident response process.\u2026\u201d) but does not specify: review frequency, testing requirement.",
+        "citation": "Incident Management \u2014 \u201c- conduct annual incident-response testing\u201d"
+      },
+      "policy_pr_number": 9
+    },
+    {
+      "code": "O13",
+      "statement": "Preserve evidence of testing activities",
+      "citation": "Incident Management \u2014 \u201c- preserve evidence of testing activities\u201d",
+      "confidence": 0.78,
+      "domain": "Incident Response",
+      "mapping": {
+        "policy_name": "Incident Response Policy",
+        "excerpt": "The security team coordinates incident management activities.",
+        "confidence": 0.7,
+        "rationale": "Best semantic overlap with a section of the Incident Response Policy.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The Incident Response Policy references this topic (\u201cThe security team coordinates incident management activities.\u2026\u201d) but does not specify: testing requirement.",
+        "citation": "Incident Management \u2014 \u201c- preserve evidence of testing activities\u201d"
+      },
+      "policy_pr_number": 10
+    },
+    {
+      "code": "O14",
+      "statement": "Document post-incident reviews",
+      "citation": "Incident Management \u2014 \u201c- document post-incident reviews.\u201d",
+      "confidence": 0.7,
+      "domain": "Incident Response",
+      "mapping": {
+        "policy_name": "Incident Response Policy",
+        "excerpt": "The organization shall maintain an incident response process.",
+        "confidence": 0.7,
+        "rationale": "Best semantic overlap with a section of the Incident Response Policy.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The Incident Response Policy references this topic (\u201cThe organization shall maintain an incident response process.\u2026\u201d) but does not specify: review frequency.",
+        "citation": "Incident Management \u2014 \u201c- document post-incident reviews.\u201d"
+      },
+      "policy_pr_number": 11
+    }
+  ],
+  "policy_pull_requests": [
+    {
+      "number": 1,
+      "title": "PR #001: address O2 in ICT Risk Policy",
+      "obligation_code": "O2",
+      "gap_description": "The ICT Risk Policy references this topic (\u201cThe organization maintains a risk management framework for technology systems.\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+      "regulatory_citation": "ICT Risk Governance Requirements \u2014 \u201cThe procedures shall: - identify critical ICT systems\u201d",
+      "affected_policy": "ICT Risk Policy",
+      "current_text": "The organization maintains a risk management framework for technology systems.",
+      "proposed_text": "The organization shall identify critical ICT systems.",
+      "modified_text": null,
+      "suggested_owner": "Jane Smith",
+      "suggested_owner_department": "Risk Management",
+      "risk_level": "Medium",
+      "confidence": 0.72,
+      "status": "approved",
+      "reviewer_note": "verified via proxy",
+      "escalated_to": null,
+      "decided_at": "2026-06-08T20:44:04.693075"
+    },
+    {
+      "number": 2,
+      "title": "PR #002: address O3 in New policy provision required",
+      "obligation_code": "O3",
+      "gap_description": "No uploaded internal policy addresses this regulatory obligation; a new policy provision is required.",
+      "regulatory_citation": "ICT Risk Governance Requirements \u2014 \u201c- define ownership responsibilities\u201d",
+      "affected_policy": "New policy provision required",
+      "current_text": "No existing provision addresses this obligation.",
+      "proposed_text": "The organization shall define ownership responsibilities. This activity shall be performed at least once every 12 months, retain documented evidence of completion, be assigned to a named responsible owner.",
+      "modified_text": null,
+      "suggested_owner": "Jane Smith",
+      "suggested_owner_department": "Risk Management",
+      "risk_level": "High",
+      "confidence": 0.7,
+      "status": "approved",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": "2026-06-08T20:44:57.694389"
+    },
+    {
+      "number": 3,
+      "title": "PR #003: address O4 in ICT Risk Policy",
+      "obligation_code": "O4",
+      "gap_description": "The ICT Risk Policy references this topic (\u201cThe organization maintains a risk management framework for technology systems.\u2026\u201d) but does not specify: review frequency.",
+      "regulatory_citation": "ICT Risk Governance Requirements \u2014 \u201c- establish annual risk reviews\u201d",
+      "affected_policy": "ICT Risk Policy",
+      "current_text": "The organization maintains a risk management framework for technology systems.",
+      "proposed_text": "The organization shall establish annual risk reviews. This activity shall be performed at least once every 12 months.",
+      "modified_text": null,
+      "suggested_owner": "Jane Smith",
+      "suggested_owner_department": "Risk Management",
+      "risk_level": "Medium",
+      "confidence": 0.72,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 4,
+      "title": "PR #004: address O6 in Incident Response Policy",
+      "obligation_code": "O6",
+      "gap_description": "The Incident Response Policy references this topic (\u201cThe organization shall maintain an incident response process.\u2026\u201d) but does not specify: escalation process.",
+      "regulatory_citation": "ICT Risk Governance Requirements \u2014 \u201c- document incident escalation procedures.\u201d",
+      "affected_policy": "Incident Response Policy",
+      "current_text": "The organization shall maintain an incident response process.",
+      "proposed_text": "The organization shall document incident escalation procedures. This activity shall follow a defined escalation process for unresolved issues.",
+      "modified_text": null,
+      "suggested_owner": "Sarah Lee",
+      "suggested_owner_department": "Security Operations",
+      "risk_level": "Medium",
+      "confidence": 0.77,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 5,
+      "title": "PR #005: address O7 in Vendor Risk Policy",
+      "obligation_code": "O7",
+      "gap_description": "The Vendor Risk Policy references this topic (\u201cCritical vendors shall be periodically reviewed.\u2026\u201d) but does not specify: review frequency.",
+      "regulatory_citation": "Third-Party ICT Providers \u2014 \u201cFinancial entities shall: - review critical ICT vendors at least annually\u201d",
+      "affected_policy": "Vendor Risk Policy",
+      "current_text": "Critical vendors shall be periodically reviewed.",
+      "proposed_text": "The organization shall review critical ICT vendors at least annually. This activity shall be performed at least once every 12 months.",
+      "modified_text": null,
+      "suggested_owner": "Michael Johnson",
+      "suggested_owner_department": "Procurement",
+      "risk_level": "Medium",
+      "confidence": 0.77,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 6,
+      "title": "PR #006: address O8 in ICT Risk Policy",
+      "obligation_code": "O8",
+      "gap_description": "The ICT Risk Policy references this topic (\u201cRisk assessments should be conducted periodically.\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+      "regulatory_citation": "Third-Party ICT Providers \u2014 \u201c- maintain evidence of vendor assessments\u201d",
+      "affected_policy": "ICT Risk Policy",
+      "current_text": "Risk assessments should be conducted periodically.",
+      "proposed_text": "The organization shall maintain evidence of vendor assessments.",
+      "modified_text": null,
+      "suggested_owner": "Michael Johnson",
+      "suggested_owner_department": "Procurement",
+      "risk_level": "Medium",
+      "confidence": 0.72,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 7,
+      "title": "PR #007: address O9 in ICT Risk Policy",
+      "obligation_code": "O9",
+      "gap_description": "The ICT Risk Policy references this topic (\u201cThe ICT Risk Team is responsible for maintaining the framework.\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+      "regulatory_citation": "Third-Party ICT Providers \u2014 \u201c- define responsible owners for vendor oversight\u201d",
+      "affected_policy": "ICT Risk Policy",
+      "current_text": "The ICT Risk Team is responsible for maintaining the framework.",
+      "proposed_text": "The organization shall define responsible owners for vendor oversight.",
+      "modified_text": null,
+      "suggested_owner": "Michael Johnson",
+      "suggested_owner_department": "Procurement",
+      "risk_level": "Medium",
+      "confidence": 0.7,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 8,
+      "title": "PR #008: address O10 in Vendor Risk Policy",
+      "obligation_code": "O10",
+      "gap_description": "The Vendor Risk Policy references this topic (\u201cThird Party Vendor Risk Policy\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+      "regulatory_citation": "Third-Party ICT Providers \u2014 \u201c- establish escalation procedures for unresolved vendor risks.\u201d",
+      "affected_policy": "Vendor Risk Policy",
+      "current_text": "Third Party Vendor Risk Policy",
+      "proposed_text": "The organization shall establish escalation procedures for unresolved vendor risks.",
+      "modified_text": null,
+      "suggested_owner": "Michael Johnson",
+      "suggested_owner_department": "Procurement",
+      "risk_level": "Medium",
+      "confidence": 0.7,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 9,
+      "title": "PR #009: address O12 in Incident Response Policy",
+      "obligation_code": "O12",
+      "gap_description": "The Incident Response Policy references this topic (\u201cThe organization shall maintain an incident response process.\u2026\u201d) but does not specify: review frequency, testing requirement.",
+      "regulatory_citation": "Incident Management \u2014 \u201c- conduct annual incident-response testing\u201d",
+      "affected_policy": "Incident Response Policy",
+      "current_text": "The organization shall maintain an incident response process.",
+      "proposed_text": "The organization shall conduct annual incident-response testing. This activity shall be performed at least once every 12 months, be tested on a defined schedule.",
+      "modified_text": null,
+      "suggested_owner": "Sarah Lee",
+      "suggested_owner_department": "Security Operations",
+      "risk_level": "Medium",
+      "confidence": 0.8,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 10,
+      "title": "PR #010: address O13 in Incident Response Policy",
+      "obligation_code": "O13",
+      "gap_description": "The Incident Response Policy references this topic (\u201cThe security team coordinates incident management activities.\u2026\u201d) but does not specify: testing requirement.",
+      "regulatory_citation": "Incident Management \u2014 \u201c- preserve evidence of testing activities\u201d",
+      "affected_policy": "Incident Response Policy",
+      "current_text": "The security team coordinates incident management activities.",
+      "proposed_text": "The organization shall preserve evidence of testing activities. This activity shall be tested on a defined schedule.",
+      "modified_text": null,
+      "suggested_owner": "Sarah Lee",
+      "suggested_owner_department": "Security Operations",
+      "risk_level": "Medium",
+      "confidence": 0.72,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 11,
+      "title": "PR #011: address O14 in Incident Response Policy",
+      "obligation_code": "O14",
+      "gap_description": "The Incident Response Policy references this topic (\u201cThe organization shall maintain an incident response process.\u2026\u201d) but does not specify: review frequency.",
+      "regulatory_citation": "Incident Management \u2014 \u201c- document post-incident reviews.\u201d",
+      "affected_policy": "Incident Response Policy",
+      "current_text": "The organization shall maintain an incident response process.",
+      "proposed_text": "The organization shall document post-incident reviews. This activity shall be performed at least once every 12 months.",
+      "modified_text": null,
+      "suggested_owner": "Sarah Lee",
+      "suggested_owner_department": "Security Operations",
+      "risk_level": "Medium",
+      "confidence": 0.72,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    }
+  ],
+  "audit_trail": {
+    "events": [
+      {
+        "event_type": "run_created",
+        "action": null,
+        "actor": "analyst",
+        "summary": "Created review workspace 'DORA ICT Risk Review'.",
+        "obligation_id": null,
+        "pr_id": null,
+        "detail": null,
+        "timestamp": "2026-06-08T20:38:22.378898"
+      },
+      {
+        "event_type": "documents_uploaded",
+        "action": null,
+        "actor": "analyst",
+        "summary": "Uploaded regulation: DORA_ICT_Risk_Update_2026.pdf",
+        "obligation_id": null,
+        "pr_id": null,
+        "detail": {
+          "document_id": "a51d3f44e3f242dd8a8ea34a8416fa95",
+          "kind": "regulation",
+          "filename": "DORA_ICT_Risk_Update_2026.pdf"
+        },
+        "timestamp": "2026-06-08T20:38:22.449621"
+      },
+      {
+        "event_type": "documents_uploaded",
+        "action": null,
+        "actor": "analyst",
+        "summary": "Uploaded policy: ICT_Risk_Policy.pdf",
+        "obligation_id": null,
+        "pr_id": null,
+        "detail": {
+          "document_id": "87892364b6c847ae8151ab6e186d992c",
+          "kind": "policy",
+          "filename": "ICT_Risk_Policy.pdf"
+        },
+        "timestamp": "2026-06-08T20:38:22.471577"
+      },
+      {
+        "event_type": "documents_uploaded",
+        "action": null,
+        "actor": "analyst",
+        "summary": "Uploaded policy: Vendor_Risk_Policy.pdf",
+        "obligation_id": null,
+        "pr_id": null,
+        "detail": {
+          "document_id": "4eecfdd3ebaf4c56bbd1d51ac5c010be",
+          "kind": "policy",
+          "filename": "Vendor_Risk_Policy.pdf"
+        },
+        "timestamp": "2026-06-08T20:38:22.492233"
+      },
+      {
+        "event_type": "documents_uploaded",
+        "action": null,
+        "actor": "analyst",
+        "summary": "Uploaded policy: Incident_Response_Policy.pdf",
+        "obligation_id": null,
+        "pr_id": null,
+        "detail": {
+          "document_id": "129ad83c255a4d5682fb6684ae4a7029",
+          "kind": "policy",
+          "filename": "Incident_Response_Policy.pdf"
+        },
+        "timestamp": "2026-06-08T20:38:22.511451"
+      },
+      {
+        "event_type": "documents_uploaded",
+        "action": null,
+        "actor": "analyst",
+        "summary": "Uploaded matrix: responsibility_matrix.csv",
+        "obligation_id": null,
+        "pr_id": null,
+        "detail": {
+          "document_id": "feca8c43979f4539b545d69358bcc262",
+          "kind": "matrix",
+          "filename": "responsibility_matrix.csv"
+        },
+        "timestamp": "2026-06-08T20:38:22.526208"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O1 \u2192 Fully Covered (Low risk)",
+        "obligation_id": "4cc7f48f6bde42b584bc3e4c83c97967",
+        "pr_id": null,
+        "detail": {
+          "regulatory_source": "ICT Risk Governance Requirements \u2014 \u201cFinancial entities shall maintain documented ICT risk management procedures\u201d",
+          "obligation": "Maintain documented ICT risk management procedures",
+          "domain": "ICT Risk",
+          "policy_mapping": "ICT Risk Policy",
+          "policy_excerpt": "The organization maintains a risk management framework for technology systems.",
+          "mapping_confidence": 0.85,
+          "coverage_status": "Fully Covered",
+          "risk": "Low",
+          "gap_reasoning": "The ICT Risk Policy addresses this obligation and includes the required specifics (frequency/evidence/ownership as applicable).",
+          "proposed_amendment": null,
+          "responsible_owner": null
+        },
+        "timestamp": "2026-06-08T20:40:52.523134"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O2 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "b9033130349c4c9aae77379863a38fc6",
+        "pr_id": "ce045a3802d341d2b27ac8d8ec257527",
+        "detail": {
+          "regulatory_source": "ICT Risk Governance Requirements \u2014 \u201cThe procedures shall: - identify critical ICT systems\u201d",
+          "obligation": "Identify critical ICT systems",
+          "domain": "ICT Risk",
+          "policy_mapping": "ICT Risk Policy",
+          "policy_excerpt": "The organization maintains a risk management framework for technology systems.",
+          "mapping_confidence": 0.7,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The ICT Risk Policy references this topic (\u201cThe organization maintains a risk management framework for technology systems.\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+          "proposed_amendment": "The organization shall identify critical ICT systems.",
+          "responsible_owner": "Jane Smith"
+        },
+        "timestamp": "2026-06-08T20:40:52.524791"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #001: address O2 in ICT Risk Policy",
+        "obligation_id": "b9033130349c4c9aae77379863a38fc6",
+        "pr_id": "ce045a3802d341d2b27ac8d8ec257527",
+        "detail": {
+          "number": 1,
+          "affected_policy": "ICT Risk Policy",
+          "risk": "Medium",
+          "suggested_owner": "Jane Smith",
+          "confidence": 0.72
+        },
+        "timestamp": "2026-06-08T20:40:52.524796"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O3 \u2192 Not Covered (High risk)",
+        "obligation_id": "3f3383e34a5a4042bef77a303fca4b3d",
+        "pr_id": "20843dfb277b470db8400bc856aa635e",
+        "detail": {
+          "regulatory_source": "ICT Risk Governance Requirements \u2014 \u201c- define ownership responsibilities\u201d",
+          "obligation": "Define ownership responsibilities",
+          "domain": "ICT Risk",
+          "policy_mapping": null,
+          "policy_excerpt": null,
+          "mapping_confidence": 0.2,
+          "coverage_status": "Not Covered",
+          "risk": "High",
+          "gap_reasoning": "No uploaded internal policy addresses this regulatory obligation; a new policy provision is required.",
+          "proposed_amendment": "The organization shall define ownership responsibilities. This activity shall be performed at least once every 12 months, retain documented evidence of completion, be assigned to a named responsible owner.",
+          "responsible_owner": "Jane Smith"
+        },
+        "timestamp": "2026-06-08T20:40:52.525598"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #002: address O3 in New policy provision required",
+        "obligation_id": "3f3383e34a5a4042bef77a303fca4b3d",
+        "pr_id": "20843dfb277b470db8400bc856aa635e",
+        "detail": {
+          "number": 2,
+          "affected_policy": "New policy provision required",
+          "risk": "High",
+          "suggested_owner": "Jane Smith",
+          "confidence": 0.7
+        },
+        "timestamp": "2026-06-08T20:40:52.525602"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O4 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "a7187fabd8f4435dbaf19dcbd8f5026a",
+        "pr_id": "e08c2ef4727c4e5182e0d0fc809f464c",
+        "detail": {
+          "regulatory_source": "ICT Risk Governance Requirements \u2014 \u201c- establish annual risk reviews\u201d",
+          "obligation": "Establish annual risk reviews",
+          "domain": "ICT Risk",
+          "policy_mapping": "ICT Risk Policy",
+          "policy_excerpt": "The organization maintains a risk management framework for technology systems.",
+          "mapping_confidence": 0.7,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The ICT Risk Policy references this topic (\u201cThe organization maintains a risk management framework for technology systems.\u2026\u201d) but does not specify: review frequency.",
+          "proposed_amendment": "The organization shall establish annual risk reviews. This activity shall be performed at least once every 12 months.",
+          "responsible_owner": "Jane Smith"
+        },
+        "timestamp": "2026-06-08T20:40:52.526252"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #003: address O4 in ICT Risk Policy",
+        "obligation_id": "a7187fabd8f4435dbaf19dcbd8f5026a",
+        "pr_id": "e08c2ef4727c4e5182e0d0fc809f464c",
+        "detail": {
+          "number": 3,
+          "affected_policy": "ICT Risk Policy",
+          "risk": "Medium",
+          "suggested_owner": "Jane Smith",
+          "confidence": 0.72
+        },
+        "timestamp": "2026-06-08T20:40:52.526256"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O5 \u2192 Fully Covered (Low risk)",
+        "obligation_id": "9de716ea9a1e41af8a26eac2def628f1",
+        "pr_id": null,
+        "detail": {
+          "regulatory_source": "ICT Risk Governance Requirements \u2014 \u201c- maintain evidence of risk assessments\u201d",
+          "obligation": "Maintain evidence of risk assessments",
+          "domain": "ICT Risk",
+          "policy_mapping": "ICT Risk Policy",
+          "policy_excerpt": "Risk assessments should be conducted periodically.",
+          "mapping_confidence": 0.95,
+          "coverage_status": "Fully Covered",
+          "risk": "Low",
+          "gap_reasoning": "The ICT Risk Policy addresses this obligation and includes the required specifics (frequency/evidence/ownership as applicable).",
+          "proposed_amendment": null,
+          "responsible_owner": null
+        },
+        "timestamp": "2026-06-08T20:40:52.526641"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O6 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "1a5c6cf07d634907b69adf1d77f5b705",
+        "pr_id": "791047d9eab444c8a29d6fdb20ad1456",
+        "detail": {
+          "regulatory_source": "ICT Risk Governance Requirements \u2014 \u201c- document incident escalation procedures.\u201d",
+          "obligation": "Document incident escalation procedures",
+          "domain": "Incident Response",
+          "policy_mapping": "Incident Response Policy",
+          "policy_excerpt": "The organization shall maintain an incident response process.",
+          "mapping_confidence": 0.78,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The Incident Response Policy references this topic (\u201cThe organization shall maintain an incident response process.\u2026\u201d) but does not specify: escalation process.",
+          "proposed_amendment": "The organization shall document incident escalation procedures. This activity shall follow a defined escalation process for unresolved issues.",
+          "responsible_owner": "Sarah Lee"
+        },
+        "timestamp": "2026-06-08T20:40:52.527206"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #004: address O6 in Incident Response Policy",
+        "obligation_id": "1a5c6cf07d634907b69adf1d77f5b705",
+        "pr_id": "791047d9eab444c8a29d6fdb20ad1456",
+        "detail": {
+          "number": 4,
+          "affected_policy": "Incident Response Policy",
+          "risk": "Medium",
+          "suggested_owner": "Sarah Lee",
+          "confidence": 0.77
+        },
+        "timestamp": "2026-06-08T20:40:52.527211"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O7 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "d4e389547a8f43e78d7aaf0dcbc2aae8",
+        "pr_id": "e66d69442f62497cbf2ba0109ead02ab",
+        "detail": {
+          "regulatory_source": "Third-Party ICT Providers \u2014 \u201cFinancial entities shall: - review critical ICT vendors at least annually\u201d",
+          "obligation": "Review critical ICT vendors at least annually",
+          "domain": "Vendor Risk",
+          "policy_mapping": "Vendor Risk Policy",
+          "policy_excerpt": "Critical vendors shall be periodically reviewed.",
+          "mapping_confidence": 0.78,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The Vendor Risk Policy references this topic (\u201cCritical vendors shall be periodically reviewed.\u2026\u201d) but does not specify: review frequency.",
+          "proposed_amendment": "The organization shall review critical ICT vendors at least annually. This activity shall be performed at least once every 12 months.",
+          "responsible_owner": "Michael Johnson"
+        },
+        "timestamp": "2026-06-08T20:40:52.527812"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #005: address O7 in Vendor Risk Policy",
+        "obligation_id": "d4e389547a8f43e78d7aaf0dcbc2aae8",
+        "pr_id": "e66d69442f62497cbf2ba0109ead02ab",
+        "detail": {
+          "number": 5,
+          "affected_policy": "Vendor Risk Policy",
+          "risk": "Medium",
+          "suggested_owner": "Michael Johnson",
+          "confidence": 0.77
+        },
+        "timestamp": "2026-06-08T20:40:52.527816"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O8 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "03c60b3f945a4456bc2eb2b93f7a7fa9",
+        "pr_id": "2293786300734353bdda1ca69b08dc1e",
+        "detail": {
+          "regulatory_source": "Third-Party ICT Providers \u2014 \u201c- maintain evidence of vendor assessments\u201d",
+          "obligation": "Maintain evidence of vendor assessments",
+          "domain": "Vendor Risk",
+          "policy_mapping": "ICT Risk Policy",
+          "policy_excerpt": "Risk assessments should be conducted periodically.",
+          "mapping_confidence": 0.7,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The ICT Risk Policy references this topic (\u201cRisk assessments should be conducted periodically.\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+          "proposed_amendment": "The organization shall maintain evidence of vendor assessments.",
+          "responsible_owner": "Michael Johnson"
+        },
+        "timestamp": "2026-06-08T20:40:52.528399"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #006: address O8 in ICT Risk Policy",
+        "obligation_id": "03c60b3f945a4456bc2eb2b93f7a7fa9",
+        "pr_id": "2293786300734353bdda1ca69b08dc1e",
+        "detail": {
+          "number": 6,
+          "affected_policy": "ICT Risk Policy",
+          "risk": "Medium",
+          "suggested_owner": "Michael Johnson",
+          "confidence": 0.72
+        },
+        "timestamp": "2026-06-08T20:40:52.528402"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O9 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "611c3ad61cd94fc499138fad8729e4c0",
+        "pr_id": "8991dc7d7bb1405f9c78da127bdf624b",
+        "detail": {
+          "regulatory_source": "Third-Party ICT Providers \u2014 \u201c- define responsible owners for vendor oversight\u201d",
+          "obligation": "Define responsible owners for vendor oversight",
+          "domain": "Vendor Risk",
+          "policy_mapping": "ICT Risk Policy",
+          "policy_excerpt": "The ICT Risk Team is responsible for maintaining the framework.",
+          "mapping_confidence": 0.65,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The ICT Risk Policy references this topic (\u201cThe ICT Risk Team is responsible for maintaining the framework.\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+          "proposed_amendment": "The organization shall define responsible owners for vendor oversight.",
+          "responsible_owner": "Michael Johnson"
+        },
+        "timestamp": "2026-06-08T20:40:52.528947"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #007: address O9 in ICT Risk Policy",
+        "obligation_id": "611c3ad61cd94fc499138fad8729e4c0",
+        "pr_id": "8991dc7d7bb1405f9c78da127bdf624b",
+        "detail": {
+          "number": 7,
+          "affected_policy": "ICT Risk Policy",
+          "risk": "Medium",
+          "suggested_owner": "Michael Johnson",
+          "confidence": 0.7
+        },
+        "timestamp": "2026-06-08T20:40:52.528951"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O10 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "60b04fa9d6f94d7fa90c25dcfdf2bbe3",
+        "pr_id": "2d367794846d429e909497b76dd0ba55",
+        "detail": {
+          "regulatory_source": "Third-Party ICT Providers \u2014 \u201c- establish escalation procedures for unresolved vendor risks.\u201d",
+          "obligation": "Establish escalation procedures for unresolved vendor risks",
+          "domain": "Vendor Risk",
+          "policy_mapping": "Vendor Risk Policy",
+          "policy_excerpt": "Third Party Vendor Risk Policy",
+          "mapping_confidence": 0.65,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The Vendor Risk Policy references this topic (\u201cThird Party Vendor Risk Policy\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+          "proposed_amendment": "The organization shall establish escalation procedures for unresolved vendor risks.",
+          "responsible_owner": "Michael Johnson"
+        },
+        "timestamp": "2026-06-08T20:40:52.529485"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #008: address O10 in Vendor Risk Policy",
+        "obligation_id": "60b04fa9d6f94d7fa90c25dcfdf2bbe3",
+        "pr_id": "2d367794846d429e909497b76dd0ba55",
+        "detail": {
+          "number": 8,
+          "affected_policy": "Vendor Risk Policy",
+          "risk": "Medium",
+          "suggested_owner": "Michael Johnson",
+          "confidence": 0.7
+        },
+        "timestamp": "2026-06-08T20:40:52.529489"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O11 \u2192 Fully Covered (Low risk)",
+        "obligation_id": "374a3975c0914e91a6c683614f831069",
+        "pr_id": null,
+        "detail": {
+          "regulatory_source": "Incident Management \u2014 \u201cFinancial entities shall: - maintain documented incident response procedures\u201d",
+          "obligation": "Maintain documented incident response procedures",
+          "domain": "Incident Response",
+          "policy_mapping": "Incident Response Policy",
+          "policy_excerpt": "The organization shall maintain an incident response process.",
+          "mapping_confidence": 0.95,
+          "coverage_status": "Fully Covered",
+          "risk": "Low",
+          "gap_reasoning": "The Incident Response Policy addresses this obligation and includes the required specifics (frequency/evidence/ownership as applicable).",
+          "proposed_amendment": null,
+          "responsible_owner": null
+        },
+        "timestamp": "2026-06-08T20:40:52.529837"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O12 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "7df5d92e2b23487d8ed981088bb8c9b6",
+        "pr_id": "7e96413613ff4efba48cbe3fba831821",
+        "detail": {
+          "regulatory_source": "Incident Management \u2014 \u201c- conduct annual incident-response testing\u201d",
+          "obligation": "Conduct annual incident-response testing",
+          "domain": "Incident Response",
+          "policy_mapping": "Incident Response Policy",
+          "policy_excerpt": "The organization shall maintain an incident response process.",
+          "mapping_confidence": 0.85,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The Incident Response Policy references this topic (\u201cThe organization shall maintain an incident response process.\u2026\u201d) but does not specify: review frequency, testing requirement.",
+          "proposed_amendment": "The organization shall conduct annual incident-response testing. This activity shall be performed at least once every 12 months, be tested on a defined schedule.",
+          "responsible_owner": "Sarah Lee"
+        },
+        "timestamp": "2026-06-08T20:40:52.530340"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #009: address O12 in Incident Response Policy",
+        "obligation_id": "7df5d92e2b23487d8ed981088bb8c9b6",
+        "pr_id": "7e96413613ff4efba48cbe3fba831821",
+        "detail": {
+          "number": 9,
+          "affected_policy": "Incident Response Policy",
+          "risk": "Medium",
+          "suggested_owner": "Sarah Lee",
+          "confidence": 0.8
+        },
+        "timestamp": "2026-06-08T20:40:52.530344"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O13 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "b966603a547446b89ca4ee39ff9cfe00",
+        "pr_id": "a628ef2f8cb04f9c912c9a767e7b90e0",
+        "detail": {
+          "regulatory_source": "Incident Management \u2014 \u201c- preserve evidence of testing activities\u201d",
+          "obligation": "Preserve evidence of testing activities",
+          "domain": "Incident Response",
+          "policy_mapping": "Incident Response Policy",
+          "policy_excerpt": "The security team coordinates incident management activities.",
+          "mapping_confidence": 0.7,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The Incident Response Policy references this topic (\u201cThe security team coordinates incident management activities.\u2026\u201d) but does not specify: testing requirement.",
+          "proposed_amendment": "The organization shall preserve evidence of testing activities. This activity shall be tested on a defined schedule.",
+          "responsible_owner": "Sarah Lee"
+        },
+        "timestamp": "2026-06-08T20:40:52.530873"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #010: address O13 in Incident Response Policy",
+        "obligation_id": "b966603a547446b89ca4ee39ff9cfe00",
+        "pr_id": "a628ef2f8cb04f9c912c9a767e7b90e0",
+        "detail": {
+          "number": 10,
+          "affected_policy": "Incident Response Policy",
+          "risk": "Medium",
+          "suggested_owner": "Sarah Lee",
+          "confidence": 0.72
+        },
+        "timestamp": "2026-06-08T20:40:52.530877"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O14 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "f5a8f7bbdb4241b6a8239169c99b34c6",
+        "pr_id": "e3d939afa940462d8456e1ec4c00a690",
+        "detail": {
+          "regulatory_source": "Incident Management \u2014 \u201c- document post-incident reviews.\u201d",
+          "obligation": "Document post-incident reviews",
+          "domain": "Incident Response",
+          "policy_mapping": "Incident Response Policy",
+          "policy_excerpt": "The organization shall maintain an incident response process.",
+          "mapping_confidence": 0.7,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The Incident Response Policy references this topic (\u201cThe organization shall maintain an incident response process.\u2026\u201d) but does not specify: review frequency.",
+          "proposed_amendment": "The organization shall document post-incident reviews. This activity shall be performed at least once every 12 months.",
+          "responsible_owner": "Sarah Lee"
+        },
+        "timestamp": "2026-06-08T20:40:52.531809"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #011: address O14 in Incident Response Policy",
+        "obligation_id": "f5a8f7bbdb4241b6a8239169c99b34c6",
+        "pr_id": "e3d939afa940462d8456e1ec4c00a690",
+        "detail": {
+          "number": 11,
+          "affected_policy": "Incident Response Policy",
+          "risk": "Medium",
+          "suggested_owner": "Sarah Lee",
+          "confidence": 0.72
+        },
+        "timestamp": "2026-06-08T20:40:52.531813"
+      },
+      {
+        "event_type": "analysis_completed",
+        "action": null,
+        "actor": "system",
+        "summary": "Analysis complete (demo mode): 14 obligations, 11 gaps, 11 policy pull requests.",
+        "obligation_id": null,
+        "pr_id": null,
+        "detail": {
+          "mode": "demo",
+          "provider": "demo",
+          "model": "deterministic-heuristics",
+          "obligations": 14,
+          "gaps": 11,
+          "policy_prs": 11
+        },
+        "timestamp": "2026-06-08T20:40:52.531816"
+      },
+      {
+        "event_type": "review_decision",
+        "action": "approve",
+        "actor": "analyst",
+        "summary": "Reviewer approved PR #001: address O2 in ICT Risk Policy",
+        "obligation_id": "b9033130349c4c9aae77379863a38fc6",
+        "pr_id": "ce045a3802d341d2b27ac8d8ec257527",
+        "detail": {
+          "action": "approve",
+          "status": "approved",
+          "note": "verified via proxy",
+          "modified_text": null,
+          "escalated_to": null
+        },
+        "timestamp": "2026-06-08T20:44:04.693627"
+      },
+      {
+        "event_type": "review_decision",
+        "action": "approve",
+        "actor": "analyst",
+        "summary": "Reviewer approved PR #002: address O3 in New policy provision required",
+        "obligation_id": "3f3383e34a5a4042bef77a303fca4b3d",
+        "pr_id": "20843dfb277b470db8400bc856aa635e",
+        "detail": {
+          "action": "approve",
+          "status": "approved",
+          "note": null,
+          "modified_text": null,
+          "escalated_to": null
+        },
+        "timestamp": "2026-06-08T20:44:57.694754"
+      }
+    ],
+    "traces": [
+      {
+        "obligation_code": "O1",
+        "obligation_statement": "Maintain documented ICT risk management procedures",
+        "domain": "ICT Risk",
+        "regulatory_source": "ICT Risk Governance Requirements \u2014 \u201cFinancial entities shall maintain documented ICT risk management procedures\u201d",
+        "obligation_confidence": 0.9,
+        "policy_mapping": "ICT Risk Policy",
+        "policy_excerpt": "The organization maintains a risk management framework for technology systems.",
+        "mapping_confidence": 0.85,
+        "coverage_status": "Fully Covered",
+        "risk": "Low",
+        "gap_reasoning": "The ICT Risk Policy addresses this obligation and includes the required specifics (frequency/evidence/ownership as applicable).",
+        "pr_number": null,
+        "proposed_amendment_current": null,
+        "proposed_amendment_proposed": null,
+        "review_status": "accepted_no_change",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": null,
+        "responsible_department": null,
+        "created_at": "2026-06-08T20:40:52.517527",
+        "last_updated": "2026-06-08T20:40:52.520922"
+      },
+      {
+        "obligation_code": "O2",
+        "obligation_statement": "Identify critical ICT systems",
+        "domain": "ICT Risk",
+        "regulatory_source": "ICT Risk Governance Requirements \u2014 \u201cThe procedures shall: - identify critical ICT systems\u201d",
+        "obligation_confidence": 0.82,
+        "policy_mapping": "ICT Risk Policy",
+        "policy_excerpt": "The organization maintains a risk management framework for technology systems.",
+        "mapping_confidence": 0.7,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The ICT Risk Policy references this topic (\u201cThe organization maintains a risk management framework for technology systems.\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+        "pr_number": 1,
+        "proposed_amendment_current": "The organization maintains a risk management framework for technology systems.",
+        "proposed_amendment_proposed": "The organization shall identify critical ICT systems.",
+        "review_status": "approved",
+        "review_note": "verified via proxy",
+        "escalated_to": null,
+        "decided_at": "2026-06-08T20:44:04.693075",
+        "responsible_owner": "Jane Smith",
+        "responsible_department": "Risk Management",
+        "created_at": "2026-06-08T20:40:52.517536",
+        "last_updated": "2026-06-08T20:44:04.694604"
+      },
+      {
+        "obligation_code": "O3",
+        "obligation_statement": "Define ownership responsibilities",
+        "domain": "ICT Risk",
+        "regulatory_source": "ICT Risk Governance Requirements \u2014 \u201c- define ownership responsibilities\u201d",
+        "obligation_confidence": 0.7,
+        "policy_mapping": null,
+        "policy_excerpt": null,
+        "mapping_confidence": 0.2,
+        "coverage_status": "Not Covered",
+        "risk": "High",
+        "gap_reasoning": "No uploaded internal policy addresses this regulatory obligation; a new policy provision is required.",
+        "pr_number": 2,
+        "proposed_amendment_current": "No existing provision addresses this obligation.",
+        "proposed_amendment_proposed": "The organization shall define ownership responsibilities. This activity shall be performed at least once every 12 months, retain documented evidence of completion, be assigned to a named responsible owner.",
+        "review_status": "approved",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": "2026-06-08T20:44:57.694389",
+        "responsible_owner": "Jane Smith",
+        "responsible_department": "Risk Management",
+        "created_at": "2026-06-08T20:40:52.517540",
+        "last_updated": "2026-06-08T20:44:57.696852"
+      },
+      {
+        "obligation_code": "O4",
+        "obligation_statement": "Establish annual risk reviews",
+        "domain": "ICT Risk",
+        "regulatory_source": "ICT Risk Governance Requirements \u2014 \u201c- establish annual risk reviews\u201d",
+        "obligation_confidence": 0.7,
+        "policy_mapping": "ICT Risk Policy",
+        "policy_excerpt": "The organization maintains a risk management framework for technology systems.",
+        "mapping_confidence": 0.7,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The ICT Risk Policy references this topic (\u201cThe organization maintains a risk management framework for technology systems.\u2026\u201d) but does not specify: review frequency.",
+        "pr_number": 3,
+        "proposed_amendment_current": "The organization maintains a risk management framework for technology systems.",
+        "proposed_amendment_proposed": "The organization shall establish annual risk reviews. This activity shall be performed at least once every 12 months.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Jane Smith",
+        "responsible_department": "Risk Management",
+        "created_at": "2026-06-08T20:40:52.517543",
+        "last_updated": "2026-06-08T20:40:52.525991"
+      },
+      {
+        "obligation_code": "O5",
+        "obligation_statement": "Maintain evidence of risk assessments",
+        "domain": "ICT Risk",
+        "regulatory_source": "ICT Risk Governance Requirements \u2014 \u201c- maintain evidence of risk assessments\u201d",
+        "obligation_confidence": 0.78,
+        "policy_mapping": "ICT Risk Policy",
+        "policy_excerpt": "Risk assessments should be conducted periodically.",
+        "mapping_confidence": 0.95,
+        "coverage_status": "Fully Covered",
+        "risk": "Low",
+        "gap_reasoning": "The ICT Risk Policy addresses this obligation and includes the required specifics (frequency/evidence/ownership as applicable).",
+        "pr_number": null,
+        "proposed_amendment_current": null,
+        "proposed_amendment_proposed": null,
+        "review_status": "accepted_no_change",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": null,
+        "responsible_department": null,
+        "created_at": "2026-06-08T20:40:52.517547",
+        "last_updated": "2026-06-08T20:40:52.526355"
+      },
+      {
+        "obligation_code": "O6",
+        "obligation_statement": "Document incident escalation procedures",
+        "domain": "Incident Response",
+        "regulatory_source": "ICT Risk Governance Requirements \u2014 \u201c- document incident escalation procedures.\u201d",
+        "obligation_confidence": 0.7,
+        "policy_mapping": "Incident Response Policy",
+        "policy_excerpt": "The organization shall maintain an incident response process.",
+        "mapping_confidence": 0.78,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The Incident Response Policy references this topic (\u201cThe organization shall maintain an incident response process.\u2026\u201d) but does not specify: escalation process.",
+        "pr_number": 4,
+        "proposed_amendment_current": "The organization shall maintain an incident response process.",
+        "proposed_amendment_proposed": "The organization shall document incident escalation procedures. This activity shall follow a defined escalation process for unresolved issues.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Sarah Lee",
+        "responsible_department": "Security Operations",
+        "created_at": "2026-06-08T20:40:52.517550",
+        "last_updated": "2026-06-08T20:40:52.526949"
+      },
+      {
+        "obligation_code": "O7",
+        "obligation_statement": "Review critical ICT vendors at least annually",
+        "domain": "Vendor Risk",
+        "regulatory_source": "Third-Party ICT Providers \u2014 \u201cFinancial entities shall: - review critical ICT vendors at least annually\u201d",
+        "obligation_confidence": 0.9,
+        "policy_mapping": "Vendor Risk Policy",
+        "policy_excerpt": "Critical vendors shall be periodically reviewed.",
+        "mapping_confidence": 0.78,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The Vendor Risk Policy references this topic (\u201cCritical vendors shall be periodically reviewed.\u2026\u201d) but does not specify: review frequency.",
+        "pr_number": 5,
+        "proposed_amendment_current": "Critical vendors shall be periodically reviewed.",
+        "proposed_amendment_proposed": "The organization shall review critical ICT vendors at least annually. This activity shall be performed at least once every 12 months.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Michael Johnson",
+        "responsible_department": "Procurement",
+        "created_at": "2026-06-08T20:40:52.517553",
+        "last_updated": "2026-06-08T20:40:52.527553"
+      },
+      {
+        "obligation_code": "O8",
+        "obligation_statement": "Maintain evidence of vendor assessments",
+        "domain": "Vendor Risk",
+        "regulatory_source": "Third-Party ICT Providers \u2014 \u201c- maintain evidence of vendor assessments\u201d",
+        "obligation_confidence": 0.78,
+        "policy_mapping": "ICT Risk Policy",
+        "policy_excerpt": "Risk assessments should be conducted periodically.",
+        "mapping_confidence": 0.7,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The ICT Risk Policy references this topic (\u201cRisk assessments should be conducted periodically.\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+        "pr_number": 6,
+        "proposed_amendment_current": "Risk assessments should be conducted periodically.",
+        "proposed_amendment_proposed": "The organization shall maintain evidence of vendor assessments.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Michael Johnson",
+        "responsible_department": "Procurement",
+        "created_at": "2026-06-08T20:40:52.517557",
+        "last_updated": "2026-06-08T20:40:52.528154"
+      },
+      {
+        "obligation_code": "O9",
+        "obligation_statement": "Define responsible owners for vendor oversight",
+        "domain": "Vendor Risk",
+        "regulatory_source": "Third-Party ICT Providers \u2014 \u201c- define responsible owners for vendor oversight\u201d",
+        "obligation_confidence": 0.78,
+        "policy_mapping": "ICT Risk Policy",
+        "policy_excerpt": "The ICT Risk Team is responsible for maintaining the framework.",
+        "mapping_confidence": 0.65,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The ICT Risk Policy references this topic (\u201cThe ICT Risk Team is responsible for maintaining the framework.\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+        "pr_number": 7,
+        "proposed_amendment_current": "The ICT Risk Team is responsible for maintaining the framework.",
+        "proposed_amendment_proposed": "The organization shall define responsible owners for vendor oversight.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Michael Johnson",
+        "responsible_department": "Procurement",
+        "created_at": "2026-06-08T20:40:52.517561",
+        "last_updated": "2026-06-08T20:40:52.528719"
+      },
+      {
+        "obligation_code": "O10",
+        "obligation_statement": "Establish escalation procedures for unresolved vendor risks",
+        "domain": "Vendor Risk",
+        "regulatory_source": "Third-Party ICT Providers \u2014 \u201c- establish escalation procedures for unresolved vendor risks.\u201d",
+        "obligation_confidence": 0.78,
+        "policy_mapping": "Vendor Risk Policy",
+        "policy_excerpt": "Third Party Vendor Risk Policy",
+        "mapping_confidence": 0.65,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The Vendor Risk Policy references this topic (\u201cThird Party Vendor Risk Policy\u2026\u201d) but does not specify: specific, testable provisions (e.g. frequency, evidence retention, or ownership).",
+        "pr_number": 8,
+        "proposed_amendment_current": "Third Party Vendor Risk Policy",
+        "proposed_amendment_proposed": "The organization shall establish escalation procedures for unresolved vendor risks.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Michael Johnson",
+        "responsible_department": "Procurement",
+        "created_at": "2026-06-08T20:40:52.517565",
+        "last_updated": "2026-06-08T20:40:52.529258"
+      },
+      {
+        "obligation_code": "O11",
+        "obligation_statement": "Maintain documented incident response procedures",
+        "domain": "Incident Response",
+        "regulatory_source": "Incident Management \u2014 \u201cFinancial entities shall: - maintain documented incident response procedures\u201d",
+        "obligation_confidence": 0.9,
+        "policy_mapping": "Incident Response Policy",
+        "policy_excerpt": "The organization shall maintain an incident response process.",
+        "mapping_confidence": 0.95,
+        "coverage_status": "Fully Covered",
+        "risk": "Low",
+        "gap_reasoning": "The Incident Response Policy addresses this obligation and includes the required specifics (frequency/evidence/ownership as applicable).",
+        "pr_number": null,
+        "proposed_amendment_current": null,
+        "proposed_amendment_proposed": null,
+        "review_status": "accepted_no_change",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": null,
+        "responsible_department": null,
+        "created_at": "2026-06-08T20:40:52.517568",
+        "last_updated": "2026-06-08T20:40:52.529583"
+      },
+      {
+        "obligation_code": "O12",
+        "obligation_statement": "Conduct annual incident-response testing",
+        "domain": "Incident Response",
+        "regulatory_source": "Incident Management \u2014 \u201c- conduct annual incident-response testing\u201d",
+        "obligation_confidence": 0.7,
+        "policy_mapping": "Incident Response Policy",
+        "policy_excerpt": "The organization shall maintain an incident response process.",
+        "mapping_confidence": 0.85,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The Incident Response Policy references this topic (\u201cThe organization shall maintain an incident response process.\u2026\u201d) but does not specify: review frequency, testing requirement.",
+        "pr_number": 9,
+        "proposed_amendment_current": "The organization shall maintain an incident response process.",
+        "proposed_amendment_proposed": "The organization shall conduct annual incident-response testing. This activity shall be performed at least once every 12 months, be tested on a defined schedule.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Sarah Lee",
+        "responsible_department": "Security Operations",
+        "created_at": "2026-06-08T20:40:52.517571",
+        "last_updated": "2026-06-08T20:40:52.530115"
+      },
+      {
+        "obligation_code": "O13",
+        "obligation_statement": "Preserve evidence of testing activities",
+        "domain": "Incident Response",
+        "regulatory_source": "Incident Management \u2014 \u201c- preserve evidence of testing activities\u201d",
+        "obligation_confidence": 0.78,
+        "policy_mapping": "Incident Response Policy",
+        "policy_excerpt": "The security team coordinates incident management activities.",
+        "mapping_confidence": 0.7,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The Incident Response Policy references this topic (\u201cThe security team coordinates incident management activities.\u2026\u201d) but does not specify: testing requirement.",
+        "pr_number": 10,
+        "proposed_amendment_current": "The security team coordinates incident management activities.",
+        "proposed_amendment_proposed": "The organization shall preserve evidence of testing activities. This activity shall be tested on a defined schedule.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Sarah Lee",
+        "responsible_department": "Security Operations",
+        "created_at": "2026-06-08T20:40:52.517575",
+        "last_updated": "2026-06-08T20:40:52.530648"
+      },
+      {
+        "obligation_code": "O14",
+        "obligation_statement": "Document post-incident reviews",
+        "domain": "Incident Response",
+        "regulatory_source": "Incident Management \u2014 \u201c- document post-incident reviews.\u201d",
+        "obligation_confidence": 0.7,
+        "policy_mapping": "Incident Response Policy",
+        "policy_excerpt": "The organization shall maintain an incident response process.",
+        "mapping_confidence": 0.7,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The Incident Response Policy references this topic (\u201cThe organization shall maintain an incident response process.\u2026\u201d) but does not specify: review frequency.",
+        "pr_number": 11,
+        "proposed_amendment_current": "The organization shall maintain an incident response process.",
+        "proposed_amendment_proposed": "The organization shall document post-incident reviews. This activity shall be performed at least once every 12 months.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Sarah Lee",
+        "responsible_department": "Security Operations",
+        "created_at": "2026-06-08T20:40:52.517579",
+        "last_updated": "2026-06-08T20:40:52.531184"
+      }
+    ]
+  }
+}

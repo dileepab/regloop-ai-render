@@ -1,0 +1,1694 @@
+{
+  "generated_at": "2026-06-09T09:38:19.762933+00:00",
+  "run": {
+    "id": "224e412117744df48f7aa8a5ec13faae",
+    "title": "DORA live demo",
+    "status": "analyzed",
+    "mode": "live",
+    "llm_provider": "anthropic",
+    "llm_model": "claude-sonnet-4-6",
+    "created_at": "2026-06-09T09:25:02.373606"
+  },
+  "documents": [
+    {
+      "id": "fd60029e6a5b422999f59f2eadc3de75",
+      "kind": "regulation",
+      "filename": "DORA_ICT_Risk_Update_2026.pdf",
+      "size_bytes": 29851,
+      "parsed": null
+    },
+    {
+      "id": "fd7a9b8fe04049d08a7e0e99b0bcc853",
+      "kind": "policy",
+      "filename": "ICT_Risk_Policy.pdf",
+      "size_bytes": 24029,
+      "parsed": null
+    },
+    {
+      "id": "58dae273a96c4d258f132926fdae0de2",
+      "kind": "policy",
+      "filename": "Vendor_Risk_Policy.pdf",
+      "size_bytes": 23485,
+      "parsed": null
+    },
+    {
+      "id": "518ba747148441baaec306537938fdfb",
+      "kind": "policy",
+      "filename": "Incident_Response_Policy.pdf",
+      "size_bytes": 21743,
+      "parsed": null
+    },
+    {
+      "id": "2b5164debd634effb1bc67b4008fc25a",
+      "kind": "matrix",
+      "filename": "responsibility_matrix.csv",
+      "size_bytes": 206,
+      "parsed": {
+        "columns": [
+          "Domain",
+          "Owner",
+          "Department"
+        ],
+        "rows": [
+          {
+            "domain": "ICT Risk",
+            "owner": "Jane Smith",
+            "department": "Risk Management"
+          },
+          {
+            "domain": "Vendor Risk",
+            "owner": "Michael Johnson",
+            "department": "Procurement"
+          },
+          {
+            "domain": "Incident Response",
+            "owner": "Sarah Lee",
+            "department": "Security Operations"
+          },
+          {
+            "domain": "Compliance",
+            "owner": "David Brown",
+            "department": "Compliance"
+          },
+          {
+            "domain": "Legal",
+            "owner": "Emily Wilson",
+            "department": "Legal"
+          }
+        ],
+        "lookup": {
+          "ict risk": {
+            "domain": "ICT Risk",
+            "owner": "Jane Smith",
+            "department": "Risk Management"
+          },
+          "vendor risk": {
+            "domain": "Vendor Risk",
+            "owner": "Michael Johnson",
+            "department": "Procurement"
+          },
+          "incident response": {
+            "domain": "Incident Response",
+            "owner": "Sarah Lee",
+            "department": "Security Operations"
+          },
+          "compliance": {
+            "domain": "Compliance",
+            "owner": "David Brown",
+            "department": "Compliance"
+          },
+          "legal": {
+            "domain": "Legal",
+            "owner": "Emily Wilson",
+            "department": "Legal"
+          }
+        }
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "code": "O1",
+      "statement": "Financial entities shall maintain documented ICT risk management procedures.",
+      "citation": "ICT Risk Governance Requirements \u2013 'shall maintain documented ICT risk management procedures'",
+      "confidence": 0.99,
+      "domain": "ICT Risk",
+      "mapping": {
+        "policy_name": "ICT Risk Policy",
+        "excerpt": "The organization maintains a risk management framework for technology systems. The ICT Risk Team is responsible for maintaining the framework.",
+        "confidence": 0.7,
+        "rationale": "The policy references a risk management framework for technology systems maintained by the ICT Risk Team, which semantically aligns with documented ICT risk management procedures, but lacks specificity and formality.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The policy references a 'framework' in general terms but does not explicitly state that ICT risk management procedures are formally documented, version-controlled, or subject to governance requirements. The word 'documented' is absent, and 'whenever practical' for documentation retention weakens the obligation considerably.",
+        "citation": "DORA Article 6(1) \u2013 ICT Risk Management Framework"
+      },
+      "policy_pr_number": 1
+    },
+    {
+      "code": "O2",
+      "statement": "Financial entities shall identify critical ICT systems within their ICT risk management procedures.",
+      "citation": "ICT Risk Governance Requirements \u2013 'identify critical ICT systems'",
+      "confidence": 0.98,
+      "domain": "ICT Risk",
+      "mapping": {
+        "policy_name": "ICT Risk Policy",
+        "excerpt": "The organization maintains a risk management framework for technology systems.",
+        "confidence": 0.3,
+        "rationale": "The policy references 'technology systems' broadly but contains no language identifying, classifying, or designating any systems as 'critical', which is the core requirement of this obligation.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Not Covered",
+        "risk": "High",
+        "reasoning": "There is no mention of a criticality classification process, criteria for designating ICT systems as critical, or any inventory of critical ICT systems within the policy. The obligation explicitly requires identification of critical ICT systems within the risk management procedures.",
+        "citation": "DORA Article 6(8)(a) \u2013 Identification of Critical ICT Systems"
+      },
+      "policy_pr_number": 2
+    },
+    {
+      "code": "O3",
+      "statement": "Financial entities shall define ownership responsibilities within their ICT risk management procedures.",
+      "citation": "ICT Risk Governance Requirements \u2013 'define ownership responsibilities'",
+      "confidence": 0.98,
+      "domain": "ICT Risk",
+      "mapping": {
+        "policy_name": "ICT Risk Policy",
+        "excerpt": "The ICT Risk Team is responsible for maintaining the framework.",
+        "confidence": 0.4,
+        "rationale": "The policy assigns general responsibility to the 'ICT Risk Team' for the framework, but does not define granular ownership responsibilities for individual systems, risks, or controls within the procedures as required.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "While the ICT Risk Team is named as responsible for the framework, the policy does not define ownership at the level of individual ICT systems, risk domains, or specific controls. There is no RACI matrix or equivalent ownership structure, and no named individuals or roles accountable for specific assets or risks.",
+        "citation": "DORA Article 6(4) \u2013 Roles and Responsibilities in ICT Risk Management"
+      },
+      "policy_pr_number": 3
+    },
+    {
+      "code": "O4",
+      "statement": "Financial entities shall establish annual risk reviews as part of their ICT risk management procedures.",
+      "citation": "ICT Risk Governance Requirements \u2013 'establish annual risk reviews'",
+      "confidence": 0.98,
+      "domain": "ICT Risk",
+      "mapping": {
+        "policy_name": "ICT Risk Policy",
+        "excerpt": "Risk assessments should be conducted periodically.",
+        "confidence": 0.45,
+        "rationale": "The policy references periodic risk assessments which partially aligns with annual reviews, but 'periodically' is undefined and 'should' is permissive rather than mandatory, falling short of an annual requirement.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The term 'periodically' does not commit to an annual cadence as required. The use of 'should' rather than 'shall' makes the requirement advisory rather than mandatory. There is no defined schedule, trigger criteria, or governance process for the reviews.",
+        "citation": "DORA Article 6(5) \u2013 Regular ICT Risk Reviews"
+      },
+      "policy_pr_number": 4
+    },
+    {
+      "code": "O5",
+      "statement": "Financial entities shall maintain evidence of risk assessments.",
+      "citation": "ICT Risk Governance Requirements \u2013 'maintain evidence of risk assessments'",
+      "confidence": 0.98,
+      "domain": "ICT Risk",
+      "mapping": {
+        "policy_name": "ICT Risk Policy",
+        "excerpt": "Documentation should be retained whenever practical.",
+        "confidence": 0.35,
+        "rationale": "The policy mentions retaining documentation 'whenever practical', which loosely aligns with maintaining evidence of risk assessments but is highly discretionary and does not constitute a reliable evidencing obligation.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The phrase 'whenever practical' introduces a significant discretionary carve-out that directly undermines the regulatory obligation to maintain evidence. There is no specification of what constitutes acceptable evidence, retention formats, retention periods, or storage requirements for risk assessment records.",
+        "citation": "DORA Article 6(5) \u2013 Evidence of Risk Assessments"
+      },
+      "policy_pr_number": 5
+    },
+    {
+      "code": "O6",
+      "statement": "Financial entities shall document incident escalation procedures within their ICT risk management procedures.",
+      "citation": "ICT Risk Governance Requirements \u2013 'document incident escalation procedures'",
+      "confidence": 0.98,
+      "domain": "ICT Risk",
+      "mapping": {
+        "policy_name": "ICT Risk Policy",
+        "excerpt": null,
+        "confidence": 0.05,
+        "rationale": "The ICT Risk Policy contains no language addressing incident escalation procedures, making this obligation effectively absent from the policy.",
+        "alternates": [
+          {
+            "policy_name": "Incident Response Policy",
+            "excerpt": "The security team coordinates incident management activities.",
+            "confidence": 0.2
+          }
+        ]
+      },
+      "gap": {
+        "coverage_status": "Not Covered",
+        "risk": "High",
+        "reasoning": "The ICT Risk Policy does not include any incident escalation procedures. While the Incident Response Policy mentions coordination by the security team, it does not constitute documented escalation procedures within the ICT risk management framework as required. There are no escalation tiers, triggers, timeframes, or responsible parties defined.",
+        "citation": "DORA Article 6(8)(b) \u2013 Incident Escalation within ICT Risk Management"
+      },
+      "policy_pr_number": 6
+    },
+    {
+      "code": "O7",
+      "statement": "Financial entities shall review critical ICT vendors at least annually.",
+      "citation": "Third-Party ICT Providers \u2013 'review critical ICT vendors at least annually'",
+      "confidence": 0.99,
+      "domain": "Vendor Risk",
+      "mapping": {
+        "policy_name": "Vendor Risk Policy",
+        "excerpt": "Critical vendors shall be periodically reviewed.",
+        "confidence": 0.55,
+        "rationale": "The policy mandates periodic review of critical vendors, which aligns semantically with the annual review obligation, but 'periodically' is undefined and does not explicitly commit to an annual minimum frequency.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "'Periodically' does not define a minimum frequency and could be interpreted as less than annually. The policy lacks a formal review schedule, defined review scope, review methodology, or governance process to ensure annual completion. The obligation requires 'at least annually', which is a minimum binding threshold not established in the policy.",
+        "citation": "DORA Article 28(6) \u2013 Annual Review of Critical ICT Third-Party Providers"
+      },
+      "policy_pr_number": 7
+    },
+    {
+      "code": "O8",
+      "statement": "Financial entities shall maintain evidence of vendor assessments.",
+      "citation": "Third-Party ICT Providers \u2013 'maintain evidence of vendor assessments'",
+      "confidence": 0.99,
+      "domain": "Vendor Risk",
+      "mapping": {
+        "policy_name": "Vendor Risk Policy",
+        "excerpt": "Vendor reviews should consider: - security posture - operational resilience - service availability",
+        "confidence": 0.4,
+        "rationale": "The policy outlines review considerations that imply some form of assessment activity, but contains no requirement to produce, store, or retain evidence of those assessments.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "While review criteria are referenced, the policy does not require that assessments be documented, formally recorded, or retained as evidence. There is no mention of assessment outputs, records management, retention periods, or audit trails for vendor assessments.",
+        "citation": "DORA Article 28(6) \u2013 Evidence of Vendor Assessments"
+      },
+      "policy_pr_number": 8
+    },
+    {
+      "code": "O9",
+      "statement": "Financial entities shall define responsible owners for vendor oversight.",
+      "citation": "Third-Party ICT Providers \u2013 'define responsible owners for vendor oversight'",
+      "confidence": 0.98,
+      "domain": "Vendor Risk",
+      "mapping": {
+        "policy_name": "Vendor Risk Policy",
+        "excerpt": "Vendor concerns may be escalated when appropriate.",
+        "confidence": 0.2,
+        "rationale": "The policy contains no explicit designation of responsible owners for vendor oversight; the escalation reference implies some ownership exists but it is not defined or assigned.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Not Covered",
+        "risk": "High",
+        "reasoning": "The policy does not name or define responsible owners for vendor oversight. There is no ownership model, no designated role for ongoing vendor relationship management, and no accountability structure for ensuring vendor risk obligations are met. The reference to escalation does not constitute an ownership definition.",
+        "citation": "DORA Article 28(2) \u2013 Designation of Responsible Function for Vendor Oversight"
+      },
+      "policy_pr_number": 9
+    },
+    {
+      "code": "O10",
+      "statement": "Financial entities shall establish escalation procedures for unresolved vendor risks.",
+      "citation": "Third-Party ICT Providers \u2013 'establish escalation procedures for unresolved vendor risks'",
+      "confidence": 0.98,
+      "domain": "Vendor Risk",
+      "mapping": {
+        "policy_name": "Vendor Risk Policy",
+        "excerpt": "Vendor concerns may be escalated when appropriate.",
+        "confidence": 0.3,
+        "rationale": "The policy references escalation of vendor concerns permissively, which loosely aligns with the concept of escalation procedures for unresolved vendor risks, but lacks any procedural structure, triggers, or defined escalation paths.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The phrase 'may be escalated when appropriate' is entirely discretionary and provides no escalation procedure. There are no defined triggers for escalation, escalation tiers, responsible parties at each tier, timeframes, or documentation requirements for unresolved vendor risks. This falls materially short of a documented escalation procedure.",
+        "citation": "DORA Article 28(5) \u2013 Escalation Procedures for Unresolved Vendor Risks"
+      },
+      "policy_pr_number": 10
+    },
+    {
+      "code": "O11",
+      "statement": "Financial entities shall maintain documented incident response procedures.",
+      "citation": "Incident Management \u2013 'maintain documented incident response procedures'",
+      "confidence": 0.99,
+      "domain": "Incident Response",
+      "mapping": {
+        "policy_name": "Incident Response Policy",
+        "excerpt": "The organization shall maintain an incident response process.",
+        "confidence": 0.6,
+        "rationale": "The policy explicitly states the organisation shall maintain an incident response process, which semantically aligns with the obligation to maintain documented incident response procedures, though 'process' lacks the formality and specificity of 'documented procedures'.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The policy references an 'incident response process' but does not confirm it is formally documented, detail what the procedures contain, or specify required components such as detection, containment, eradication, recovery, and communication steps. The absence of 'documented' and the lack of procedural content means the obligation is only partially met.",
+        "citation": "DORA Article 17(1) \u2013 Documented Incident Response Procedures"
+      },
+      "policy_pr_number": 11
+    },
+    {
+      "code": "O12",
+      "statement": "Financial entities shall conduct annual incident-response testing.",
+      "citation": "Incident Management \u2013 'conduct annual incident-response testing'",
+      "confidence": 0.99,
+      "domain": "Incident Response",
+      "mapping": {
+        "policy_name": "Incident Response Policy",
+        "excerpt": null,
+        "confidence": 0.05,
+        "rationale": "The Incident Response Policy contains no reference to testing activities of any kind, making this obligation absent from the policy.",
+        "alternates": [
+          {
+            "policy_name": "ICT Risk Policy",
+            "excerpt": "Risk assessments should be conducted periodically.",
+            "confidence": 0.1
+          }
+        ]
+      },
+      "gap": {
+        "coverage_status": "Not Covered",
+        "risk": "High",
+        "reasoning": "The Incident Response Policy does not mention testing, drills, exercises, simulations, or any form of validation of incident response capabilities. The obligation requires annual testing, which is entirely absent from the policy text.",
+        "citation": "DORA Article 26(1) \u2013 Annual Incident Response Testing"
+      },
+      "policy_pr_number": 12
+    },
+    {
+      "code": "O13",
+      "statement": "Financial entities shall preserve evidence of incident-response testing activities.",
+      "citation": "Incident Management \u2013 'preserve evidence of testing activities'",
+      "confidence": 0.98,
+      "domain": "Incident Response",
+      "mapping": {
+        "policy_name": "Incident Response Policy",
+        "excerpt": null,
+        "confidence": 0.05,
+        "rationale": "The Incident Response Policy contains no language regarding preservation or retention of evidence from incident response testing activities.",
+        "alternates": [
+          {
+            "policy_name": "ICT Risk Policy",
+            "excerpt": "Documentation should be retained whenever practical.",
+            "confidence": 0.15
+          }
+        ]
+      },
+      "gap": {
+        "coverage_status": "Not Covered",
+        "risk": "High",
+        "reasoning": "Neither the Incident Response Policy nor any other policy contains a requirement to preserve evidence specifically from incident response testing activities. The ICT Risk Policy's discretionary documentation retention clause is insufficient and not applicable to this specific domain. There is no evidence management obligation for test records anywhere in the provided policies.",
+        "citation": "DORA Article 26(1) \u2013 Evidence of Incident Response Testing"
+      },
+      "policy_pr_number": 13
+    },
+    {
+      "code": "O14",
+      "statement": "Financial entities shall document post-incident reviews.",
+      "citation": "Incident Management \u2013 'document post-incident reviews'",
+      "confidence": 0.98,
+      "domain": "Incident Response",
+      "mapping": {
+        "policy_name": "Incident Response Policy",
+        "excerpt": "Lessons learned may be documented after major incidents.",
+        "confidence": 0.35,
+        "rationale": "The policy references documenting lessons learned after major incidents, which partially aligns with post-incident reviews, but the permissive 'may' and the restriction to 'major incidents' significantly limits the scope of coverage.",
+        "alternates": null
+      },
+      "gap": {
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "reasoning": "The use of 'may be documented' is discretionary and creates no mandatory obligation. The restriction to 'major incidents' excludes significant incidents below that threshold that may still require post-incident review. The policy does not define what constitutes a 'major incident', specify review content, assign responsibility for conducting reviews, or require retention of post-incident review documentation.",
+        "citation": "DORA Article 17(6) \u2013 Post-Incident Reviews"
+      },
+      "policy_pr_number": 14
+    }
+  ],
+  "policy_pull_requests": [
+    {
+      "number": 1,
+      "title": "PR #001: address O1 in ICT Risk Policy",
+      "obligation_code": "O1",
+      "gap_description": "The policy references a 'framework' in general terms but does not explicitly state that ICT risk management procedures are formally documented, version-controlled, or subject to governance requirements. The word 'documented' is absent, and 'whenever practical' for documentation retention weakens the obligation considerably.",
+      "regulatory_citation": "DORA Article 6(1) \u2013 ICT Risk Management Framework",
+      "affected_policy": "ICT Risk Policy",
+      "current_text": "The organization maintains a risk management framework for technology systems. The ICT Risk Team is responsible for maintaining the framework. Risk assessments should be conducted periodically. Documentation should be retained whenever practical.",
+      "proposed_text": "The organization shall maintain formally documented ICT risk management procedures that are version-controlled, approved by senior management, and made available to all relevant stakeholders. The ICT Risk Team (owned by Jane Smith, Risk Management) is responsible for authoring, maintaining, and governing these procedures. Documentation shall be retained in a designated repository for a minimum of five years and shall not be subject to discretionary omission.",
+      "modified_text": null,
+      "suggested_owner": "Jane Smith (Risk Management)",
+      "suggested_owner_department": "Risk Management",
+      "risk_level": "Medium",
+      "confidence": 0.85,
+      "status": "approved",
+      "reviewer_note": "approved",
+      "escalated_to": null,
+      "decided_at": "2026-06-09T09:34:01.309778"
+    },
+    {
+      "number": 2,
+      "title": "PR #002: address O2 in ICT Risk Policy",
+      "obligation_code": "O2",
+      "gap_description": "There is no mention of a criticality classification process, criteria for designating ICT systems as critical, or any inventory of critical ICT systems within the policy. The obligation explicitly requires identification of critical ICT systems within the risk management procedures.",
+      "regulatory_citation": "DORA Article 6(8)(a) \u2013 Identification of Critical ICT Systems",
+      "affected_policy": "ICT Risk Policy",
+      "current_text": "The organization maintains a risk management framework for technology systems. The ICT Risk Team is responsible for maintaining the framework. Risk assessments should be conducted periodically. Documentation should be retained whenever practical.",
+      "proposed_text": "The ICT Risk Team shall maintain a documented inventory of all ICT systems and shall apply a formal criticality classification methodology to identify Critical ICT Systems. Criticality criteria shall consider business impact, data sensitivity, regulatory dependencies, and operational continuity requirements. The inventory and criticality classifications shall be reviewed at least annually and updated upon material changes to the ICT environment. Critical ICT Systems shall be subject to enhanced risk assessment and monitoring controls as defined in the ICT Risk Procedures.",
+      "modified_text": "The organization shall maintain a register of critical ICT systems, reviewed at least annually.",
+      "suggested_owner": "Jane Smith (Risk Management)",
+      "suggested_owner_department": "Risk Management",
+      "risk_level": "High",
+      "confidence": 0.9,
+      "status": "modified",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": "2026-06-09T09:34:01.326091"
+    },
+    {
+      "number": 3,
+      "title": "PR #003: address O3 in ICT Risk Policy",
+      "obligation_code": "O3",
+      "gap_description": "While the ICT Risk Team is named as responsible for the framework, the policy does not define ownership at the level of individual ICT systems, risk domains, or specific controls. There is no RACI matrix or equivalent ownership structure, and no named individuals or roles accountable for specific assets or risks.",
+      "regulatory_citation": "DORA Article 6(4) \u2013 Roles and Responsibilities in ICT Risk Management",
+      "affected_policy": "ICT Risk Policy",
+      "current_text": "The ICT Risk Team is responsible for maintaining the framework.",
+      "proposed_text": "The ICT Risk Policy shall include a defined ownership model for all ICT risk management activities. Jane Smith (Risk Management) shall serve as the primary owner of the ICT Risk Management Framework. Individual ICT system owners shall be designated and documented within the ICT Asset and Risk Register, with each owner responsible for identifying, assessing, treating, and reporting risks associated with their assigned systems. A RACI matrix covering all ICT risk management procedures shall be maintained, reviewed annually, and updated upon organisational changes.",
+      "modified_text": null,
+      "suggested_owner": "Jane Smith (Risk Management)",
+      "suggested_owner_department": "Risk Management",
+      "risk_level": "Medium",
+      "confidence": 0.88,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 4,
+      "title": "PR #004: address O4 in ICT Risk Policy",
+      "obligation_code": "O4",
+      "gap_description": "The term 'periodically' does not commit to an annual cadence as required. The use of 'should' rather than 'shall' makes the requirement advisory rather than mandatory. There is no defined schedule, trigger criteria, or governance process for the reviews.",
+      "regulatory_citation": "DORA Article 6(5) \u2013 Regular ICT Risk Reviews",
+      "affected_policy": "ICT Risk Policy",
+      "current_text": "Risk assessments should be conducted periodically.",
+      "proposed_text": "The organization shall conduct a comprehensive ICT risk review at least annually. The annual review shall assess the adequacy of existing controls, emerging threats, changes to the ICT environment, and residual risk levels. Additionally, out-of-cycle reviews shall be triggered by material changes to ICT systems, significant incidents, or regulatory updates. Results of each annual review shall be documented, approved by senior management, and retained as evidence for a minimum of five years. Jane Smith (Risk Management) is responsible for coordinating and evidencing annual ICT risk reviews.",
+      "modified_text": null,
+      "suggested_owner": "Jane Smith (Risk Management)",
+      "suggested_owner_department": "Risk Management",
+      "risk_level": "Medium",
+      "confidence": 0.9,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 5,
+      "title": "PR #005: address O5 in ICT Risk Policy",
+      "obligation_code": "O5",
+      "gap_description": "The phrase 'whenever practical' introduces a significant discretionary carve-out that directly undermines the regulatory obligation to maintain evidence. There is no specification of what constitutes acceptable evidence, retention formats, retention periods, or storage requirements for risk assessment records.",
+      "regulatory_citation": "DORA Article 6(5) \u2013 Evidence of Risk Assessments",
+      "affected_policy": "ICT Risk Policy",
+      "current_text": "Documentation should be retained whenever practical.",
+      "proposed_text": "The organization shall maintain comprehensive and auditable evidence of all ICT risk assessments. Evidence shall include risk assessment reports, risk register entries, treatment plans, sign-off records, and review meeting minutes. All risk assessment documentation shall be stored in a designated, access-controlled repository and retained for a minimum of five years from the date of creation. Retention shall not be subject to discretionary omission. The ICT Risk Team, led by Jane Smith (Risk Management), is responsible for ensuring completeness and integrity of risk assessment evidence.",
+      "modified_text": null,
+      "suggested_owner": "Jane Smith (Risk Management)",
+      "suggested_owner_department": "Risk Management",
+      "risk_level": "Medium",
+      "confidence": 0.88,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 6,
+      "title": "PR #006: address O6 in ICT Risk Policy",
+      "obligation_code": "O6",
+      "gap_description": "The ICT Risk Policy does not include any incident escalation procedures. While the Incident Response Policy mentions coordination by the security team, it does not constitute documented escalation procedures within the ICT risk management framework as required. There are no escalation tiers, triggers, timeframes, or responsible parties defined.",
+      "regulatory_citation": "DORA Article 6(8)(b) \u2013 Incident Escalation within ICT Risk Management",
+      "affected_policy": "ICT Risk Policy",
+      "current_text": "The organization maintains a risk management framework for technology systems. The ICT Risk Team is responsible for maintaining the framework. Risk assessments should be conducted periodically. Documentation should be retained whenever practical.",
+      "proposed_text": "The ICT Risk Policy shall incorporate documented incident escalation procedures. These procedures shall define escalation tiers (operational, management, executive, and regulatory), triggers for each escalation level, maximum timeframes for escalation actions, and named role-holders responsible at each tier. Escalation paths shall be aligned with the Incident Response Policy and shall specifically address ICT-related risk events including cyber incidents, system outages affecting critical ICT systems, and third-party ICT failures. Jane Smith (Risk Management) and Sarah Lee (Security Operations) shall jointly own the escalation procedure documentation and ensure annual review and testing.",
+      "modified_text": null,
+      "suggested_owner": "Jane Smith (Risk Management)",
+      "suggested_owner_department": "Risk Management",
+      "risk_level": "High",
+      "confidence": 0.87,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 7,
+      "title": "PR #007: address O7 in Vendor Risk Policy",
+      "obligation_code": "O7",
+      "gap_description": "'Periodically' does not define a minimum frequency and could be interpreted as less than annually. The policy lacks a formal review schedule, defined review scope, review methodology, or governance process to ensure annual completion. The obligation requires 'at least annually', which is a minimum binding threshold not established in the policy.",
+      "regulatory_citation": "DORA Article 28(6) \u2013 Annual Review of Critical ICT Third-Party Providers",
+      "affected_policy": "Vendor Risk Policy",
+      "current_text": "Critical vendors shall be periodically reviewed.",
+      "proposed_text": "Critical ICT vendors shall be formally reviewed at least once per calendar year. Each annual review shall assess the vendor's security posture, operational resilience, service availability, contractual compliance, and any material changes to their risk profile. The review schedule shall be maintained in a Vendor Register owned by Michael Johnson (Procurement). Reviews completed outside the annual cycle due to triggered events (e.g., incidents, significant service changes) shall supplement but not replace the mandatory annual review. Evidence of each annual review shall be documented and retained for a minimum of five years.",
+      "modified_text": null,
+      "suggested_owner": "Michael Johnson (Procurement)",
+      "suggested_owner_department": "Procurement",
+      "risk_level": "Medium",
+      "confidence": 0.89,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 8,
+      "title": "PR #008: address O8 in Vendor Risk Policy",
+      "obligation_code": "O8",
+      "gap_description": "While review criteria are referenced, the policy does not require that assessments be documented, formally recorded, or retained as evidence. There is no mention of assessment outputs, records management, retention periods, or audit trails for vendor assessments.",
+      "regulatory_citation": "DORA Article 28(6) \u2013 Evidence of Vendor Assessments",
+      "affected_policy": "Vendor Risk Policy",
+      "current_text": "Vendor reviews should consider: - security posture - operational resilience - service availability",
+      "proposed_text": "All critical vendor assessments shall be formally documented in a standardised Vendor Assessment Report. The report shall capture assessment date, assessor(s), vendor responses, evidence reviewed, findings, risk ratings, remediation actions, and sign-off by Michael Johnson (Procurement). Completed Vendor Assessment Reports shall be stored in the Vendor Risk Register and retained for a minimum of five years. Assessment evidence including questionnaire responses, audit reports, and contractual reviews shall be archived alongside each report. Michael Johnson (Procurement) is responsible for ensuring completeness and accessibility of all vendor assessment evidence.",
+      "modified_text": null,
+      "suggested_owner": "Michael Johnson (Procurement)",
+      "suggested_owner_department": "Procurement",
+      "risk_level": "Medium",
+      "confidence": 0.88,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 9,
+      "title": "PR #009: address O9 in Vendor Risk Policy",
+      "obligation_code": "O9",
+      "gap_description": "The policy does not name or define responsible owners for vendor oversight. There is no ownership model, no designated role for ongoing vendor relationship management, and no accountability structure for ensuring vendor risk obligations are met. The reference to escalation does not constitute an ownership definition.",
+      "regulatory_citation": "DORA Article 28(2) \u2013 Designation of Responsible Function for Vendor Oversight",
+      "affected_policy": "Vendor Risk Policy",
+      "current_text": "Third Party Vendor Risk Policy - Critical vendors shall be periodically reviewed. Vendor reviews should consider: - security posture - operational resilience - service availability Vendor concerns may be escalated when appropriate.",
+      "proposed_text": "The organization shall designate responsible owners for all critical vendor oversight activities. Michael Johnson (Procurement) shall serve as the primary owner of the Vendor Risk Management Programme and shall be accountable for ensuring all critical vendors are reviewed, assessed, and monitored in accordance with this policy. Each critical vendor relationship shall be assigned a named Vendor Relationship Owner responsible for day-to-day oversight, issue escalation, and annual review coordination. A Vendor Ownership Register shall be maintained and reviewed annually or upon changes to vendor status or organisational structure.",
+      "modified_text": null,
+      "suggested_owner": "Michael Johnson (Procurement)",
+      "suggested_owner_department": "Procurement",
+      "risk_level": "High",
+      "confidence": 0.9,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 10,
+      "title": "PR #010: address O10 in Vendor Risk Policy",
+      "obligation_code": "O10",
+      "gap_description": "The phrase 'may be escalated when appropriate' is entirely discretionary and provides no escalation procedure. There are no defined triggers for escalation, escalation tiers, responsible parties at each tier, timeframes, or documentation requirements for unresolved vendor risks. This falls materially short of a documented escalation procedure.",
+      "regulatory_citation": "DORA Article 28(5) \u2013 Escalation Procedures for Unresolved Vendor Risks",
+      "affected_policy": "Vendor Risk Policy",
+      "current_text": "Vendor concerns may be escalated when appropriate.",
+      "proposed_text": "The organization shall maintain documented escalation procedures for unresolved vendor risks. Escalation shall be triggered when: (a) a vendor fails to remediate identified risks within agreed timeframes; (b) a vendor experiences a material incident affecting service delivery; (c) a vendor's risk rating deteriorates to High or Critical; or (d) contractual obligations remain unfulfilled after two consecutive review cycles. Escalation tiers shall include: Tier 1 \u2013 Vendor Relationship Owner to Procurement Manager; Tier 2 \u2013 Michael Johnson (Procurement) to Chief Risk Officer; Tier 3 \u2013 Executive escalation and consideration of contract termination or regulatory notification. All escalations shall be documented, tracked in the Vendor Risk Register, and resolved within defined timeframes specified in the escalation procedure.",
+      "modified_text": null,
+      "suggested_owner": "Michael Johnson (Procurement)",
+      "suggested_owner_department": "Procurement",
+      "risk_level": "Medium",
+      "confidence": 0.88,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 11,
+      "title": "PR #011: address O11 in Incident Response Policy",
+      "obligation_code": "O11",
+      "gap_description": "The policy references an 'incident response process' but does not confirm it is formally documented, detail what the procedures contain, or specify required components such as detection, containment, eradication, recovery, and communication steps. The absence of 'documented' and the lack of procedural content means the obligation is only partially met.",
+      "regulatory_citation": "DORA Article 17(1) \u2013 Documented Incident Response Procedures",
+      "affected_policy": "Incident Response Policy",
+      "current_text": "The organization shall maintain an incident response process. The security team coordinates incident management activities. Lessons learned may be documented after major incidents.",
+      "proposed_text": "The organization shall maintain formally documented incident response procedures that are version-controlled, approved by senior management, and accessible to all relevant personnel. The procedures shall cover, at minimum: (a) incident detection and classification; (b) initial triage and severity assessment; (c) containment and eradication steps; (d) recovery and service restoration; (e) internal and external communication protocols; (f) regulatory notification requirements; and (g) evidence preservation. Sarah Lee (Security Operations) is responsible for maintaining, governing, and annually reviewing the incident response procedures. The procedures shall be stored in a designated repository and retained for a minimum of five years.",
+      "modified_text": null,
+      "suggested_owner": "Sarah Lee (Security Operations)",
+      "suggested_owner_department": "Security Operations",
+      "risk_level": "Medium",
+      "confidence": 0.89,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 12,
+      "title": "PR #012: address O12 in Incident Response Policy",
+      "obligation_code": "O12",
+      "gap_description": "The Incident Response Policy does not mention testing, drills, exercises, simulations, or any form of validation of incident response capabilities. The obligation requires annual testing, which is entirely absent from the policy text.",
+      "regulatory_citation": "DORA Article 26(1) \u2013 Annual Incident Response Testing",
+      "affected_policy": "Incident Response Policy",
+      "current_text": "The organization shall maintain an incident response process. The security team coordinates incident management activities. Lessons learned may be documented after major incidents.",
+      "proposed_text": "The organization shall conduct formal incident response testing at least once per calendar year. Testing shall include, at minimum, a tabletop exercise simulating a plausible ICT incident scenario and, at least every three years, a full operational drill or simulation exercise. Testing shall validate the effectiveness of detection, escalation, containment, communication, and recovery procedures. Sarah Lee (Security Operations) is responsible for planning, coordinating, and executing annual incident response tests. A Testing Plan shall be approved by senior management prior to each test. All test activities, participation records, scenarios used, and identified deficiencies shall be documented as evidence and retained for a minimum of five years.",
+      "modified_text": null,
+      "suggested_owner": "Sarah Lee (Security Operations)",
+      "suggested_owner_department": "Security Operations",
+      "risk_level": "High",
+      "confidence": 0.9,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 13,
+      "title": "PR #013: address O13 in Incident Response Policy",
+      "obligation_code": "O13",
+      "gap_description": "Neither the Incident Response Policy nor any other policy contains a requirement to preserve evidence specifically from incident response testing activities. The ICT Risk Policy's discretionary documentation retention clause is insufficient and not applicable to this specific domain. There is no evidence management obligation for test records anywhere in the provided policies.",
+      "regulatory_citation": "DORA Article 26(1) \u2013 Evidence of Incident Response Testing",
+      "affected_policy": "Incident Response Policy",
+      "current_text": "The organization shall maintain an incident response process. The security team coordinates incident management activities. Lessons learned may be documented after major incidents.",
+      "proposed_text": "The organization shall preserve comprehensive evidence of all incident response testing activities. Evidence shall include: (a) the approved Test Plan; (b) scenario descriptions and inject schedules; (c) attendance and participation records; (d) real-time observation notes; (e) identified gaps and deficiencies; and (f) post-test summary reports and remediation action plans. All testing evidence shall be stored in a designated, access-controlled repository and retained for a minimum of five years from the test date. Sarah Lee (Security Operations) is responsible for ensuring completeness, integrity, and accessibility of all incident response test evidence. Evidence shall be made available to internal audit and regulators upon request.",
+      "modified_text": null,
+      "suggested_owner": "Sarah Lee (Security Operations)",
+      "suggested_owner_department": "Security Operations",
+      "risk_level": "High",
+      "confidence": 0.89,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    },
+    {
+      "number": 14,
+      "title": "PR #014: address O14 in Incident Response Policy",
+      "obligation_code": "O14",
+      "gap_description": "The use of 'may be documented' is discretionary and creates no mandatory obligation. The restriction to 'major incidents' excludes significant incidents below that threshold that may still require post-incident review. The policy does not define what constitutes a 'major incident', specify review content, assign responsibility for conducting reviews, or require retention of post-incident review documentation.",
+      "regulatory_citation": "DORA Article 17(6) \u2013 Post-Incident Reviews",
+      "affected_policy": "Incident Response Policy",
+      "current_text": "Lessons learned may be documented after major incidents.",
+      "proposed_text": "The organization shall conduct and document a formal Post-Incident Review (PIR) following any ICT-related incident classified as Significant, Major, or Critical in accordance with the Incident Classification Framework. PIRs shall be completed within 15 business days of incident resolution. Each PIR shall document: (a) incident timeline and root cause analysis; (b) effectiveness of detection and response actions; (c) identified gaps in procedures, tools, or capabilities; (d) remediation actions with owners and target dates; and (e) lessons learned and policy update recommendations. Sarah Lee (Security Operations) is responsible for ensuring PIRs are conducted, approved by senior management, and stored in the Incident Records Repository. All PIR documentation shall be retained for a minimum of five years and made available to internal audit and regulators upon request.",
+      "modified_text": null,
+      "suggested_owner": "Sarah Lee (Security Operations)",
+      "suggested_owner_department": "Security Operations",
+      "risk_level": "Medium",
+      "confidence": 0.91,
+      "status": "pending",
+      "reviewer_note": null,
+      "escalated_to": null,
+      "decided_at": null
+    }
+  ],
+  "audit_trail": {
+    "events": [
+      {
+        "event_type": "run_created",
+        "action": null,
+        "actor": "analyst",
+        "summary": "Created review workspace 'DORA live demo'.",
+        "obligation_id": null,
+        "pr_id": null,
+        "detail": null,
+        "timestamp": "2026-06-09T09:25:02.375180"
+      },
+      {
+        "event_type": "documents_uploaded",
+        "action": null,
+        "actor": "analyst",
+        "summary": "Uploaded regulation: DORA_ICT_Risk_Update_2026.pdf",
+        "obligation_id": null,
+        "pr_id": null,
+        "detail": {
+          "document_id": "fd60029e6a5b422999f59f2eadc3de75",
+          "kind": "regulation",
+          "filename": "DORA_ICT_Risk_Update_2026.pdf"
+        },
+        "timestamp": "2026-06-09T09:25:02.426499"
+      },
+      {
+        "event_type": "documents_uploaded",
+        "action": null,
+        "actor": "analyst",
+        "summary": "Uploaded policy: ICT_Risk_Policy.pdf",
+        "obligation_id": null,
+        "pr_id": null,
+        "detail": {
+          "document_id": "fd7a9b8fe04049d08a7e0e99b0bcc853",
+          "kind": "policy",
+          "filename": "ICT_Risk_Policy.pdf"
+        },
+        "timestamp": "2026-06-09T09:25:02.471033"
+      },
+      {
+        "event_type": "documents_uploaded",
+        "action": null,
+        "actor": "analyst",
+        "summary": "Uploaded policy: Vendor_Risk_Policy.pdf",
+        "obligation_id": null,
+        "pr_id": null,
+        "detail": {
+          "document_id": "58dae273a96c4d258f132926fdae0de2",
+          "kind": "policy",
+          "filename": "Vendor_Risk_Policy.pdf"
+        },
+        "timestamp": "2026-06-09T09:25:02.491978"
+      },
+      {
+        "event_type": "documents_uploaded",
+        "action": null,
+        "actor": "analyst",
+        "summary": "Uploaded policy: Incident_Response_Policy.pdf",
+        "obligation_id": null,
+        "pr_id": null,
+        "detail": {
+          "document_id": "518ba747148441baaec306537938fdfb",
+          "kind": "policy",
+          "filename": "Incident_Response_Policy.pdf"
+        },
+        "timestamp": "2026-06-09T09:25:02.515026"
+      },
+      {
+        "event_type": "documents_uploaded",
+        "action": null,
+        "actor": "analyst",
+        "summary": "Uploaded matrix: responsibility_matrix.csv",
+        "obligation_id": null,
+        "pr_id": null,
+        "detail": {
+          "document_id": "2b5164debd634effb1bc67b4008fc25a",
+          "kind": "matrix",
+          "filename": "responsibility_matrix.csv"
+        },
+        "timestamp": "2026-06-09T09:25:02.529940"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O1 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "abeac065d15f49179048c52abad74471",
+        "pr_id": "fa36fd7ac0624578b1d5e399c2d97206",
+        "detail": {
+          "regulatory_source": "ICT Risk Governance Requirements \u2013 'shall maintain documented ICT risk management procedures'",
+          "obligation": "Financial entities shall maintain documented ICT risk management procedures.",
+          "domain": "ICT Risk",
+          "policy_mapping": "ICT Risk Policy",
+          "policy_excerpt": "The organization maintains a risk management framework for technology systems. The ICT Risk Team is responsible for maintaining the framework.",
+          "mapping_confidence": 0.7,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The policy references a 'framework' in general terms but does not explicitly state that ICT risk management procedures are formally documented, version-controlled, or subject to governance requirements. The word 'documented' is absent, and 'whenever practical' for documentation retention weakens the obligation considerably.",
+          "proposed_amendment": "The organization shall maintain formally documented ICT risk management procedures that are version-controlled, approved by senior management, and made available to all relevant stakeholders. The ICT Risk Team (owned by Jane Smith, Risk Management) is responsible for authoring, maintaining, and governing these procedures. Documentation shall be retained in a designated repository for a minimum of five years and shall not be subject to discretionary omission.",
+          "responsible_owner": "Jane Smith (Risk Management)"
+        },
+        "timestamp": "2026-06-09T09:27:47.520552"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #001: address O1 in ICT Risk Policy",
+        "obligation_id": "abeac065d15f49179048c52abad74471",
+        "pr_id": "fa36fd7ac0624578b1d5e399c2d97206",
+        "detail": {
+          "number": 1,
+          "affected_policy": "ICT Risk Policy",
+          "risk": "Medium",
+          "suggested_owner": "Jane Smith (Risk Management)",
+          "confidence": 0.85
+        },
+        "timestamp": "2026-06-09T09:27:47.520557"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O2 \u2192 Not Covered (High risk)",
+        "obligation_id": "20d9a8b9806e4a78bf0a11aba0d7b004",
+        "pr_id": "f2dfa785cb0c4c048853aabdbe672b28",
+        "detail": {
+          "regulatory_source": "ICT Risk Governance Requirements \u2013 'identify critical ICT systems'",
+          "obligation": "Financial entities shall identify critical ICT systems within their ICT risk management procedures.",
+          "domain": "ICT Risk",
+          "policy_mapping": "ICT Risk Policy",
+          "policy_excerpt": "The organization maintains a risk management framework for technology systems.",
+          "mapping_confidence": 0.3,
+          "coverage_status": "Not Covered",
+          "risk": "High",
+          "gap_reasoning": "There is no mention of a criticality classification process, criteria for designating ICT systems as critical, or any inventory of critical ICT systems within the policy. The obligation explicitly requires identification of critical ICT systems within the risk management procedures.",
+          "proposed_amendment": "The ICT Risk Team shall maintain a documented inventory of all ICT systems and shall apply a formal criticality classification methodology to identify Critical ICT Systems. Criticality criteria shall consider business impact, data sensitivity, regulatory dependencies, and operational continuity requirements. The inventory and criticality classifications shall be reviewed at least annually and updated upon material changes to the ICT environment. Critical ICT Systems shall be subject to enhanced risk assessment and monitoring controls as defined in the ICT Risk Procedures.",
+          "responsible_owner": "Jane Smith (Risk Management)"
+        },
+        "timestamp": "2026-06-09T09:27:47.521779"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #002: address O2 in ICT Risk Policy",
+        "obligation_id": "20d9a8b9806e4a78bf0a11aba0d7b004",
+        "pr_id": "f2dfa785cb0c4c048853aabdbe672b28",
+        "detail": {
+          "number": 2,
+          "affected_policy": "ICT Risk Policy",
+          "risk": "High",
+          "suggested_owner": "Jane Smith (Risk Management)",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-06-09T09:27:47.521784"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O3 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "cdf0984f1cea4c2c9f75748dbfed7072",
+        "pr_id": "5b09884c228c4eb7888a5a5150dba4b9",
+        "detail": {
+          "regulatory_source": "ICT Risk Governance Requirements \u2013 'define ownership responsibilities'",
+          "obligation": "Financial entities shall define ownership responsibilities within their ICT risk management procedures.",
+          "domain": "ICT Risk",
+          "policy_mapping": "ICT Risk Policy",
+          "policy_excerpt": "The ICT Risk Team is responsible for maintaining the framework.",
+          "mapping_confidence": 0.4,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "While the ICT Risk Team is named as responsible for the framework, the policy does not define ownership at the level of individual ICT systems, risk domains, or specific controls. There is no RACI matrix or equivalent ownership structure, and no named individuals or roles accountable for specific assets or risks.",
+          "proposed_amendment": "The ICT Risk Policy shall include a defined ownership model for all ICT risk management activities. Jane Smith (Risk Management) shall serve as the primary owner of the ICT Risk Management Framework. Individual ICT system owners shall be designated and documented within the ICT Asset and Risk Register, with each owner responsible for identifying, assessing, treating, and reporting risks associated with their assigned systems. A RACI matrix covering all ICT risk management procedures shall be maintained, reviewed annually, and updated upon organisational changes.",
+          "responsible_owner": "Jane Smith (Risk Management)"
+        },
+        "timestamp": "2026-06-09T09:27:47.522778"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #003: address O3 in ICT Risk Policy",
+        "obligation_id": "cdf0984f1cea4c2c9f75748dbfed7072",
+        "pr_id": "5b09884c228c4eb7888a5a5150dba4b9",
+        "detail": {
+          "number": 3,
+          "affected_policy": "ICT Risk Policy",
+          "risk": "Medium",
+          "suggested_owner": "Jane Smith (Risk Management)",
+          "confidence": 0.88
+        },
+        "timestamp": "2026-06-09T09:27:47.522783"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O4 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "6fb47235c11b44b78a4023a9ac44be88",
+        "pr_id": "bcccd6f381774a7c8198669bbe8bb606",
+        "detail": {
+          "regulatory_source": "ICT Risk Governance Requirements \u2013 'establish annual risk reviews'",
+          "obligation": "Financial entities shall establish annual risk reviews as part of their ICT risk management procedures.",
+          "domain": "ICT Risk",
+          "policy_mapping": "ICT Risk Policy",
+          "policy_excerpt": "Risk assessments should be conducted periodically.",
+          "mapping_confidence": 0.45,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The term 'periodically' does not commit to an annual cadence as required. The use of 'should' rather than 'shall' makes the requirement advisory rather than mandatory. There is no defined schedule, trigger criteria, or governance process for the reviews.",
+          "proposed_amendment": "The organization shall conduct a comprehensive ICT risk review at least annually. The annual review shall assess the adequacy of existing controls, emerging threats, changes to the ICT environment, and residual risk levels. Additionally, out-of-cycle reviews shall be triggered by material changes to ICT systems, significant incidents, or regulatory updates. Results of each annual review shall be documented, approved by senior management, and retained as evidence for a minimum of five years. Jane Smith (Risk Management) is responsible for coordinating and evidencing annual ICT risk reviews.",
+          "responsible_owner": "Jane Smith (Risk Management)"
+        },
+        "timestamp": "2026-06-09T09:27:47.523707"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #004: address O4 in ICT Risk Policy",
+        "obligation_id": "6fb47235c11b44b78a4023a9ac44be88",
+        "pr_id": "bcccd6f381774a7c8198669bbe8bb606",
+        "detail": {
+          "number": 4,
+          "affected_policy": "ICT Risk Policy",
+          "risk": "Medium",
+          "suggested_owner": "Jane Smith (Risk Management)",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-06-09T09:27:47.523712"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O5 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "8d9b3f66c3d94b68816f451c5030ea81",
+        "pr_id": "69dcf4ff4e724503b5d9375fca682e99",
+        "detail": {
+          "regulatory_source": "ICT Risk Governance Requirements \u2013 'maintain evidence of risk assessments'",
+          "obligation": "Financial entities shall maintain evidence of risk assessments.",
+          "domain": "ICT Risk",
+          "policy_mapping": "ICT Risk Policy",
+          "policy_excerpt": "Documentation should be retained whenever practical.",
+          "mapping_confidence": 0.35,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The phrase 'whenever practical' introduces a significant discretionary carve-out that directly undermines the regulatory obligation to maintain evidence. There is no specification of what constitutes acceptable evidence, retention formats, retention periods, or storage requirements for risk assessment records.",
+          "proposed_amendment": "The organization shall maintain comprehensive and auditable evidence of all ICT risk assessments. Evidence shall include risk assessment reports, risk register entries, treatment plans, sign-off records, and review meeting minutes. All risk assessment documentation shall be stored in a designated, access-controlled repository and retained for a minimum of five years from the date of creation. Retention shall not be subject to discretionary omission. The ICT Risk Team, led by Jane Smith (Risk Management), is responsible for ensuring completeness and integrity of risk assessment evidence.",
+          "responsible_owner": "Jane Smith (Risk Management)"
+        },
+        "timestamp": "2026-06-09T09:27:47.524671"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #005: address O5 in ICT Risk Policy",
+        "obligation_id": "8d9b3f66c3d94b68816f451c5030ea81",
+        "pr_id": "69dcf4ff4e724503b5d9375fca682e99",
+        "detail": {
+          "number": 5,
+          "affected_policy": "ICT Risk Policy",
+          "risk": "Medium",
+          "suggested_owner": "Jane Smith (Risk Management)",
+          "confidence": 0.88
+        },
+        "timestamp": "2026-06-09T09:27:47.524676"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O6 \u2192 Not Covered (High risk)",
+        "obligation_id": "7c2773f5897b4aa59e8a14ef88bada25",
+        "pr_id": "111a658a57244e8c8c0ae1e7d83b719d",
+        "detail": {
+          "regulatory_source": "ICT Risk Governance Requirements \u2013 'document incident escalation procedures'",
+          "obligation": "Financial entities shall document incident escalation procedures within their ICT risk management procedures.",
+          "domain": "ICT Risk",
+          "policy_mapping": "ICT Risk Policy",
+          "policy_excerpt": null,
+          "mapping_confidence": 0.05,
+          "coverage_status": "Not Covered",
+          "risk": "High",
+          "gap_reasoning": "The ICT Risk Policy does not include any incident escalation procedures. While the Incident Response Policy mentions coordination by the security team, it does not constitute documented escalation procedures within the ICT risk management framework as required. There are no escalation tiers, triggers, timeframes, or responsible parties defined.",
+          "proposed_amendment": "The ICT Risk Policy shall incorporate documented incident escalation procedures. These procedures shall define escalation tiers (operational, management, executive, and regulatory), triggers for each escalation level, maximum timeframes for escalation actions, and named role-holders responsible at each tier. Escalation paths shall be aligned with the Incident Response Policy and shall specifically address ICT-related risk events including cyber incidents, system outages affecting critical ICT systems, and third-party ICT failures. Jane Smith (Risk Management) and Sarah Lee (Security Operations) shall jointly own the escalation procedure documentation and ensure annual review and testing.",
+          "responsible_owner": "Jane Smith (Risk Management)"
+        },
+        "timestamp": "2026-06-09T09:27:47.525579"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #006: address O6 in ICT Risk Policy",
+        "obligation_id": "7c2773f5897b4aa59e8a14ef88bada25",
+        "pr_id": "111a658a57244e8c8c0ae1e7d83b719d",
+        "detail": {
+          "number": 6,
+          "affected_policy": "ICT Risk Policy",
+          "risk": "High",
+          "suggested_owner": "Jane Smith (Risk Management)",
+          "confidence": 0.87
+        },
+        "timestamp": "2026-06-09T09:27:47.525584"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O7 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "4291b95b14594fde8a1e948d61657530",
+        "pr_id": "1407375260344ebc8bb7031296b3ba15",
+        "detail": {
+          "regulatory_source": "Third-Party ICT Providers \u2013 'review critical ICT vendors at least annually'",
+          "obligation": "Financial entities shall review critical ICT vendors at least annually.",
+          "domain": "Vendor Risk",
+          "policy_mapping": "Vendor Risk Policy",
+          "policy_excerpt": "Critical vendors shall be periodically reviewed.",
+          "mapping_confidence": 0.55,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "'Periodically' does not define a minimum frequency and could be interpreted as less than annually. The policy lacks a formal review schedule, defined review scope, review methodology, or governance process to ensure annual completion. The obligation requires 'at least annually', which is a minimum binding threshold not established in the policy.",
+          "proposed_amendment": "Critical ICT vendors shall be formally reviewed at least once per calendar year. Each annual review shall assess the vendor's security posture, operational resilience, service availability, contractual compliance, and any material changes to their risk profile. The review schedule shall be maintained in a Vendor Register owned by Michael Johnson (Procurement). Reviews completed outside the annual cycle due to triggered events (e.g., incidents, significant service changes) shall supplement but not replace the mandatory annual review. Evidence of each annual review shall be documented and retained for a minimum of five years.",
+          "responsible_owner": "Michael Johnson (Procurement)"
+        },
+        "timestamp": "2026-06-09T09:27:47.526444"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #007: address O7 in Vendor Risk Policy",
+        "obligation_id": "4291b95b14594fde8a1e948d61657530",
+        "pr_id": "1407375260344ebc8bb7031296b3ba15",
+        "detail": {
+          "number": 7,
+          "affected_policy": "Vendor Risk Policy",
+          "risk": "Medium",
+          "suggested_owner": "Michael Johnson (Procurement)",
+          "confidence": 0.89
+        },
+        "timestamp": "2026-06-09T09:27:47.526448"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O8 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "7298b635fbf84059a70ea6a6d5eeda04",
+        "pr_id": "a04f282614e6413984be6482c2541bf6",
+        "detail": {
+          "regulatory_source": "Third-Party ICT Providers \u2013 'maintain evidence of vendor assessments'",
+          "obligation": "Financial entities shall maintain evidence of vendor assessments.",
+          "domain": "Vendor Risk",
+          "policy_mapping": "Vendor Risk Policy",
+          "policy_excerpt": "Vendor reviews should consider: - security posture - operational resilience - service availability",
+          "mapping_confidence": 0.4,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "While review criteria are referenced, the policy does not require that assessments be documented, formally recorded, or retained as evidence. There is no mention of assessment outputs, records management, retention periods, or audit trails for vendor assessments.",
+          "proposed_amendment": "All critical vendor assessments shall be formally documented in a standardised Vendor Assessment Report. The report shall capture assessment date, assessor(s), vendor responses, evidence reviewed, findings, risk ratings, remediation actions, and sign-off by Michael Johnson (Procurement). Completed Vendor Assessment Reports shall be stored in the Vendor Risk Register and retained for a minimum of five years. Assessment evidence including questionnaire responses, audit reports, and contractual reviews shall be archived alongside each report. Michael Johnson (Procurement) is responsible for ensuring completeness and accessibility of all vendor assessment evidence.",
+          "responsible_owner": "Michael Johnson (Procurement)"
+        },
+        "timestamp": "2026-06-09T09:27:47.527286"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #008: address O8 in Vendor Risk Policy",
+        "obligation_id": "7298b635fbf84059a70ea6a6d5eeda04",
+        "pr_id": "a04f282614e6413984be6482c2541bf6",
+        "detail": {
+          "number": 8,
+          "affected_policy": "Vendor Risk Policy",
+          "risk": "Medium",
+          "suggested_owner": "Michael Johnson (Procurement)",
+          "confidence": 0.88
+        },
+        "timestamp": "2026-06-09T09:27:47.527290"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O9 \u2192 Not Covered (High risk)",
+        "obligation_id": "a4b7028b0bde43a6b509c1e567b1041b",
+        "pr_id": "465f35e0bcb64e0ea7b439e9fa3c2279",
+        "detail": {
+          "regulatory_source": "Third-Party ICT Providers \u2013 'define responsible owners for vendor oversight'",
+          "obligation": "Financial entities shall define responsible owners for vendor oversight.",
+          "domain": "Vendor Risk",
+          "policy_mapping": "Vendor Risk Policy",
+          "policy_excerpt": "Vendor concerns may be escalated when appropriate.",
+          "mapping_confidence": 0.2,
+          "coverage_status": "Not Covered",
+          "risk": "High",
+          "gap_reasoning": "The policy does not name or define responsible owners for vendor oversight. There is no ownership model, no designated role for ongoing vendor relationship management, and no accountability structure for ensuring vendor risk obligations are met. The reference to escalation does not constitute an ownership definition.",
+          "proposed_amendment": "The organization shall designate responsible owners for all critical vendor oversight activities. Michael Johnson (Procurement) shall serve as the primary owner of the Vendor Risk Management Programme and shall be accountable for ensuring all critical vendors are reviewed, assessed, and monitored in accordance with this policy. Each critical vendor relationship shall be assigned a named Vendor Relationship Owner responsible for day-to-day oversight, issue escalation, and annual review coordination. A Vendor Ownership Register shall be maintained and reviewed annually or upon changes to vendor status or organisational structure.",
+          "responsible_owner": "Michael Johnson (Procurement)"
+        },
+        "timestamp": "2026-06-09T09:27:47.528306"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #009: address O9 in Vendor Risk Policy",
+        "obligation_id": "a4b7028b0bde43a6b509c1e567b1041b",
+        "pr_id": "465f35e0bcb64e0ea7b439e9fa3c2279",
+        "detail": {
+          "number": 9,
+          "affected_policy": "Vendor Risk Policy",
+          "risk": "High",
+          "suggested_owner": "Michael Johnson (Procurement)",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-06-09T09:27:47.528314"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O10 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "e558c8194a3d4819b3dd9f92df8dfd28",
+        "pr_id": "2b487fbeebd140c893414f03db11f50e",
+        "detail": {
+          "regulatory_source": "Third-Party ICT Providers \u2013 'establish escalation procedures for unresolved vendor risks'",
+          "obligation": "Financial entities shall establish escalation procedures for unresolved vendor risks.",
+          "domain": "Vendor Risk",
+          "policy_mapping": "Vendor Risk Policy",
+          "policy_excerpt": "Vendor concerns may be escalated when appropriate.",
+          "mapping_confidence": 0.3,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The phrase 'may be escalated when appropriate' is entirely discretionary and provides no escalation procedure. There are no defined triggers for escalation, escalation tiers, responsible parties at each tier, timeframes, or documentation requirements for unresolved vendor risks. This falls materially short of a documented escalation procedure.",
+          "proposed_amendment": "The organization shall maintain documented escalation procedures for unresolved vendor risks. Escalation shall be triggered when: (a) a vendor fails to remediate identified risks within agreed timeframes; (b) a vendor experiences a material incident affecting service delivery; (c) a vendor's risk rating deteriorates to High or Critical; or (d) contractual obligations remain unfulfilled after two consecutive review cycles. Escalation tiers shall include: Tier 1 \u2013 Vendor Relationship Owner to Procurement Manager; Tier 2 \u2013 Michael Johnson (Procurement) to Chief Risk Officer; Tier 3 \u2013 Executive escalation and consideration of contract termination or regulatory notification. All escalations shall be documented, tracked in the Vendor Risk Register, and resolved within defined timeframes specified in the escalation procedure.",
+          "responsible_owner": "Michael Johnson (Procurement)"
+        },
+        "timestamp": "2026-06-09T09:27:47.529595"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #010: address O10 in Vendor Risk Policy",
+        "obligation_id": "e558c8194a3d4819b3dd9f92df8dfd28",
+        "pr_id": "2b487fbeebd140c893414f03db11f50e",
+        "detail": {
+          "number": 10,
+          "affected_policy": "Vendor Risk Policy",
+          "risk": "Medium",
+          "suggested_owner": "Michael Johnson (Procurement)",
+          "confidence": 0.88
+        },
+        "timestamp": "2026-06-09T09:27:47.529599"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O11 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "967d7d35f9a64deb8d493cf27c46dd4b",
+        "pr_id": "b0da30eedb90432584c23d8ae2e2f51e",
+        "detail": {
+          "regulatory_source": "Incident Management \u2013 'maintain documented incident response procedures'",
+          "obligation": "Financial entities shall maintain documented incident response procedures.",
+          "domain": "Incident Response",
+          "policy_mapping": "Incident Response Policy",
+          "policy_excerpt": "The organization shall maintain an incident response process.",
+          "mapping_confidence": 0.6,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The policy references an 'incident response process' but does not confirm it is formally documented, detail what the procedures contain, or specify required components such as detection, containment, eradication, recovery, and communication steps. The absence of 'documented' and the lack of procedural content means the obligation is only partially met.",
+          "proposed_amendment": "The organization shall maintain formally documented incident response procedures that are version-controlled, approved by senior management, and accessible to all relevant personnel. The procedures shall cover, at minimum: (a) incident detection and classification; (b) initial triage and severity assessment; (c) containment and eradication steps; (d) recovery and service restoration; (e) internal and external communication protocols; (f) regulatory notification requirements; and (g) evidence preservation. Sarah Lee (Security Operations) is responsible for maintaining, governing, and annually reviewing the incident response procedures. The procedures shall be stored in a designated repository and retained for a minimum of five years.",
+          "responsible_owner": "Sarah Lee (Security Operations)"
+        },
+        "timestamp": "2026-06-09T09:27:47.530548"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #011: address O11 in Incident Response Policy",
+        "obligation_id": "967d7d35f9a64deb8d493cf27c46dd4b",
+        "pr_id": "b0da30eedb90432584c23d8ae2e2f51e",
+        "detail": {
+          "number": 11,
+          "affected_policy": "Incident Response Policy",
+          "risk": "Medium",
+          "suggested_owner": "Sarah Lee (Security Operations)",
+          "confidence": 0.89
+        },
+        "timestamp": "2026-06-09T09:27:47.530552"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O12 \u2192 Not Covered (High risk)",
+        "obligation_id": "05baddadaf9b40178499a77da8954598",
+        "pr_id": "abe365299e17405796d0f51f42174ab4",
+        "detail": {
+          "regulatory_source": "Incident Management \u2013 'conduct annual incident-response testing'",
+          "obligation": "Financial entities shall conduct annual incident-response testing.",
+          "domain": "Incident Response",
+          "policy_mapping": "Incident Response Policy",
+          "policy_excerpt": null,
+          "mapping_confidence": 0.05,
+          "coverage_status": "Not Covered",
+          "risk": "High",
+          "gap_reasoning": "The Incident Response Policy does not mention testing, drills, exercises, simulations, or any form of validation of incident response capabilities. The obligation requires annual testing, which is entirely absent from the policy text.",
+          "proposed_amendment": "The organization shall conduct formal incident response testing at least once per calendar year. Testing shall include, at minimum, a tabletop exercise simulating a plausible ICT incident scenario and, at least every three years, a full operational drill or simulation exercise. Testing shall validate the effectiveness of detection, escalation, containment, communication, and recovery procedures. Sarah Lee (Security Operations) is responsible for planning, coordinating, and executing annual incident response tests. A Testing Plan shall be approved by senior management prior to each test. All test activities, participation records, scenarios used, and identified deficiencies shall be documented as evidence and retained for a minimum of five years.",
+          "responsible_owner": "Sarah Lee (Security Operations)"
+        },
+        "timestamp": "2026-06-09T09:27:47.531434"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #012: address O12 in Incident Response Policy",
+        "obligation_id": "05baddadaf9b40178499a77da8954598",
+        "pr_id": "abe365299e17405796d0f51f42174ab4",
+        "detail": {
+          "number": 12,
+          "affected_policy": "Incident Response Policy",
+          "risk": "High",
+          "suggested_owner": "Sarah Lee (Security Operations)",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-06-09T09:27:47.531438"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O13 \u2192 Not Covered (High risk)",
+        "obligation_id": "f00e44b9c2134f539fe60998bd130a7d",
+        "pr_id": "9fd3f3e43ac940ef87a0576758fb5f26",
+        "detail": {
+          "regulatory_source": "Incident Management \u2013 'preserve evidence of testing activities'",
+          "obligation": "Financial entities shall preserve evidence of incident-response testing activities.",
+          "domain": "Incident Response",
+          "policy_mapping": "Incident Response Policy",
+          "policy_excerpt": null,
+          "mapping_confidence": 0.05,
+          "coverage_status": "Not Covered",
+          "risk": "High",
+          "gap_reasoning": "Neither the Incident Response Policy nor any other policy contains a requirement to preserve evidence specifically from incident response testing activities. The ICT Risk Policy's discretionary documentation retention clause is insufficient and not applicable to this specific domain. There is no evidence management obligation for test records anywhere in the provided policies.",
+          "proposed_amendment": "The organization shall preserve comprehensive evidence of all incident response testing activities. Evidence shall include: (a) the approved Test Plan; (b) scenario descriptions and inject schedules; (c) attendance and participation records; (d) real-time observation notes; (e) identified gaps and deficiencies; and (f) post-test summary reports and remediation action plans. All testing evidence shall be stored in a designated, access-controlled repository and retained for a minimum of five years from the test date. Sarah Lee (Security Operations) is responsible for ensuring completeness, integrity, and accessibility of all incident response test evidence. Evidence shall be made available to internal audit and regulators upon request.",
+          "responsible_owner": "Sarah Lee (Security Operations)"
+        },
+        "timestamp": "2026-06-09T09:27:47.532516"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #013: address O13 in Incident Response Policy",
+        "obligation_id": "f00e44b9c2134f539fe60998bd130a7d",
+        "pr_id": "9fd3f3e43ac940ef87a0576758fb5f26",
+        "detail": {
+          "number": 13,
+          "affected_policy": "Incident Response Policy",
+          "risk": "High",
+          "suggested_owner": "Sarah Lee (Security Operations)",
+          "confidence": 0.89
+        },
+        "timestamp": "2026-06-09T09:27:47.532521"
+      },
+      {
+        "event_type": "obligation_analyzed",
+        "action": null,
+        "actor": "system",
+        "summary": "O14 \u2192 Partially Covered (Medium risk)",
+        "obligation_id": "17af29f8c0c441278106c8df9053f63e",
+        "pr_id": "7cfb645b1d614cf983ff008b2cc1a9ce",
+        "detail": {
+          "regulatory_source": "Incident Management \u2013 'document post-incident reviews'",
+          "obligation": "Financial entities shall document post-incident reviews.",
+          "domain": "Incident Response",
+          "policy_mapping": "Incident Response Policy",
+          "policy_excerpt": "Lessons learned may be documented after major incidents.",
+          "mapping_confidence": 0.35,
+          "coverage_status": "Partially Covered",
+          "risk": "Medium",
+          "gap_reasoning": "The use of 'may be documented' is discretionary and creates no mandatory obligation. The restriction to 'major incidents' excludes significant incidents below that threshold that may still require post-incident review. The policy does not define what constitutes a 'major incident', specify review content, assign responsibility for conducting reviews, or require retention of post-incident review documentation.",
+          "proposed_amendment": "The organization shall conduct and document a formal Post-Incident Review (PIR) following any ICT-related incident classified as Significant, Major, or Critical in accordance with the Incident Classification Framework. PIRs shall be completed within 15 business days of incident resolution. Each PIR shall document: (a) incident timeline and root cause analysis; (b) effectiveness of detection and response actions; (c) identified gaps in procedures, tools, or capabilities; (d) remediation actions with owners and target dates; and (e) lessons learned and policy update recommendations. Sarah Lee (Security Operations) is responsible for ensuring PIRs are conducted, approved by senior management, and stored in the Incident Records Repository. All PIR documentation shall be retained for a minimum of five years and made available to internal audit and regulators upon request.",
+          "responsible_owner": "Sarah Lee (Security Operations)"
+        },
+        "timestamp": "2026-06-09T09:27:47.533874"
+      },
+      {
+        "event_type": "pr_generated",
+        "action": null,
+        "actor": "system",
+        "summary": "Generated PR #014: address O14 in Incident Response Policy",
+        "obligation_id": "17af29f8c0c441278106c8df9053f63e",
+        "pr_id": "7cfb645b1d614cf983ff008b2cc1a9ce",
+        "detail": {
+          "number": 14,
+          "affected_policy": "Incident Response Policy",
+          "risk": "Medium",
+          "suggested_owner": "Sarah Lee (Security Operations)",
+          "confidence": 0.91
+        },
+        "timestamp": "2026-06-09T09:27:47.533878"
+      },
+      {
+        "event_type": "analysis_completed",
+        "action": null,
+        "actor": "system",
+        "summary": "Analysis complete (live mode): 14 obligations, 14 gaps, 14 policy pull requests.",
+        "obligation_id": null,
+        "pr_id": null,
+        "detail": {
+          "mode": "live",
+          "provider": "anthropic",
+          "model": "claude-sonnet-4-6",
+          "obligations": 14,
+          "gaps": 14,
+          "policy_prs": 14
+        },
+        "timestamp": "2026-06-09T09:27:47.533882"
+      },
+      {
+        "event_type": "review_decision",
+        "action": "approve",
+        "actor": "analyst",
+        "summary": "Reviewer approved PR #001: address O1 in ICT Risk Policy",
+        "obligation_id": "abeac065d15f49179048c52abad74471",
+        "pr_id": "fa36fd7ac0624578b1d5e399c2d97206",
+        "detail": {
+          "action": "approve",
+          "status": "approved",
+          "note": "approved",
+          "modified_text": null,
+          "escalated_to": null
+        },
+        "timestamp": "2026-06-09T09:34:01.310904"
+      },
+      {
+        "event_type": "review_decision",
+        "action": "modify",
+        "actor": "analyst",
+        "summary": "Reviewer modified PR #002: address O2 in ICT Risk Policy",
+        "obligation_id": "20d9a8b9806e4a78bf0a11aba0d7b004",
+        "pr_id": "f2dfa785cb0c4c048853aabdbe672b28",
+        "detail": {
+          "action": "modify",
+          "status": "modified",
+          "note": null,
+          "modified_text": "The organization shall maintain a register of critical ICT systems, reviewed at least annually.",
+          "escalated_to": null
+        },
+        "timestamp": "2026-06-09T09:34:01.326355"
+      }
+    ],
+    "traces": [
+      {
+        "obligation_code": "O1",
+        "obligation_statement": "Financial entities shall maintain documented ICT risk management procedures.",
+        "domain": "ICT Risk",
+        "regulatory_source": "ICT Risk Governance Requirements \u2013 'shall maintain documented ICT risk management procedures'",
+        "obligation_confidence": 0.99,
+        "policy_mapping": "ICT Risk Policy",
+        "policy_excerpt": "The organization maintains a risk management framework for technology systems. The ICT Risk Team is responsible for maintaining the framework.",
+        "mapping_confidence": 0.7,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The policy references a 'framework' in general terms but does not explicitly state that ICT risk management procedures are formally documented, version-controlled, or subject to governance requirements. The word 'documented' is absent, and 'whenever practical' for documentation retention weakens the obligation considerably.",
+        "pr_number": 1,
+        "proposed_amendment_current": "The organization maintains a risk management framework for technology systems. The ICT Risk Team is responsible for maintaining the framework. Risk assessments should be conducted periodically. Documentation should be retained whenever practical.",
+        "proposed_amendment_proposed": "The organization shall maintain formally documented ICT risk management procedures that are version-controlled, approved by senior management, and made available to all relevant stakeholders. The ICT Risk Team (owned by Jane Smith, Risk Management) is responsible for authoring, maintaining, and governing these procedures. Documentation shall be retained in a designated repository for a minimum of five years and shall not be subject to discretionary omission.",
+        "review_status": "approved",
+        "review_note": "approved",
+        "escalated_to": null,
+        "decided_at": "2026-06-09T09:34:01.309778",
+        "responsible_owner": "Jane Smith (Risk Management)",
+        "responsible_department": "Risk Management",
+        "created_at": "2026-06-09T09:26:18.398920",
+        "last_updated": "2026-06-09T09:34:01.311808"
+      },
+      {
+        "obligation_code": "O2",
+        "obligation_statement": "Financial entities shall identify critical ICT systems within their ICT risk management procedures.",
+        "domain": "ICT Risk",
+        "regulatory_source": "ICT Risk Governance Requirements \u2013 'identify critical ICT systems'",
+        "obligation_confidence": 0.98,
+        "policy_mapping": "ICT Risk Policy",
+        "policy_excerpt": "The organization maintains a risk management framework for technology systems.",
+        "mapping_confidence": 0.3,
+        "coverage_status": "Not Covered",
+        "risk": "High",
+        "gap_reasoning": "There is no mention of a criticality classification process, criteria for designating ICT systems as critical, or any inventory of critical ICT systems within the policy. The obligation explicitly requires identification of critical ICT systems within the risk management procedures.",
+        "pr_number": 2,
+        "proposed_amendment_current": "The organization maintains a risk management framework for technology systems. The ICT Risk Team is responsible for maintaining the framework. Risk assessments should be conducted periodically. Documentation should be retained whenever practical.",
+        "proposed_amendment_proposed": "The organization shall maintain a register of critical ICT systems, reviewed at least annually.",
+        "review_status": "modified",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": "2026-06-09T09:34:01.326091",
+        "responsible_owner": "Jane Smith (Risk Management)",
+        "responsible_department": "Risk Management",
+        "created_at": "2026-06-09T09:26:18.398933",
+        "last_updated": "2026-06-09T09:34:01.326917"
+      },
+      {
+        "obligation_code": "O3",
+        "obligation_statement": "Financial entities shall define ownership responsibilities within their ICT risk management procedures.",
+        "domain": "ICT Risk",
+        "regulatory_source": "ICT Risk Governance Requirements \u2013 'define ownership responsibilities'",
+        "obligation_confidence": 0.98,
+        "policy_mapping": "ICT Risk Policy",
+        "policy_excerpt": "The ICT Risk Team is responsible for maintaining the framework.",
+        "mapping_confidence": 0.4,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "While the ICT Risk Team is named as responsible for the framework, the policy does not define ownership at the level of individual ICT systems, risk domains, or specific controls. There is no RACI matrix or equivalent ownership structure, and no named individuals or roles accountable for specific assets or risks.",
+        "pr_number": 3,
+        "proposed_amendment_current": "The ICT Risk Team is responsible for maintaining the framework.",
+        "proposed_amendment_proposed": "The ICT Risk Policy shall include a defined ownership model for all ICT risk management activities. Jane Smith (Risk Management) shall serve as the primary owner of the ICT Risk Management Framework. Individual ICT system owners shall be designated and documented within the ICT Asset and Risk Register, with each owner responsible for identifying, assessing, treating, and reporting risks associated with their assigned systems. A RACI matrix covering all ICT risk management procedures shall be maintained, reviewed annually, and updated upon organisational changes.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Jane Smith (Risk Management)",
+        "responsible_department": "Risk Management",
+        "created_at": "2026-06-09T09:26:18.398938",
+        "last_updated": "2026-06-09T09:27:47.522266"
+      },
+      {
+        "obligation_code": "O4",
+        "obligation_statement": "Financial entities shall establish annual risk reviews as part of their ICT risk management procedures.",
+        "domain": "ICT Risk",
+        "regulatory_source": "ICT Risk Governance Requirements \u2013 'establish annual risk reviews'",
+        "obligation_confidence": 0.98,
+        "policy_mapping": "ICT Risk Policy",
+        "policy_excerpt": "Risk assessments should be conducted periodically.",
+        "mapping_confidence": 0.45,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The term 'periodically' does not commit to an annual cadence as required. The use of 'should' rather than 'shall' makes the requirement advisory rather than mandatory. There is no defined schedule, trigger criteria, or governance process for the reviews.",
+        "pr_number": 4,
+        "proposed_amendment_current": "Risk assessments should be conducted periodically.",
+        "proposed_amendment_proposed": "The organization shall conduct a comprehensive ICT risk review at least annually. The annual review shall assess the adequacy of existing controls, emerging threats, changes to the ICT environment, and residual risk levels. Additionally, out-of-cycle reviews shall be triggered by material changes to ICT systems, significant incidents, or regulatory updates. Results of each annual review shall be documented, approved by senior management, and retained as evidence for a minimum of five years. Jane Smith (Risk Management) is responsible for coordinating and evidencing annual ICT risk reviews.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Jane Smith (Risk Management)",
+        "responsible_department": "Risk Management",
+        "created_at": "2026-06-09T09:26:18.398944",
+        "last_updated": "2026-06-09T09:27:47.523208"
+      },
+      {
+        "obligation_code": "O5",
+        "obligation_statement": "Financial entities shall maintain evidence of risk assessments.",
+        "domain": "ICT Risk",
+        "regulatory_source": "ICT Risk Governance Requirements \u2013 'maintain evidence of risk assessments'",
+        "obligation_confidence": 0.98,
+        "policy_mapping": "ICT Risk Policy",
+        "policy_excerpt": "Documentation should be retained whenever practical.",
+        "mapping_confidence": 0.35,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The phrase 'whenever practical' introduces a significant discretionary carve-out that directly undermines the regulatory obligation to maintain evidence. There is no specification of what constitutes acceptable evidence, retention formats, retention periods, or storage requirements for risk assessment records.",
+        "pr_number": 5,
+        "proposed_amendment_current": "Documentation should be retained whenever practical.",
+        "proposed_amendment_proposed": "The organization shall maintain comprehensive and auditable evidence of all ICT risk assessments. Evidence shall include risk assessment reports, risk register entries, treatment plans, sign-off records, and review meeting minutes. All risk assessment documentation shall be stored in a designated, access-controlled repository and retained for a minimum of five years from the date of creation. Retention shall not be subject to discretionary omission. The ICT Risk Team, led by Jane Smith (Risk Management), is responsible for ensuring completeness and integrity of risk assessment evidence.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Jane Smith (Risk Management)",
+        "responsible_department": "Risk Management",
+        "created_at": "2026-06-09T09:26:18.398949",
+        "last_updated": "2026-06-09T09:27:47.524128"
+      },
+      {
+        "obligation_code": "O6",
+        "obligation_statement": "Financial entities shall document incident escalation procedures within their ICT risk management procedures.",
+        "domain": "ICT Risk",
+        "regulatory_source": "ICT Risk Governance Requirements \u2013 'document incident escalation procedures'",
+        "obligation_confidence": 0.98,
+        "policy_mapping": "ICT Risk Policy",
+        "policy_excerpt": null,
+        "mapping_confidence": 0.05,
+        "coverage_status": "Not Covered",
+        "risk": "High",
+        "gap_reasoning": "The ICT Risk Policy does not include any incident escalation procedures. While the Incident Response Policy mentions coordination by the security team, it does not constitute documented escalation procedures within the ICT risk management framework as required. There are no escalation tiers, triggers, timeframes, or responsible parties defined.",
+        "pr_number": 6,
+        "proposed_amendment_current": "The organization maintains a risk management framework for technology systems. The ICT Risk Team is responsible for maintaining the framework. Risk assessments should be conducted periodically. Documentation should be retained whenever practical.",
+        "proposed_amendment_proposed": "The ICT Risk Policy shall incorporate documented incident escalation procedures. These procedures shall define escalation tiers (operational, management, executive, and regulatory), triggers for each escalation level, maximum timeframes for escalation actions, and named role-holders responsible at each tier. Escalation paths shall be aligned with the Incident Response Policy and shall specifically address ICT-related risk events including cyber incidents, system outages affecting critical ICT systems, and third-party ICT failures. Jane Smith (Risk Management) and Sarah Lee (Security Operations) shall jointly own the escalation procedure documentation and ensure annual review and testing.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Jane Smith (Risk Management)",
+        "responsible_department": "Risk Management",
+        "created_at": "2026-06-09T09:26:18.398954",
+        "last_updated": "2026-06-09T09:27:47.525094"
+      },
+      {
+        "obligation_code": "O7",
+        "obligation_statement": "Financial entities shall review critical ICT vendors at least annually.",
+        "domain": "Vendor Risk",
+        "regulatory_source": "Third-Party ICT Providers \u2013 'review critical ICT vendors at least annually'",
+        "obligation_confidence": 0.99,
+        "policy_mapping": "Vendor Risk Policy",
+        "policy_excerpt": "Critical vendors shall be periodically reviewed.",
+        "mapping_confidence": 0.55,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "'Periodically' does not define a minimum frequency and could be interpreted as less than annually. The policy lacks a formal review schedule, defined review scope, review methodology, or governance process to ensure annual completion. The obligation requires 'at least annually', which is a minimum binding threshold not established in the policy.",
+        "pr_number": 7,
+        "proposed_amendment_current": "Critical vendors shall be periodically reviewed.",
+        "proposed_amendment_proposed": "Critical ICT vendors shall be formally reviewed at least once per calendar year. Each annual review shall assess the vendor's security posture, operational resilience, service availability, contractual compliance, and any material changes to their risk profile. The review schedule shall be maintained in a Vendor Register owned by Michael Johnson (Procurement). Reviews completed outside the annual cycle due to triggered events (e.g., incidents, significant service changes) shall supplement but not replace the mandatory annual review. Evidence of each annual review shall be documented and retained for a minimum of five years.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Michael Johnson (Procurement)",
+        "responsible_department": "Procurement",
+        "created_at": "2026-06-09T09:26:18.398959",
+        "last_updated": "2026-06-09T09:27:47.525981"
+      },
+      {
+        "obligation_code": "O8",
+        "obligation_statement": "Financial entities shall maintain evidence of vendor assessments.",
+        "domain": "Vendor Risk",
+        "regulatory_source": "Third-Party ICT Providers \u2013 'maintain evidence of vendor assessments'",
+        "obligation_confidence": 0.99,
+        "policy_mapping": "Vendor Risk Policy",
+        "policy_excerpt": "Vendor reviews should consider: - security posture - operational resilience - service availability",
+        "mapping_confidence": 0.4,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "While review criteria are referenced, the policy does not require that assessments be documented, formally recorded, or retained as evidence. There is no mention of assessment outputs, records management, retention periods, or audit trails for vendor assessments.",
+        "pr_number": 8,
+        "proposed_amendment_current": "Vendor reviews should consider: - security posture - operational resilience - service availability",
+        "proposed_amendment_proposed": "All critical vendor assessments shall be formally documented in a standardised Vendor Assessment Report. The report shall capture assessment date, assessor(s), vendor responses, evidence reviewed, findings, risk ratings, remediation actions, and sign-off by Michael Johnson (Procurement). Completed Vendor Assessment Reports shall be stored in the Vendor Risk Register and retained for a minimum of five years. Assessment evidence including questionnaire responses, audit reports, and contractual reviews shall be archived alongside each report. Michael Johnson (Procurement) is responsible for ensuring completeness and accessibility of all vendor assessment evidence.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Michael Johnson (Procurement)",
+        "responsible_department": "Procurement",
+        "created_at": "2026-06-09T09:26:18.398964",
+        "last_updated": "2026-06-09T09:27:47.526828"
+      },
+      {
+        "obligation_code": "O9",
+        "obligation_statement": "Financial entities shall define responsible owners for vendor oversight.",
+        "domain": "Vendor Risk",
+        "regulatory_source": "Third-Party ICT Providers \u2013 'define responsible owners for vendor oversight'",
+        "obligation_confidence": 0.98,
+        "policy_mapping": "Vendor Risk Policy",
+        "policy_excerpt": "Vendor concerns may be escalated when appropriate.",
+        "mapping_confidence": 0.2,
+        "coverage_status": "Not Covered",
+        "risk": "High",
+        "gap_reasoning": "The policy does not name or define responsible owners for vendor oversight. There is no ownership model, no designated role for ongoing vendor relationship management, and no accountability structure for ensuring vendor risk obligations are met. The reference to escalation does not constitute an ownership definition.",
+        "pr_number": 9,
+        "proposed_amendment_current": "Third Party Vendor Risk Policy - Critical vendors shall be periodically reviewed. Vendor reviews should consider: - security posture - operational resilience - service availability Vendor concerns may be escalated when appropriate.",
+        "proposed_amendment_proposed": "The organization shall designate responsible owners for all critical vendor oversight activities. Michael Johnson (Procurement) shall serve as the primary owner of the Vendor Risk Management Programme and shall be accountable for ensuring all critical vendors are reviewed, assessed, and monitored in accordance with this policy. Each critical vendor relationship shall be assigned a named Vendor Relationship Owner responsible for day-to-day oversight, issue escalation, and annual review coordination. A Vendor Ownership Register shall be maintained and reviewed annually or upon changes to vendor status or organisational structure.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Michael Johnson (Procurement)",
+        "responsible_department": "Procurement",
+        "created_at": "2026-06-09T09:26:18.398969",
+        "last_updated": "2026-06-09T09:27:47.527653"
+      },
+      {
+        "obligation_code": "O10",
+        "obligation_statement": "Financial entities shall establish escalation procedures for unresolved vendor risks.",
+        "domain": "Vendor Risk",
+        "regulatory_source": "Third-Party ICT Providers \u2013 'establish escalation procedures for unresolved vendor risks'",
+        "obligation_confidence": 0.98,
+        "policy_mapping": "Vendor Risk Policy",
+        "policy_excerpt": "Vendor concerns may be escalated when appropriate.",
+        "mapping_confidence": 0.3,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The phrase 'may be escalated when appropriate' is entirely discretionary and provides no escalation procedure. There are no defined triggers for escalation, escalation tiers, responsible parties at each tier, timeframes, or documentation requirements for unresolved vendor risks. This falls materially short of a documented escalation procedure.",
+        "pr_number": 10,
+        "proposed_amendment_current": "Vendor concerns may be escalated when appropriate.",
+        "proposed_amendment_proposed": "The organization shall maintain documented escalation procedures for unresolved vendor risks. Escalation shall be triggered when: (a) a vendor fails to remediate identified risks within agreed timeframes; (b) a vendor experiences a material incident affecting service delivery; (c) a vendor's risk rating deteriorates to High or Critical; or (d) contractual obligations remain unfulfilled after two consecutive review cycles. Escalation tiers shall include: Tier 1 \u2013 Vendor Relationship Owner to Procurement Manager; Tier 2 \u2013 Michael Johnson (Procurement) to Chief Risk Officer; Tier 3 \u2013 Executive escalation and consideration of contract termination or regulatory notification. All escalations shall be documented, tracked in the Vendor Risk Register, and resolved within defined timeframes specified in the escalation procedure.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Michael Johnson (Procurement)",
+        "responsible_department": "Procurement",
+        "created_at": "2026-06-09T09:26:18.398974",
+        "last_updated": "2026-06-09T09:27:47.528964"
+      },
+      {
+        "obligation_code": "O11",
+        "obligation_statement": "Financial entities shall maintain documented incident response procedures.",
+        "domain": "Incident Response",
+        "regulatory_source": "Incident Management \u2013 'maintain documented incident response procedures'",
+        "obligation_confidence": 0.99,
+        "policy_mapping": "Incident Response Policy",
+        "policy_excerpt": "The organization shall maintain an incident response process.",
+        "mapping_confidence": 0.6,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The policy references an 'incident response process' but does not confirm it is formally documented, detail what the procedures contain, or specify required components such as detection, containment, eradication, recovery, and communication steps. The absence of 'documented' and the lack of procedural content means the obligation is only partially met.",
+        "pr_number": 11,
+        "proposed_amendment_current": "The organization shall maintain an incident response process. The security team coordinates incident management activities. Lessons learned may be documented after major incidents.",
+        "proposed_amendment_proposed": "The organization shall maintain formally documented incident response procedures that are version-controlled, approved by senior management, and accessible to all relevant personnel. The procedures shall cover, at minimum: (a) incident detection and classification; (b) initial triage and severity assessment; (c) containment and eradication steps; (d) recovery and service restoration; (e) internal and external communication protocols; (f) regulatory notification requirements; and (g) evidence preservation. Sarah Lee (Security Operations) is responsible for maintaining, governing, and annually reviewing the incident response procedures. The procedures shall be stored in a designated repository and retained for a minimum of five years.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Sarah Lee (Security Operations)",
+        "responsible_department": "Security Operations",
+        "created_at": "2026-06-09T09:26:18.398980",
+        "last_updated": "2026-06-09T09:27:47.530019"
+      },
+      {
+        "obligation_code": "O12",
+        "obligation_statement": "Financial entities shall conduct annual incident-response testing.",
+        "domain": "Incident Response",
+        "regulatory_source": "Incident Management \u2013 'conduct annual incident-response testing'",
+        "obligation_confidence": 0.99,
+        "policy_mapping": "Incident Response Policy",
+        "policy_excerpt": null,
+        "mapping_confidence": 0.05,
+        "coverage_status": "Not Covered",
+        "risk": "High",
+        "gap_reasoning": "The Incident Response Policy does not mention testing, drills, exercises, simulations, or any form of validation of incident response capabilities. The obligation requires annual testing, which is entirely absent from the policy text.",
+        "pr_number": 12,
+        "proposed_amendment_current": "The organization shall maintain an incident response process. The security team coordinates incident management activities. Lessons learned may be documented after major incidents.",
+        "proposed_amendment_proposed": "The organization shall conduct formal incident response testing at least once per calendar year. Testing shall include, at minimum, a tabletop exercise simulating a plausible ICT incident scenario and, at least every three years, a full operational drill or simulation exercise. Testing shall validate the effectiveness of detection, escalation, containment, communication, and recovery procedures. Sarah Lee (Security Operations) is responsible for planning, coordinating, and executing annual incident response tests. A Testing Plan shall be approved by senior management prior to each test. All test activities, participation records, scenarios used, and identified deficiencies shall be documented as evidence and retained for a minimum of five years.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Sarah Lee (Security Operations)",
+        "responsible_department": "Security Operations",
+        "created_at": "2026-06-09T09:26:18.398986",
+        "last_updated": "2026-06-09T09:27:47.530945"
+      },
+      {
+        "obligation_code": "O13",
+        "obligation_statement": "Financial entities shall preserve evidence of incident-response testing activities.",
+        "domain": "Incident Response",
+        "regulatory_source": "Incident Management \u2013 'preserve evidence of testing activities'",
+        "obligation_confidence": 0.98,
+        "policy_mapping": "Incident Response Policy",
+        "policy_excerpt": null,
+        "mapping_confidence": 0.05,
+        "coverage_status": "Not Covered",
+        "risk": "High",
+        "gap_reasoning": "Neither the Incident Response Policy nor any other policy contains a requirement to preserve evidence specifically from incident response testing activities. The ICT Risk Policy's discretionary documentation retention clause is insufficient and not applicable to this specific domain. There is no evidence management obligation for test records anywhere in the provided policies.",
+        "pr_number": 13,
+        "proposed_amendment_current": "The organization shall maintain an incident response process. The security team coordinates incident management activities. Lessons learned may be documented after major incidents.",
+        "proposed_amendment_proposed": "The organization shall preserve comprehensive evidence of all incident response testing activities. Evidence shall include: (a) the approved Test Plan; (b) scenario descriptions and inject schedules; (c) attendance and participation records; (d) real-time observation notes; (e) identified gaps and deficiencies; and (f) post-test summary reports and remediation action plans. All testing evidence shall be stored in a designated, access-controlled repository and retained for a minimum of five years from the test date. Sarah Lee (Security Operations) is responsible for ensuring completeness, integrity, and accessibility of all incident response test evidence. Evidence shall be made available to internal audit and regulators upon request.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Sarah Lee (Security Operations)",
+        "responsible_department": "Security Operations",
+        "created_at": "2026-06-09T09:26:18.398991",
+        "last_updated": "2026-06-09T09:27:47.531947"
+      },
+      {
+        "obligation_code": "O14",
+        "obligation_statement": "Financial entities shall document post-incident reviews.",
+        "domain": "Incident Response",
+        "regulatory_source": "Incident Management \u2013 'document post-incident reviews'",
+        "obligation_confidence": 0.98,
+        "policy_mapping": "Incident Response Policy",
+        "policy_excerpt": "Lessons learned may be documented after major incidents.",
+        "mapping_confidence": 0.35,
+        "coverage_status": "Partially Covered",
+        "risk": "Medium",
+        "gap_reasoning": "The use of 'may be documented' is discretionary and creates no mandatory obligation. The restriction to 'major incidents' excludes significant incidents below that threshold that may still require post-incident review. The policy does not define what constitutes a 'major incident', specify review content, assign responsibility for conducting reviews, or require retention of post-incident review documentation.",
+        "pr_number": 14,
+        "proposed_amendment_current": "Lessons learned may be documented after major incidents.",
+        "proposed_amendment_proposed": "The organization shall conduct and document a formal Post-Incident Review (PIR) following any ICT-related incident classified as Significant, Major, or Critical in accordance with the Incident Classification Framework. PIRs shall be completed within 15 business days of incident resolution. Each PIR shall document: (a) incident timeline and root cause analysis; (b) effectiveness of detection and response actions; (c) identified gaps in procedures, tools, or capabilities; (d) remediation actions with owners and target dates; and (e) lessons learned and policy update recommendations. Sarah Lee (Security Operations) is responsible for ensuring PIRs are conducted, approved by senior management, and stored in the Incident Records Repository. All PIR documentation shall be retained for a minimum of five years and made available to internal audit and regulators upon request.",
+        "review_status": "pending",
+        "review_note": null,
+        "escalated_to": null,
+        "decided_at": null,
+        "responsible_owner": "Sarah Lee (Security Operations)",
+        "responsible_department": "Security Operations",
+        "created_at": "2026-06-09T09:26:18.398996",
+        "last_updated": "2026-06-09T09:27:47.532949"
+      }
+    ]
+  }
+}

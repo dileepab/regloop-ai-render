@@ -1,0 +1,21 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/*.db
+backend/storage/
+.env
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+.env.local
+
+# OS / editor
+.DS_Store
+*.log
+
+# Generated submission package
+regloop-ai-submission.zip

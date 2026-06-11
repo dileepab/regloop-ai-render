@@ -1,0 +1,70 @@
+# Verification Evidence
+
+Status of the current build. Concrete artifacts are saved under
+`submission-evidence/raw/`. UI states were verified live in a browser against the
+running stack (frontend on :3000 proxying to backend on :8000) during the build;
+the reviewer-facing demo video / screenshots should be (re)captured from the
+final build before submission.
+
+| Requirement | What was shown | How verified | Artifact | Status |
+| --- | --- | --- | --- | --- |
+| TS-1 / TS-2 | Next.js UI + FastAPI running together. | Live: frontend :3000 proxies `/api/*` to backend :8000; health 200 through both. | `raw/health.log` | Verified |
+| TS-3 | SQLite local + PostgreSQL portability. | SQLite used in app + tests. Postgres verified LIVE (2026-06-11): `docker compose up --build` → full workflow via the :3000 proxy (upload, validation 400s, analyze, all 4 review actions, audit, JSON/CSV/ZIP/amended-PDF exports); row counts + per-status PR counts confirmed in Postgres via psql; decisions survived `docker compose restart backend frontend`. | `raw/postgres-schema-ddl.log`, `docker-compose.yml` | Verified (live) |
+| TS-4 | LLM provider path + labeled demo fallback. | Live path implemented (Anthropic, `claude-opus-4-8`); demo mode auto-selected with no key and labeled in UI/exports. | `services/llm.py`, `raw/health.log` | Verified |
+| FR-1 | Upload one regulation, 1–3 policies, one CSV; parsed owners shown. | Live: uploaded all 5 sample files; workspace shows files + parsed matrix. | live preview (upload screen) | Verified |
+| FR-1D | Analysis gated until inputs complete; remove/replace; 4th policy + wrong type rejected. | Smoke test asserts 400s; live: checklist + disabled button; remove re-gates. | `raw/backend-smoke-test.log` | Verified |
+| FR-2 | 14 structured obligations with citation + confidence. | Live obligations table; smoke asserts fields. | `raw/export.json` (`obligations`) | Verified |
+| FR-3 | Per-obligation policy mapping, excerpts, confidence, no-match. | Live mapping table (e.g. Vendor policy excerpt; O3 "No match"). | `raw/export.json` (`mapping`) | Verified |
+| FR-4 | Coverage (Fully/Partially/Not), risk (High/Med/Low), reasoning, citation. | Live gap table; exact labels; smoke asserts label set. | `raw/export.json` (`gap`) | Verified |
+| FR-5 | Policy PRs: gap, before/after, citation, owner, risk, confidence. | Live PR cards with before/after diff + owner (Jane Smith / Michael Johnson). | `raw/export.json` (`policy_pull_requests`) | Verified |
+| FR-6 | Approve/reject/modify/escalate; persists after reload. | Live: approved a PR in UI → pending 11→9; reload kept status; modify-without-text rejected (smoke). | `raw/backend-smoke-test.log` | Verified |
+| FR-7 | Audit: source→obligation→mapping→gap→amendment→decision→owner→time. | Live audit table (decisions reflected) + 34-event timeline. | `raw/export.json` (`audit_trail`) | Verified |
+| FR-8 | JSON + CSV (+ ZIP) exports with all artifacts, via the proxy. | Downloaded all three through :3000 proxy; correct headers/content. | `raw/export.json`, `raw/export.csv`, `raw/export-package.zip` | Verified |
+| D-3 | Sample data usable end-to-end. | Full demo-mode run on `sample-inputs/`. | `sample-inputs/`, `sample-inputs/expected_output.json` | Verified |
+| D-4 | 3–5 min demo video. | — | (to record from final build) | Pending (user) |
+| D-5 | Architecture diagram. | Mermaid + data-flow diagram. | `docs/architecture.md` | Done |
+| D-6 | README reproducible. | Setup commands for Docker + local; verified locally. | `README.md` | Done |
+
+## Enhancements (post-MVP, verified live)
+
+| Enhancement | Verified | Evidence |
+| --- | --- | --- |
+| Async analysis (non-blocking) + staged progress UI | Live: progress card showed Extracting✓ → Mapping(active) during a 99.9s live run; backgrounded with `?wait=true` sync path for tests | `test_smoke.py::test_async_analysis`, live preview |
+| Executive dashboard (coverage donut, risk bars, top gaps, run metrics) | Live: "Analyzed by claude-sonnet-4-6 · 99.9s · 7,544 tokens" | live preview |
+| Token/cost + timing capture | Live: `analysis_seconds`, `llm_input_tokens`, `llm_output_tokens` persisted | run JSON |
+| Word-level before/after PR diff | Live: red strikethrough / green highlight in PR cards | live preview |
+| Run history switcher | Implemented (`GET /runs` + header dropdown) | `RunHistory.tsx` |
+| Amended-policy document export (close-the-loop) | Live: after 1 approve + 1 modify, doc shows "2 of 14" merged incl. reviewer-edited | `submission-evidence/raw/amended_policies.md` |
+| **Amended policy PDFs export button** (`?format=amended-pdf`, ZIP of per-policy PDFs; also bundled into the main ZIP) | Live via proxy: 3 valid PDFs; UI shows green button + "14 approved/modified amendments will be merged" hint; smoke test asserts PDF magic bytes | `services/policy_pdf.py`, test in `test_smoke.py` |
+| **Closed-loop verification (re-upload test)** | Live Claude re-analysis of the amended policies: **14 gaps → 1** (13 Fully Covered / 1 Partially), 14 PRs → 1, risk all-Low except one Medium. The residual gap was the reviewer-shortened amendment — correctly flagged with specific reasoning. 102.7s · 11,430 tokens. | runs `224e4121` (before) vs `e4b466b9` (after) |
+| Failure-state UX (retry) + file-size guard | Retry button on error; 20 MB upload cap | `routers/uploads.py`, `page.tsx` |
+| Additive schema migration | `_add_missing_columns` adds new columns to existing DBs | `database.py` |
+| CI + unit tests | GitHub Actions (pytest + tsc + build); 7 backend tests pass | `.github/workflows/ci.yml`, `tests/` |
+
+## Docker verification session (2026-06-11)
+
+- `docker compose up --build` on a clean daemon: stack healthy in ~80 s.
+- **Bug found and fixed during this test:** the frontend proxy returned 500 in
+  Docker because Next.js evaluates `rewrites()` at build time and the original
+  `frontend/Dockerfile` only set `BACKEND_URL` in the run stage — the manifest
+  had `http://localhost:8000` baked in. Fix: `ARG/ENV BACKEND_URL` in the build
+  stage + matching `build.args` in `docker-compose.yml`. Verified fixed
+  (manifest now targets `http://backend:8000`; proxy 200).
+- Full loop run against PostgreSQL 16 via the proxy: 5 uploads (200), guard
+  rails (4th policy 400, PDF-as-matrix 400), demo-mode analysis (14 obligations,
+  11 gaps/PRs), approve/reject/modify/escalate (+ modify-without-text 400),
+  36 audit events / 14 traces, exports json/csv/zip/amended-pdf all 200 with
+  correct content (PDF magic bytes checked).
+- Persistence proven in Postgres (`psql` row counts, PR status breakdown) and
+  across `docker compose restart backend frontend`.
+- `scripts/package_submission.sh` builds the final ZIP (excludes `.env`, DBs,
+  venv/node_modules/.next, `.claude/`, `challenge-notes/`, stale
+  `amended-policies/`) and verifies: no API-key material, no build artifacts,
+  reproducibility files present. Final ZIP: 95 files, ~0.5 MB.
+
+## Tooling notes (build environment)
+
+- Backend venv: Python 3.12.4 (pyenv). Frontend: Node 20 LTS (the active nvm Node
+  had a broken npm, so Node 20 was installed via Homebrew for the build).
+- `frontend` production build passes (`npm run build`); `tsc --noEmit` clean.
+- `backend` smoke test passes (`pytest`), 1 test exercising the full loop.

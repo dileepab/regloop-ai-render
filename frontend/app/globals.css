@@ -624,7 +624,7 @@ td .code {
 /* Audit table: clamp long proposed-amendment text */
 .excerpt-clamp {
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 6;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

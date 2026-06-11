@@ -51,11 +51,25 @@ docker compose up --build
 ```
 
 This brings up PostgreSQL, the FastAPI backend, and the Next.js frontend. To use
-live Claude analysis, pass a key:
+live Claude analysis, pass a key — either inline:
 
 ```bash
 ANTHROPIC_API_KEY=sk-ant-... docker compose up --build
 ```
+
+or via a `.env` file **in the project root** (Docker Compose reads it
+automatically for `${...}` substitution; it is gitignored and excluded from
+packaging):
+
+```bash
+echo "ANTHROPIC_API_KEY=sk-ant-..." > .env
+# optional: echo "LLM_MODEL=claude-sonnet-4-6" >> .env
+docker compose up --build
+```
+
+Without a key the stack runs in the clearly-labelled offline demo mode.
+Confirm the active mode at http://localhost:8000/api/health
+(`"analysis_mode": "live"` vs `"demo"`).
 
 ### Option B — Run locally (SQLite, no Docker)
 

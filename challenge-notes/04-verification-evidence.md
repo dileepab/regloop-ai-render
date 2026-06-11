@@ -77,6 +77,27 @@ warning suggesting `httpx2` (test-only; not installed pending legitimacy
 check). Merge before freeze is optional — see
 `shared-instructions/challenge-process-template/10-dependency-update-playbook.md`.
 
+## Merged-main live Docker verification (2026-06-11)
+
+`deps/major-updates` was merged into `main` (merge commit `c9d3c92`; the only
+conflict was build-metadata `tsconfig.tsbuildinfo`, resolved as deleted).
+Post-merge gate on `main`: 7/7 pytest, tsc clean, `next build` clean, then
+`docker compose up -d --build` with the API key → health reported
+`analysis_mode: live`, `claude-sonnet-4-6`. Full LIVE E2E on the upgraded
+stack: 14 obligations → 14 PRs in 87.8 s (1,376 in / 5,521 out tokens), owner
+from matrix (Jane Smith), approve persisted, all four export formats 200,
+audit 36 events / 14 traces. Final ZIP rebuilt from the merged tree via
+`scripts/package_submission.sh` (now also excludes a root `.env`, since the
+README documents that option for passing the compose API key).
+
+**Known behavior (not a defect):** the Next 16 dev/prod proxy drops very long
+held requests (`POST /analyze?wait=true` over ~1 min ⇒ `socket hang up`), but
+the analysis continues server-side and completes. The UI never uses
+`?wait=true` — it uses the async POST + status polling path, which is
+unaffected; `?wait=true` remains for in-process tests/CI only. If a long
+synchronous call is ever needed through the proxy, call the backend on :8000
+directly.
+
 ## Tooling notes (build environment)
 
 - Backend venv: Python 3.12.4 (pyenv). Frontend: Node 20 LTS (the active nvm Node

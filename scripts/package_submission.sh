@@ -19,6 +19,7 @@ zip -r "$OUT" . \
   -x ".claude/*" \
   -x "challenge-notes/*" \
   -x "amended-policies/*" \
+  -x ".env" \
   -x "backend/.env" \
   -x "backend/.venv/*" \
   -x "backend/storage/*" \
@@ -40,7 +41,7 @@ echo
 fail=0
 
 # 1. No secrets or local artifacts may ship.
-for forbidden in "backend/.env" "backend/regloop.db"; do
+for forbidden in ".env" "backend/.env" "backend/regloop.db"; do
   if unzip -l "$OUT" | awk '{print $4}' | grep -qx "$forbidden"; then
     echo "FAIL: $forbidden is inside the archive"
     fail=1

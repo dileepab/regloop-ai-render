@@ -186,6 +186,41 @@ def test_async_analysis(client, samples):
     assert client.get("/api/runs/nope/events").status_code == 404
 
 
+def test_cross_run_decision_history(client, samples):
+    """FR-7 (forum-confirmed): decisions from previous review runs on earlier
+    regulatory documents are displayed together via /api/audit/decisions."""
+
+    def _make_decided_run(title: str, action: dict) -> str:
+        run = client.post("/api/runs", json={"title": title}).json()
+        rid = run["id"]
+        _upload(client, rid, "regulation", samples["regulation"], "application/pdf")
+        _upload(client, rid, "policy", samples["policies"][0], "application/pdf")
+        _upload(client, rid, "matrix", samples["matrix"], "text/csv")
+        assert client.post(f"/api/runs/{rid}/analyze?wait=true").json()["status"] == "analyzed"
+        prs = client.get(f"/api/runs/{rid}/pull-requests").json()
+        assert prs
+        assert client.post(
+            f"/api/runs/{rid}/pull-requests/{prs[0]['id']}/review", json=action
+        ).status_code == 200
+        return rid
+
+    rid_a = _make_decided_run("DORA review (earlier)", {"action": "reject", "note": "Out of scope"})
+    rid_b = _make_decided_run("GDPR review (later)", {"action": "escalate", "escalated_to": "CISO"})
+
+    items = client.get("/api/audit/decisions").json()["items"]
+    by_run = {d["run_id"] for d in items}
+    assert {rid_a, rid_b} <= by_run  # both runs' decisions appear together
+
+    a = [d for d in items if d["run_id"] == rid_a]
+    b = [d for d in items if d["run_id"] == rid_b]
+    assert any(d["status"] == "rejected" and d["reviewer_note"] == "Out of scope" for d in a)
+    assert any(d["status"] == "escalated" and d["escalated_to"] == "CISO" for d in b)
+    # Each decision row carries the regulation source + traceability fields.
+    for d in a + b:
+        assert d["regulation"] and d["run_title"] and d["pr_number"]
+        assert d["obligation_code"] and d["obligation_statement"]
+
+
 def test_restart_recovery_marks_interrupted_runs(client, samples):
     """Durable-job recovery: a run left 'analyzing' by a dead process becomes a
     retryable error (with an audit record) instead of a zombie state."""

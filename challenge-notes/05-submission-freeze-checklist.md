@@ -5,7 +5,8 @@ Legend: [x] done · [~] partial / submitter to finalize · [ ] pending
 ## Code And Behavior
 
 - [x] Latest code changes are complete.
-- [x] Latest forum clarifications reflected (none posted yet; open questions logged in `02-forum-deltas.md`).
+- [x] Latest forum clarifications reflected (2026-06-11, see `02-forum-deltas.md`): exact-excerpt citations (FR-2), multiple policy matches + configurable `MIN_MAPPING_CONFIDENCE` low-confidence exclusion (FR-3), cross-run decision history view (FR-7), sample folder mandatory (packaged), reviewer API key packaging mode.
+- [ ] **Submitter:** rebuild the final ZIP with the review API key included — put the key in BOTH `./.env` and `backend/.env`, then `INCLUDE_API_KEY=1 bash scripts/package_submission.sh` (forum: "Please at least include an API key" when not hosting). Use a limited-budget key; rotate after review.
 - [x] README matches actual local behavior.
 - [x] No authentication is required in the single-user prototype.
 - [x] Frontend is React/Next.js.

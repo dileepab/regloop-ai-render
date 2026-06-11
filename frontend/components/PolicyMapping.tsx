@@ -9,7 +9,7 @@ export default function PolicyMapping({ obligations }: { obligations: Obligation
       <div className="card-head">
         <div>
           <h2>3 · Policy mapping</h2>
-          <p>Each obligation is compared semantically against the uploaded internal policies to locate the most relevant section and excerpt.</p>
+          <p>Each obligation is compared semantically against the uploaded internal policies to locate every relevant section and excerpt. Matches below the configured confidence threshold (<code>MIN_MAPPING_CONFIDENCE</code>) are excluded.</p>
         </div>
       </div>
       <div className="card-body">
@@ -40,16 +40,22 @@ export default function PolicyMapping({ obligations }: { obligations: Obligation
                     </td>
                     <td data-label="Supporting Excerpt">
                       {m?.excerpt ? (
-                        <>
-                          <span className="excerpt">"{m.excerpt}"</span>
-                          {m.alternates && m.alternates.length > 0 && (
-                            <div className="muted small" style={{ marginTop: 6 }}>
-                              +{m.alternates.length} alternate section{m.alternates.length > 1 ? "s" : ""} considered
-                            </div>
-                          )}
-                        </>
+                        <span className="excerpt">"{m.excerpt}"</span>
                       ) : (
                         <span className="muted">No relevant policy section found.</span>
+                      )}
+                      {m?.alternates && m.alternates.length > 0 && (
+                        <div style={{ marginTop: 8 }}>
+                          {m.alternates.map((a, i) => (
+                            <div key={i} className="small" style={{ marginTop: 6 }}>
+                              <span className="badge slate">{a.policy_name || "Policy"}</span>{" "}
+                              {a.excerpt && <span className="excerpt">"{a.excerpt}"</span>}
+                              {typeof a.confidence === "number" && (
+                                <span className="muted"> · {Math.round(a.confidence * 100)}%</span>
+                              )}
+                            </div>
+                          ))}
+                        </div>
                       )}
                     </td>
                     <td data-label="Confidence"><Confidence value={m?.confidence || 0} /></td>

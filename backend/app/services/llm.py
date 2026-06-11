@@ -238,11 +238,14 @@ class AnthropicEngine(BaseEngine):
                 + part_note + "\n\n"
                 "Return JSON of the form:\n"
                 '{"obligations": [{"code": "O1", "statement": "<concise imperative '
-                'obligation>", "citation": "<section heading and/or short quoted phrase '
-                'it derives from>", "confidence": 0.0-1.0, "domain": "<compliance domain '
+                'obligation>", "citation": "<section heading, then the exact verbatim '
+                'sentence/clause quoted from the regulation that this obligation derives '
+                'from>", "confidence": 0.0-1.0, "domain": "<compliance domain '
                 'e.g. ICT Risk / Vendor Risk / Incident Response, or null>"}]}\n\n'
                 "Rules: codes are sequential O1, O2, ...; statements are atomic (one "
-                "requirement each); confidence reflects how clearly the text states a "
+                "requirement each); citations MUST quote the regulation text verbatim "
+                "(an exact text excerpt copied character-for-character), never a "
+                "paraphrase; confidence reflects how clearly the text states a "
                 "binding obligation.\n\n"
                 f"REGULATION:\n\"\"\"\n{chunk}\n\"\"\""
             )
@@ -322,7 +325,10 @@ class AnthropicEngine(BaseEngine):
             "Low when Fully Covered (adjust up for clearly high-impact gaps). "
             "needs_amendment is true unless Fully Covered. Pick suggested_owner from the "
             "responsibility matrix by domain. Use the exact policy name in "
-            "mapped_policy, WITHOUT any '(section x of y)' suffix."
+            "mapped_policy, WITHOUT any '(section x of y)' suffix. In alternates, list "
+            "every OTHER policy section that genuinely addresses the obligation (verbatim "
+            "excerpt and its own confidence each); leave alternates empty when only one "
+            "section is relevant — do not pad with weak matches."
         )
         data = self._call(ANALYZE_SYSTEM, user, self.max_tokens)
         out: list[AnalysisDraft] = []

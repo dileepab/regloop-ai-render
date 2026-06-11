@@ -211,6 +211,34 @@ class AuditOut(BaseModel):
     traces: list[TraceOut] = Field(default_factory=list)
 
 
+class DecisionOut(BaseModel):
+    """One review item in the cross-run decision history (FR-7, forum-confirmed:
+    historical decisions from earlier review runs stay reviewable together)."""
+
+    run_id: str
+    run_title: str
+    run_created_at: Optional[datetime] = None
+    run_mode: Optional[str] = None
+    regulation: Optional[str] = None
+    pr_id: str
+    pr_number: int
+    title: str
+    obligation_code: Optional[str] = None
+    obligation_statement: Optional[str] = None
+    affected_policy: Optional[str] = None
+    status: str
+    risk_level: Optional[str] = None
+    responsible_owner: Optional[str] = None
+    reviewer_note: Optional[str] = None
+    escalated_to: Optional[str] = None
+    decided_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = None
+
+
+class DecisionsOut(BaseModel):
+    items: list[DecisionOut] = Field(default_factory=list)
+
+
 # --------------------------------------------------------------------------- #
 # API request models                                                          #
 # --------------------------------------------------------------------------- #

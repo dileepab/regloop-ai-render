@@ -1,10 +1,18 @@
 "use client";
-import React, { useState } from "react";
-import type { AuditResponse } from "../lib/types";
+import React, { useEffect, useState } from "react";
+import { api } from "../lib/api";
+import type { AuditResponse, Decision } from "../lib/types";
 import { CoverageBadge, RiskBadge, StatusBadge, fmtDate } from "./ui";
 
 export default function AuditTrail({ audit }: { audit: AuditResponse }) {
   const [expandedAmendments, setExpandedAmendments] = useState<Set<string>>(new Set());
+  const [decisions, setDecisions] = useState<Decision[]>([]);
+
+  useEffect(() => {
+    api.decisions().then((d) => setDecisions(d.items)).catch(() => setDecisions([]));
+  }, [audit.run_id]);
+
+  const otherRuns = new Set(decisions.filter((d) => d.run_id !== audit.run_id).map((d) => d.run_id));
 
   function toggleAmendment(code: string) {
     setExpandedAmendments((prev) => {
@@ -90,6 +98,63 @@ export default function AuditTrail({ audit }: { audit: AuditResponse }) {
               <div className="what">{e.summary}</div>
             </div>
           ))}
+        </div>
+
+        <h3 style={{ marginTop: 26 }}>
+          Decision history — all reviews{" "}
+          <span className="badge slate" style={{ marginLeft: 6 }}>
+            {decisions.length} item{decisions.length === 1 ? "" : "s"}
+            {otherRuns.size > 0 ? ` across ${otherRuns.size + 1} reviews` : ""}
+          </span>
+        </h3>
+        <p className="muted small" style={{ marginTop: 4 }}>
+          Review decisions from every run — including earlier regulatory documents — remain accessible here after workflow completion.
+        </p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Review (regulation)</th>
+                <th>PR</th>
+                <th>Obligation</th>
+                <th>Affected policy</th>
+                <th>Decision</th>
+                <th>Owner</th>
+                <th>Decided</th>
+              </tr>
+            </thead>
+            <tbody>
+              {decisions.length === 0 && (
+                <tr>
+                  <td colSpan={7} className="muted small">No review decisions recorded yet.</td>
+                </tr>
+              )}
+              {decisions.map((d) => (
+                <tr key={d.pr_id}>
+                  <td data-label="Review" className="small">
+                    <strong>{d.run_title}</strong>
+                    {d.run_id === audit.run_id && <span className="badge brand" style={{ marginLeft: 6 }}>this review</span>}
+                    <div className="muted small">
+                      {d.regulation || "—"}{d.run_created_at ? ` · ${fmtDate(d.run_created_at)}` : ""}
+                    </div>
+                  </td>
+                  <td data-label="PR"><span className="code">#{String(d.pr_number).padStart(3, "0")}</span></td>
+                  <td data-label="Obligation" className="small">
+                    {d.obligation_code && <span className="code">{d.obligation_code}</span>}{" "}
+                    {d.obligation_statement}
+                  </td>
+                  <td data-label="Affected Policy" className="small">{d.affected_policy || <span className="muted">—</span>}</td>
+                  <td data-label="Decision">
+                    <StatusBadge status={d.status} />
+                    {d.reviewer_note && <div className="muted small" style={{ marginTop: 4 }}>{d.reviewer_note}</div>}
+                    {d.escalated_to && <div className="muted small" style={{ marginTop: 4 }}>↗ {d.escalated_to}</div>}
+                  </td>
+                  <td data-label="Owner" className="small">{d.responsible_owner || <span className="muted">—</span>}</td>
+                  <td data-label="Decided" className="muted small">{d.decided_at ? fmtDate(d.decided_at) : "pending"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

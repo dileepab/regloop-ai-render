@@ -2,6 +2,7 @@
 // and proxied to FastAPI by next.config.mjs rewrites.
 import type {
   AuditResponse,
+  DecisionsResponse,
   Obligation,
   PolicyPR,
   ReviewActionType,
@@ -77,6 +78,8 @@ export const api = {
     }),
 
   audit: (runId: string) => jsonFetch<AuditResponse>(`/api/runs/${runId}/audit`),
+
+  decisions: () => jsonFetch<DecisionsResponse>("/api/audit/decisions"),
 
   exportUrl: (runId: string, format: "json" | "csv" | "zip" | "amended" | "amended-pdf") =>
     `/api/runs/${runId}/export?format=${format}`,

@@ -132,4 +132,29 @@ export interface AuditResponse {
   traces: Trace[];
 }
 
+export interface Decision {
+  run_id: string;
+  run_title: string;
+  run_created_at?: string | null;
+  run_mode?: string | null;
+  regulation?: string | null;
+  pr_id: string;
+  pr_number: number;
+  title: string;
+  obligation_code?: string | null;
+  obligation_statement?: string | null;
+  affected_policy?: string | null;
+  status: string;
+  risk_level?: string | null;
+  responsible_owner?: string | null;
+  reviewer_note?: string | null;
+  escalated_to?: string | null;
+  decided_at?: string | null;
+  updated_at?: string | null;
+}
+
+export interface DecisionsResponse {
+  items: Decision[];
+}
+
 export type ReviewActionType = "approve" | "reject" | "modify" | "escalate";

@@ -42,6 +42,11 @@ class Settings(BaseSettings):
     llm_model: str = "claude-opus-4-8"
     llm_max_tokens: int = 12000
 
+    # FR-3 (forum-confirmed 2026-06-11): policy matches with confidence below
+    # this threshold are excluded from mapping results (primary and alternates).
+    # Override with MIN_MAPPING_CONFIDENCE.
+    min_mapping_confidence: float = 0.3
+
     # Comma-separated list of allowed CORS origins for the Next.js frontend.
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 

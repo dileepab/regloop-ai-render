@@ -125,6 +125,33 @@ preview: `/api/runs/{id}/events` 200 via EventSource, no polling requests, no
 console errors, UI auto-advanced to Obligations on the terminal event
 (live run: 14 obligations, 102.7 s, 7,938 tokens).
 
+## Forum-clarification round (2026-06-11, post-video)
+
+Applied the four code-impacting forum confirmations (see `02-forum-deltas.md`)
+and verified:
+
+- **FR-2 exact excerpts:** live prompt now demands verbatim character-for-character
+  citation excerpts; demo engine already quoted exact clauses — confirmed in the
+  browser (obligations table shows `heading — "exact clause"`).
+- **FR-3 multi-match + threshold:** `pipeline.build_mapping` filters primary +
+  alternates below `MIN_MAPPING_CONFIDENCE` (default 0.3, env-configurable);
+  alternates now render fully (policy badge + excerpt + confidence) in the
+  mapping table. Browser-verified on a fresh demo run: 14 rows, alternates such
+  as `Incident Response Policy "…" · 40%` visible, 1 truthful "No match".
+  3 new unit tests (`tests/test_mapping_threshold.py`).
+- **FR-7 cross-run decisions:** `GET /api/audit/decisions` + "Decision history —
+  all reviews" table. Browser-verified against the real dev DB: **61 decision
+  items across 5 reviews** rendered with run title, regulation filename,
+  "this review" badge, decision + note (`approved · OK per DORA`,
+  `escalated ↗ CISO`), owner, timestamps. New cross-run smoke test (two full
+  runs, reject + escalate, both visible together).
+- **Reviewer API key (forum):** `INCLUDE_API_KEY=1` packaging mode ships the key
+  in root `.env` + `backend/.env`, asserts it appears in exactly those two files,
+  and warns loudly. Default mode still blocks all key material.
+
+Gate after changes: **16/16 pytest**, `tsc --noEmit` clean, `next build` clean,
+no browser console errors on the changed views.
+
 ## Tooling notes (build environment)
 
 - Backend venv: Python 3.12.4 (pyenv). Frontend: Node 20 LTS (the active nvm Node

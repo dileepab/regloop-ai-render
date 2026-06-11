@@ -78,6 +78,13 @@ Without a key the stack runs in the clearly-labelled offline demo mode.
 Confirm the active mode at http://localhost:8000/api/health
 (`"analysis_mode": "live"` vs `"demo"`).
 
+> **Reviewer note:** per the challenge forum ("please at least include an API
+> key"), the submission package bundles a review API key in the project-root
+> `.env` (read by Docker Compose) and `backend/.env` (read by the local run
+> path) — both bring-up options run in **live** Claude mode out of the box.
+> If the key is absent or exhausted, the app falls back to the labelled demo
+> mode; you can always substitute your own key.
+
 ### Option B — Run locally (SQLite, no Docker)
 
 **Prerequisites:** Python 3.11+ and Node.js 18+.
@@ -152,6 +159,7 @@ See [`backend/.env.example`](backend/.env.example). Key settings:
 | `LLM_PROVIDER` | `anthropic` | `anthropic` or `demo`. |
 | `ANTHROPIC_API_KEY` | _(empty)_ | Enables live Claude analysis. Empty ⇒ demo mode. |
 | `LLM_MODEL` | `claude-opus-4-8` | Override e.g. `claude-sonnet-4-6` to reduce cost. |
+| `MIN_MAPPING_CONFIDENCE` | `0.3` | Policy matches below this confidence are excluded from FR-3 mapping results (primary + alternates), per the forum clarification. |
 | `CORS_ORIGINS` | `http://localhost:3000,...` | Allowed origins (used when not proxied). |
 | `STORAGE_DIR` | `./storage` | Where uploaded documents are stored. |
 
@@ -176,6 +184,7 @@ All endpoints are under `/api` (interactive docs at `/api`… → `/docs`).
 | `GET` | `/api/runs/{id}/pull-requests` | Policy pull requests |
 | `POST` | `/api/runs/{id}/pull-requests/{prId}/review` | Approve / reject / modify / escalate |
 | `GET` | `/api/runs/{id}/audit` | Audit events + traceability |
+| `GET` | `/api/audit/decisions` | Decision history across ALL review runs (historical decisions) |
 | `GET` | `/api/runs/{id}/export?format=json\|csv\|zip\|amended\|amended-pdf` | Export the package (`amended` = merged policy Markdown; `amended-pdf` = ZIP of adoptable amended policy PDFs) |
 
 ---
@@ -203,11 +212,11 @@ audit trail, and JSON/CSV/ZIP export.
 | --- | --- | --- |
 | FR-1 | Upload workspace (validate, remove/replace, gate analysis) | `routers/uploads.py`, `components/UploadWorkspace.tsx` |
 | FR-2 | Obligation extraction (structured, citation, confidence) | `services/pipeline.py`, `services/llm.py`, `components/ObligationsTable.tsx` |
-| FR-3 | Policy mapping (semantic, excerpts, confidence) | `services/llm.py` / `demo_engine.py`, `components/PolicyMapping.tsx` |
+| FR-3 | Policy mapping (semantic, multiple matches per obligation, excerpts, confidence, configurable low-confidence exclusion) | `services/llm.py` / `demo_engine.py`, `services/pipeline.py` `build_mapping`, `components/PolicyMapping.tsx` |
 | FR-4 | Gap analysis (coverage, risk, reasoning, citation) | `services/pipeline.py`, `components/GapAnalysis.tsx` |
 | FR-5 | Policy pull request generator (before/after, owner, risk, confidence) | `models.py` `PolicyPR`, `components/PullRequests.tsx` |
 | FR-6 | Human review (approve/reject/modify/escalate, persisted) | `routers/reviews.py`, `components/PullRequests.tsx` |
-| FR-7 | Audit memory (auto-generated, end-to-end traceability) | `models.py` `AuditRecord`, `routers/audit.py`, `components/AuditTrail.tsx` |
+| FR-7 | Audit memory (auto-generated, end-to-end traceability, cross-run decision history) | `models.py` `AuditRecord`, `routers/audit.py`, `components/AuditTrail.tsx` |
 | FR-8 | Export (JSON + CSV, all artifacts) | `services/exporter.py`, `routers/export.py`, `components/ExportBar.tsx` |
 
 ---

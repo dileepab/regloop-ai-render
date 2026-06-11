@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 
 from ..config import Settings
 from ..models import AuditRecord, Document, Gap, Mapping, Obligation, PolicyPR, Run
+from ..schemas import AnalysisDraft
 from .csv_matrix import find_owner
 from .llm import create_engine
 
@@ -49,6 +50,38 @@ def _resolve_owner(matrix: dict | None, suggested_owner: str | None, domain: str
         if found["owner"]:
             return (suggested_owner or found["owner"]), found["department"]
     return suggested_owner, department
+
+
+def build_mapping(obligation_id: str, analysis: AnalysisDraft, min_confidence: float) -> Mapping:
+    """Build the persisted policy mapping, applying the configurable
+    low-confidence exclusion (forum-confirmed FR-3): candidate matches below
+    ``min_confidence`` (MIN_MAPPING_CONFIDENCE) are excluded — alternates are
+    dropped, and a below-threshold primary match is reported as "no confident
+    match" with the exclusion noted in the rationale for transparency.
+    """
+    alternates = [
+        a.model_dump() for a in (analysis.alternates or []) if a.confidence >= min_confidence
+    ]
+    policy_name = analysis.mapped_policy
+    excerpt = analysis.excerpt
+    rationale = analysis.mapping_rationale
+    if policy_name and analysis.mapping_confidence < min_confidence:
+        note = (
+            f"Best candidate '{policy_name}' excluded: mapping confidence "
+            f"{analysis.mapping_confidence:.2f} is below the configured threshold "
+            f"{min_confidence:.2f} (MIN_MAPPING_CONFIDENCE)."
+        )
+        rationale = f"{rationale} {note}" if rationale else note
+        policy_name = None
+        excerpt = None
+    return Mapping(
+        obligation_id=obligation_id,
+        policy_name=policy_name,
+        excerpt=excerpt,
+        confidence=analysis.mapping_confidence,
+        rationale=rationale,
+        alternates=alternates or None,
+    )
 
 
 def _clear_previous_analysis(db: Session, run: Run) -> None:
@@ -142,14 +175,7 @@ def run_analysis(
                 gaps_found += 1
                 continue
 
-            mapping = Mapping(
-                obligation_id=ob.id,
-                policy_name=analysis.mapped_policy,
-                excerpt=analysis.excerpt,
-                confidence=analysis.mapping_confidence,
-                rationale=analysis.mapping_rationale,
-                alternates=[a.model_dump() for a in analysis.alternates] if analysis.alternates else None,
-            )
+            mapping = build_mapping(ob.id, analysis, settings.min_mapping_confidence)
             gap = Gap(
                 obligation_id=ob.id,
                 coverage_status=analysis.coverage_status,
@@ -168,12 +194,12 @@ def run_analysis(
                     matrix, analysis.suggested_owner, analysis.suggested_domain or draft.domain,
                     draft.statement,
                 )
-                affected = analysis.mapped_policy or "New policy provision required"
+                affected = mapping.policy_name or "New policy provision required"
                 proposed = analysis.proposed_text or (
                     f"The organization shall {draft.statement[0].lower() + draft.statement[1:]}."
                 )
                 current = analysis.current_text or (
-                    analysis.excerpt or "No existing provision addresses this obligation."
+                    mapping.excerpt or "No existing provision addresses this obligation."
                 )
                 pr = PolicyPR(
                     run_id=run.id,

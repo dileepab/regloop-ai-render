@@ -19,3 +19,6 @@ frontend/out/
 
 # Generated submission package
 regloop-ai-submission.zip
+
+# Build metadata
+frontend/tsconfig.tsbuildinfo

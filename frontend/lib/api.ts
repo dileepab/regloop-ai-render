@@ -1,5 +1,6 @@
-// Thin typed client for the RegLoop backend. Calls are same-origin relative
-// paths ("/api/...") and proxied to FastAPI by the Next.js API route.
+// Thin typed client for the RegLoop backend. Local/dev calls are same-origin
+// relative paths ("/api/..."). Hosted builds can set NEXT_PUBLIC_API_BASE_URL
+// to call FastAPI directly, avoiding the frontend proxy for large uploads.
 import type {
   AuditResponse,
   DecisionsResponse,
@@ -18,12 +19,21 @@ function apiPath(parts: string[], query?: Record<string, string>): string {
   return `${path}?${params.toString()}`;
 }
 
-async function jsonFetch<T>(path: string, init?: RequestInit): Promise<T> {
+function apiUrl(path: string): string {
   if (!path.startsWith("/api/") || path.startsWith("//") || path.includes("://")) {
     throw new Error("Invalid API path");
   }
+  const base = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "");
+  if (!base) return path;
+  if (!/^https:\/\/[a-z0-9-]+\.onrender\.com$/i.test(base) && base !== "http://localhost:8000") {
+    throw new Error("Invalid API base URL");
+  }
+  return `${base}${path}`;
+}
+
+async function jsonFetch<T>(path: string, init?: RequestInit): Promise<T> {
   // nosemgrep: gitlab.nodejs_scan.javascript-ssrf-rule-node_ssrf
-  const res = await fetch(path, {
+  const res = await fetch(apiUrl(path), {
     ...init,
     headers: { "Content-Type": "application/json", ...(init?.headers || {}) },
   });
@@ -59,7 +69,7 @@ export const api = {
     form.append("file", file);
     const path = apiPath(["runs", runId, "documents"]);
     // nosemgrep: gitlab.nodejs_scan.javascript-ssrf-rule-node_ssrf
-    const res = await fetch(path, { method: "POST", body: form });
+    const res = await fetch(apiUrl(path), { method: "POST", body: form });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
       throw new Error(body.detail || "Upload failed");
@@ -101,5 +111,5 @@ export const api = {
   decisions: () => jsonFetch<DecisionsResponse>(apiPath(["audit", "decisions"])),
 
   exportUrl: (runId: string, format: ExportFormat) =>
-    apiPath(["runs", runId, "export"], { format }),
+    apiUrl(apiPath(["runs", runId, "export"], { format })),
 };

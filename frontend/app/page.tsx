@@ -89,7 +89,24 @@ export default function Home() {
       setError(null);
       setRun(await api.uploadDocument(run.id, kind, file));
     } catch (e) {
-      setError((e as Error).message);
+      const message = (e as Error).message || "Upload failed";
+      if (/run not found|not found/i.test(message)) {
+        try {
+          const fresh = await api.createRun("Regulatory Review");
+          localStorage.setItem(STORAGE_KEY, fresh.id);
+          const updated = await api.uploadDocument(fresh.id, kind, file);
+          setRun(updated);
+          setObligations([]);
+          setPullRequests([]);
+          setAudit(null);
+          setStep("upload");
+          return;
+        } catch (retryError) {
+          setError((retryError as Error).message || message);
+          return;
+        }
+      }
+      setError(message);
     }
   }
 

@@ -176,7 +176,9 @@ All endpoints are under `/api` (interactive docs at `/api`… → `/docs`).
 
 ```bash
 cd backend
-source .venv/bin/activate
+python3 -m venv .venv                # skip if already created during setup
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 pytest
 ```
 
